@@ -58,13 +58,27 @@ type FuelRequired = u64;
 #[aoc_generator(day1)]
 pub fn input_generator (input: &str) -> Vec<Mass>
 {
-  unimplemented!()
+  let mut masses = vec![];
+
+  for mass_str in input.lines()
+  {
+    masses.push(mass_str.parse::<u64>().unwrap());
+  }
+
+  masses
 }
 
 #[aoc(day1, part1)]
-pub fn solve_part_1 (input: &Vec<Mass>) -> FuelRequired
+pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 {
-  unimplemented!()
+  let mut sum_fuel_required = 0;
+
+  for mass in input_masses
+  {
+    sum_fuel_required += (mass / 3) - 2;
+  }
+
+  sum_fuel_required
 }
 
 #[cfg(test)]
