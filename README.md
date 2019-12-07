@@ -4,7 +4,7 @@ Advent of Code 2019
 
 | Day | Puzzle name | Part 1 | Part 2 |
 |-----|-------------|--------|--------|
-|   1 | The Tyranny of the Rocket Equation | Solved | Solved |
+|   1 | [The Tyranny of the Rocket Equation](https://ctsrc.github.io/aoc-2019/day_01/) | [Solved](https://ctsrc.github.io/aoc-2019/day_01/fn.solve_part_1.html) | [Solved](https://ctsrc.github.io/aoc-2019/day_01/fn.solve_part_2.html) |
 |   2 | | Pending | Pending |
 |   3 | | Pending | Pending |
 |   4 | | Pending | Pending |
