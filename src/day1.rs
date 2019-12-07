@@ -120,9 +120,7 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 #[aoc(day1, part2)]
 pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
 {
-  let mut sum_fuel_required = 0;
-
-  for mass in input_masses
+  input_masses.into_iter().map(|mass|
   {
     let mut total_fuel_needed_for_mass = 0;
 
@@ -136,10 +134,8 @@ pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
       fuel_needed_for_fuel = (fuel_needed_for_fuel / 3) - 2;
     }
 
-    sum_fuel_required += total_fuel_needed_for_mass;
-  }
-
-  sum_fuel_required
+    total_fuel_needed_for_mass
+  }).sum()
 }
 
 #[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&input_generator(    "14")),     2); }
