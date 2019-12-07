@@ -119,12 +119,24 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
   sum_fuel_required
 }
 
+#[aoc(day1, part2)]
+pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
+{
+  unimplemented!()
+}
+
 #[cfg(test)]
 mod tests {
   use super::*;
 
+  // Part one
   #[test] fn ex_1 () { assert_eq!(solve_part_1(&input_generator(    "12")),     2); }
   #[test] fn ex_2 () { assert_eq!(solve_part_1(&input_generator(    "14")),     2); }
   #[test] fn ex_3 () { assert_eq!(solve_part_1(&input_generator(  "1969")),   654); }
   #[test] fn ex_4 () { assert_eq!(solve_part_1(&input_generator("100756")), 33583); }
+
+  // Part two
+  #[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&input_generator(    "14")),     2); }
+  #[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&input_generator(  "1969")),   966); }
+  #[test] fn part_two_ex_4 () { assert_eq!(solve_part_2(&input_generator("100756")), 50346); }
 }
