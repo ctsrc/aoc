@@ -35,3 +35,23 @@ Advent of Code 2019
 ```bash
 cargo doc --no-deps
 ```
+
+## Running tests
+
+```bash
+cargo test
+```
+
+## Running solutions
+
+Install the [cargo-aoc](https://github.com/gobanos/cargo-aoc) helper.
+
+```bash
+cargo install cargo-aoc
+```
+
+Then run the solutions
+
+```bash
+cargo aoc
+```
