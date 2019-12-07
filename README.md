@@ -36,6 +36,8 @@ Advent of Code 2019
 cargo doc --lib --no-deps --release --target-dir ../aoc-2019-docs/ --open
 ```
 
+https://ctsrc.github.io/aoc-2019/doc/aoc_2019/
+
 ## Running tests
 
 ```bash
