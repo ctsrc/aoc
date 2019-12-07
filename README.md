@@ -33,7 +33,7 @@ Advent of Code 2019
 ## Docs
 
 ```bash
-cargo doc --no-deps
+cargo doc --lib --no-deps --release --target-dir ../aoc-2019-docs/ --open
 ```
 
 ## Running tests
