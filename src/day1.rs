@@ -90,8 +90,8 @@
 
 use aoc_runner_derive::{aoc_generator, aoc};
 
-type Mass = u64;
-type FuelRequired = u64;
+type Mass = i64;
+type FuelRequired = i64;
 
 #[aoc_generator(day1)]
 pub fn input_generator (input: &str) -> Vec<Mass>
@@ -100,7 +100,7 @@ pub fn input_generator (input: &str) -> Vec<Mass>
 
   for mass_str in input.lines()
   {
-    masses.push(mass_str.parse::<u64>().unwrap());
+    masses.push(mass_str.parse::<Mass>().unwrap());
   }
 
   masses
@@ -122,7 +122,26 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 #[aoc(day1, part2)]
 pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
 {
-  unimplemented!()
+  let mut sum_fuel_required = 0;
+
+  for mass in input_masses
+  {
+    let mut total_fuel_needed_for_mass = 0;
+
+    let fuel_needed_for_mass = (mass / 3) - 2;
+    total_fuel_needed_for_mass += fuel_needed_for_mass;
+
+    let mut fuel_needed_for_fuel = (fuel_needed_for_mass / 3) - 2;
+    while fuel_needed_for_fuel > 0
+    {
+      total_fuel_needed_for_mass += fuel_needed_for_fuel;
+      fuel_needed_for_fuel = (fuel_needed_for_fuel / 3) - 2;
+    }
+
+    sum_fuel_required += total_fuel_needed_for_mass;
+  }
+
+  sum_fuel_required
 }
 
 #[cfg(test)]
