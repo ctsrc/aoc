@@ -81,7 +81,6 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 #[test] fn part_one_ex_3 () { assert_eq!(solve_part_1(&input_generator(  "1969")),   654); }
 #[test] fn part_one_ex_4 () { assert_eq!(solve_part_1(&input_generator("100756")), 33583); }
 
-#[aoc(day1, part2)]
 /// ### Part Two
 ///
 /// [https://adventofcode.com/2019/day/1#part2](https://adventofcode.com/2019/day/1#part2)
@@ -117,6 +116,7 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 /// spacecraft when also taking into account the mass of the added fuel?
 /// (Calculate the fuel requirements for each module separately, then add them
 /// all up at the end.)
+#[aoc(day1, part2)]
 pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
 {
   input_masses.into_iter().map(|mass|
