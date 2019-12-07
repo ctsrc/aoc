@@ -109,14 +109,7 @@ pub fn input_generator (input: &str) -> Vec<Mass>
 #[aoc(day1, part1)]
 pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 {
-  let mut sum_fuel_required = 0;
-
-  for mass in input_masses
-  {
-    sum_fuel_required += (mass / 3) - 2;
-  }
-
-  sum_fuel_required
+  input_masses.into_iter().map(|mass| (mass / 3) - 2).sum()
 }
 
 #[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&input_generator(    "12")),     2); }
