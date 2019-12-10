@@ -88,61 +88,80 @@
 use aoc_runner_derive::{aoc_generator, aoc};
 
 #[derive(Debug, PartialEq)]
-pub enum Direction
+pub enum Orientation
 {
   Undefined,
   Vertical,
   Horizontal,
 }
 
+#[derive(Debug, PartialEq)]
+pub enum Direction
+{
+  Undefined,
+  Up,
+  Right,
+  Down,
+  Left,
+}
+
 #[derive(Debug)]
 pub struct WireSegment
 {
+  orientation: Orientation,
   direction: Direction,
-  x0: i16,
-  y0: i16,
-  x1: i16,
-  y1: i16,
+  distance_walked: i32,
+  x0: i32,
+  y0: i32,
+  x1: i32,
+  y1: i32,
 }
 
 impl WireSegment
 {
-  fn new (direction: Direction, x_prev: i16, y_prev: i16, x_end: i16, y_end: i16) -> Self
+  fn new (orientation: Orientation, direction: Direction, distance_walked: i32, x_prev: i32, y_prev: i32, x_end: i32, y_end: i32) -> Self
   {
     let (x0, x1) = if x_prev <= x_end { (x_prev, x_end) } else { (x_end, x_prev) };
     let (y0, y1) = if y_prev <= y_end { (y_prev, y_end) } else { (y_end, y_prev) };
-    Self { direction, x0, y0, x1, y1, }
+
+    Self { orientation, direction, distance_walked, x0, y0, x1, y1, }
   }
 }
 
 fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
 {
+  println!("wfsls");
+
   let mut wire_segments = vec![];
 
   let mut x_prev = 0;
   let mut y_prev = 0;
+  let mut distance_walked = 0;
 
   for wire_segment_str in single_line.split(',')
   {
-    let mut direction = Direction::Undefined;
+    let mut orientation = Orientation::Undefined;
+    let mut direction   = Direction::Undefined;
     let mut x_end = x_prev;
     let mut y_end = y_prev;
 
-    let wire_segment_length = &wire_segment_str[1..].parse::<i16>().unwrap();
+    let wire_segment_length = &wire_segment_str[1..].parse::<i32>().unwrap();
 
     match &wire_segment_str.chars().next().unwrap()
     {
-      'U' => { y_end += wire_segment_length; direction = Direction::Vertical; },
-      'R' => { x_end += wire_segment_length; direction = Direction::Horizontal; },
-      'D' => { y_end -= wire_segment_length; direction = Direction::Vertical; },
-      'L' => { x_end -= wire_segment_length; direction = Direction::Horizontal; },
+      'U' => { y_end += wire_segment_length; orientation = Orientation::Vertical;   direction = Direction::Up;    },
+      'R' => { x_end += wire_segment_length; orientation = Orientation::Horizontal; direction = Direction::Right; },
+      'D' => { y_end -= wire_segment_length; orientation = Orientation::Vertical;   direction = Direction::Down;  },
+      'L' => { x_end -= wire_segment_length; orientation = Orientation::Horizontal; direction = Direction::Left;  },
       _ => panic!("Bad wire segment format."),
     }
 
-    wire_segments.push(WireSegment::new(direction, x_prev, y_prev, x_end, y_end));
+    wire_segments.push(WireSegment::new(orientation, direction, distance_walked, x_prev, y_prev, x_end, y_end));
 
     x_prev = x_end;
     y_prev = y_end;
+    distance_walked += wire_segment_length;
+    println!("Distance walked: {}", distance_walked);
   }
 
   wire_segments
@@ -162,29 +181,79 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
   (wire1, wire2)
 }
 
+struct WireSegmentIntersection<'a>
+{
+  index: (usize, usize),
+  wires_a: Vec<&'a WireSegment>,
+  wires_b: Vec<&'a WireSegment>,
+}
+
+impl<'a> WireSegmentIntersection<'a>
+{
+  fn new (wires_a: &'a Vec<WireSegment>, wires_b: &'a Vec<WireSegment>) -> Self
+  {
+    println!("wsi");
+
+    let wires_a = wires_a.iter().filter(|wire| wire.orientation == Orientation::Horizontal).collect();
+    let wires_b = wires_b.iter().filter(|wire| wire.orientation == Orientation::Vertical).collect();
+
+    Self { index: (0, 0), wires_a, wires_b, }
+  }
+}
+
+impl<'a> Iterator for WireSegmentIntersection<'a>
+{
+  type Item = (&'a WireSegment, &'a WireSegment);
+
+  fn next (&mut self) -> Option<Self::Item>
+  {
+    //println!("next {:?}", self.index);
+
+    while self.index.0 < self.wires_a.len()
+    {
+      //println!("dot zero {}", self.index.0);
+      let horizontal_wire = &self.wires_a[self.index.0];
+
+      while self.index.1 < self.wires_b.len()
+      {
+        //println!("dot one {}", self.index.1);
+        let vertical_wire = &self.wires_b[self.index.1];
+        self.index.1 += 1;
+
+        if horizontal_wire.x0 < vertical_wire.x0 && horizontal_wire.x1 > vertical_wire.x1
+          && vertical_wire.y0 < horizontal_wire.y0 && vertical_wire.y1 > horizontal_wire.y1
+        {
+          return Some((horizontal_wire, vertical_wire));
+        }
+      }
+
+      self.index.1 = 0;
+      self.index.0 += 1;
+    }
+
+    None
+  }
+}
+
 fn min_manhattan_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<WireSegment>) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
 
-  for horizontal_wire in wires_a.iter().filter(|wire| wire.direction == Direction::Horizontal)
+  let wire_segment_intersection = WireSegmentIntersection::new(wires_a, wires_b);
+  for (horizontal_wire, vertical_wire) in wire_segment_intersection
+  {
+    //println!("{:?} {:?}", horizontal_wire, vertical_wire);
+
+    let x_distance = if vertical_wire.x0 >= 0   { vertical_wire.x0 }   else { -vertical_wire.x0 };
+    let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
+
+    let manhattan_distance = (x_distance + y_distance) as u16;
+
+    if manhattan_distance < min_manhattan_distance
     {
-      for vertical_wire in wires_b.iter().filter(|wire| wire.direction == Direction::Vertical)
-        {
-          if horizontal_wire.x0 < vertical_wire.x0 && horizontal_wire.x1 > vertical_wire.x1
-            && vertical_wire.y0 < horizontal_wire.y0 && vertical_wire.y1 > horizontal_wire.y1
-          {
-            let x_distance = if vertical_wire.x0 >= 0 { vertical_wire.x0 } else { -vertical_wire.x0 };
-            let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
-
-            let manhattan_distance = (x_distance + y_distance) as u16;
-
-            if manhattan_distance < min_manhattan_distance
-            {
-              min_manhattan_distance = manhattan_distance;
-            }
-          }
-        }
+      min_manhattan_distance = manhattan_distance;
     }
+  }
 
   min_manhattan_distance
 }
@@ -262,11 +331,42 @@ const EX3INPUT: &str =
 ///
 /// *What is the fewest combined steps the wires must take to reach an intersection?*
 #[aoc(day3, part2)]
-pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
+pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
 {
-  unimplemented!();
+  std::cmp::min(min_walking_distance_intersection(&input_wires.0, &input_wires.1),
+                min_walking_distance_intersection(&input_wires.1, &input_wires.0))
 }
 
-#[test] fn part_two_ex_1 () { assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 30); }
-#[test] fn part_two_ex_2 () { assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 610); }
-#[test] fn part_two_ex_3 () { assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 410); }
+fn min_walking_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<WireSegment>) -> u32
+{
+  let mut min_walking_distance = std::u32::MAX;
+
+  let wire_segment_intersection = WireSegmentIntersection::new(wires_a, wires_b);
+  for (horizontal_wire, vertical_wire) in wire_segment_intersection
+  {
+    let horizontal_walking_distance_remaining =
+      if horizontal_wire.direction == Direction::Right { vertical_wire.x0   - horizontal_wire.x0 }
+      else                                             { horizontal_wire.x1 - vertical_wire.x0   };
+
+    let vertical_walking_distance_remaining =
+      if vertical_wire.direction == Direction::Up { horizontal_wire.y0 - vertical_wire.y0   }
+      else                                        { vertical_wire.y1   - horizontal_wire.y0 };
+
+    let walking_distance =
+      (horizontal_wire.distance_walked + vertical_wire.distance_walked +
+        horizontal_walking_distance_remaining + vertical_walking_distance_remaining) as u32;
+
+    if walking_distance < min_walking_distance
+    {
+      println!("h: {:?}", horizontal_wire);
+      println!("v: {:?}", vertical_wire);
+      min_walking_distance = walking_distance;
+    }
+  }
+
+  min_walking_distance
+}
+
+#[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&mut input_generator(EX1INPUT)), 30); }
+#[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&mut input_generator(EX2INPUT)), 610); }
+#[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&mut input_generator(EX3INPUT)), 410); }
