@@ -223,12 +223,15 @@ impl<'a> Iterator for WireSegmentIntersection<'a>
   }
 }
 
-fn min_manhattan_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<WireSegment>) -> u16
+#[aoc(day3, part1)]
+pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
 
-  let wire_segment_intersection = WireSegmentIntersection::new(wires_a, wires_b);
-  for (horizontal_wire, vertical_wire) in wire_segment_intersection
+  let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
+  let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
+
+  for (horizontal_wire, vertical_wire) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
     let x_distance = if vertical_wire.x0 >= 0   { vertical_wire.x0 }   else { -vertical_wire.x0 };
     let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
@@ -242,13 +245,6 @@ fn min_manhattan_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Ve
   }
 
   min_manhattan_distance
-}
-
-#[aoc(day3, part1)]
-pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
-{
-  std::cmp::min(min_manhattan_distance_intersection(&input_wires.0, &input_wires.1),
-            min_manhattan_distance_intersection(&input_wires.1, &input_wires.0))
 }
 
 const EX1INPUT: &str =
@@ -319,16 +315,12 @@ const EX3INPUT: &str =
 #[aoc(day3, part2)]
 pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
 {
-  std::cmp::min(min_walking_distance_intersection(&input_wires.0, &input_wires.1),
-                min_walking_distance_intersection(&input_wires.1, &input_wires.0))
-}
-
-fn min_walking_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<WireSegment>) -> u32
-{
   let mut min_walking_distance = std::u32::MAX;
 
-  let wire_segment_intersection = WireSegmentIntersection::new(wires_a, wires_b);
-  for (horizontal_wire, vertical_wire) in wire_segment_intersection
+  let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
+  let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
+
+  for (horizontal_wire, vertical_wire) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
     let horizontal_walking_distance_remaining =
       if horizontal_wire.direction == Direction::Right { vertical_wire.x0   - horizontal_wire.x0 }
@@ -340,7 +332,7 @@ fn min_walking_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<
 
     let walking_distance =
       (horizontal_wire.distance_walked + vertical_wire.distance_walked +
-        horizontal_walking_distance_remaining + vertical_walking_distance_remaining) as u32;
+       horizontal_walking_distance_remaining + vertical_walking_distance_remaining) as u32;
 
     if walking_distance < min_walking_distance
     {
