@@ -112,31 +112,63 @@
 
 use aoc_runner_derive::{aoc_generator, aoc};
 
-type Intcode = u64;
+type Intcode = usize;
 
 #[aoc_generator(day2)]
 pub fn input_generator (input: &str) -> Vec<Intcode>
 {
-  unimplemented!();
+  input.split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
 }
 
-pub fn run_intcode_program (input: &Vec<Intcode>) -> Vec<Intcode>
+pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
 {
-  let result = vec![];
+  let mut pc = 0;
 
-  result
+  loop
+  {
+    let opcode = program[pc];
+
+    if opcode == 1 || opcode == 2
+    {
+      let target_pos = program[pc + 3];
+
+      program[target_pos] =
+        if opcode == 1
+        {
+          program[program[pc + 1]] + program[program[pc + 2]]
+        }
+        else
+        {
+          program[program[pc + 1]] * program[program[pc + 2]]
+        };
+    }
+    else if opcode == 99
+    {
+      break;
+    }
+    else
+    {
+      panic!("Invalid opcode {} at position {}", opcode, pc);
+    }
+
+    pc += 4;
+  }
+  program
 }
 
-#[aoc(day2, part2)]
-pub fn solve_part_1 (input_masses: &Vec<Intcode>) -> Intcode
+#[aoc(day2, part1)]
+pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
 {
-  unimplemented!();
+  let mut program = input_program.clone();
+  program[1] = 12;
+  program[2] = 2;
+  run_intcode_program(&mut program)[0]
 }
 
-#[test] fn part_one_ex_1 () { assert_eq!(run_intcode_program(&input_generator("1,0,0,0,99")),          [2,0,0,0,99]); }
-#[test] fn part_one_ex_2 () { assert_eq!(run_intcode_program(&input_generator("2,3,0,3,99")),          [2,3,0,6,99]); }
-#[test] fn part_one_ex_3 () { assert_eq!(run_intcode_program(&input_generator("2,4,4,5,99,0")),        [2,4,4,5,99,9801]); }
-#[test] fn part_one_ex_4 () { assert_eq!(run_intcode_program(&input_generator("1,1,1,4,99,5,6,0,99")), [30,1,1,4,2,5,6,0,99]); }
+#[test] fn part_one_ex_1 () { assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")),           &[2,0,0,0,99]); }
+#[test] fn part_one_ex_2 () { assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")),           &[2,3,0,6,99]); }
+#[test] fn part_one_ex_3 () { assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")),         &[2,4,4,5,99,9801]); }
+#[test] fn part_one_ex_4 () { assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99") ), &[30,1,1,4,2,5,6,0,99]); }
 
 /*
 /// ### Part Two
