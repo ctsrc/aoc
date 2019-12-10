@@ -175,24 +175,24 @@
 <span class="doccomment">//! At the first Go / No Go poll, every Elf is Go until the Fuel Counter-Upper.</span>
 <span class="doccomment">//! They haven&#39;t determined the amount of fuel required yet.</span>
 <span class="doccomment">//!</span>
-<span class="doccomment">//! Fuel required to launch a given module is based on its mass. Specifically,</span>
+<span class="doccomment">//! Fuel required to launch a given *module* is based on its *mass*. Specifically,</span>
 <span class="doccomment">//! to find the fuel required for a module, take its mass, divide by three,</span>
 <span class="doccomment">//! round down, and subtract 2.</span>
 <span class="doccomment">//!</span>
 <span class="doccomment">//! For example:</span>
 <span class="doccomment">//!</span>
-<span class="doccomment">//!   * For a mass of 12, divide by 3 and round down to get 4,</span>
-<span class="doccomment">//!     then subtract 2 to get 2.</span>
-<span class="doccomment">//!   * For a mass of 14, dividing by 3 and rounding down still yields 4, so</span>
-<span class="doccomment">//!     the fuel required is also 2.</span>
-<span class="doccomment">//!   * For a mass of 1969, the fuel required is 654.</span>
-<span class="doccomment">//!   * For a mass of 100756, the fuel required is 33583.</span>
+<span class="doccomment">//!   * For a mass of `12`, divide by `3` and round down to get `4`,</span>
+<span class="doccomment">//!     then subtract `2` to get `2`.</span>
+<span class="doccomment">//!   * For a mass of `14`, dividing by `3` and rounding down still yields `4`, so</span>
+<span class="doccomment">//!     the fuel required is also `2`.</span>
+<span class="doccomment">//!   * For a mass of `1969`, the fuel required is `654`.</span>
+<span class="doccomment">//!   * For a mass of `100756`, the fuel required is `33583`.</span>
 <span class="doccomment">//!</span>
 <span class="doccomment">//! The Fuel Counter-Upper needs to know the total fuel requirement. To find it,</span>
 <span class="doccomment">//! individually calculate the fuel needed for the mass of each module</span>
 <span class="doccomment">//! (your puzzle input), then add together all the fuel values.</span>
 <span class="doccomment">//!</span>
-<span class="doccomment">//! What is the sum of the fuel requirements for all of the modules</span>
+<span class="doccomment">//! *What is the sum of the fuel requirements* for all of the modules</span>
 <span class="doccomment">//! on your spacecraft?</span>
 
 <span class="kw">use</span> <span class="ident">aoc_runner_derive</span>::{<span class="ident">aoc_generator</span>, <span class="ident">aoc</span>};
@@ -233,10 +233,10 @@
 <span class="doccomment">/// additional fuel for the fuel you just added.</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// Fuel itself requires fuel just like a module - take its mass, divide by three,</span>
-<span class="doccomment">/// round down, and subtract 2. However, that fuel also requires fuel, and that</span>
-<span class="doccomment">/// fuel requires fuel, and so on. Any mass that would require negative fuel should</span>
-<span class="doccomment">/// instead be treated as if it requires zero fuel; the remaining mass, if any, is</span>
-<span class="doccomment">/// instead handled by wishing really hard, which has no mass and is outside</span>
+<span class="doccomment">/// round down, and subtract 2. However, that fuel *also* requires fuel, and *that*</span>
+<span class="doccomment">/// fuel requires fuel, and so on. Any mass that would require *negative fuel* should</span>
+<span class="doccomment">/// instead be treated as if it requires *zero fuel*; the remaining mass, if any, is</span>
+<span class="doccomment">/// instead handled by *wishing really hard*, which has no mass and is outside</span>
 <span class="doccomment">/// the scope of this calculation.</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// So, for each module mass, calculate its fuel and add it to the total. Then,</span>
@@ -245,17 +245,17 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// For example:</span>
 <span class="doccomment">///</span>
-<span class="doccomment">///   * A module of mass 14 requires 2 fuel. This fuel requires no further fuel</span>
-<span class="doccomment">///     (2 divided by 3 and rounded down is 0, which would call for a negative fuel),</span>
-<span class="doccomment">///     so the total fuel required is still just 2.</span>
-<span class="doccomment">///   * At first, a module of mass 1969 requires 654 fuel. Then, this fuel requires</span>
-<span class="doccomment">///     216 more fuel (654 / 3 - 2). 216 then requires 70 more fuel, which requires</span>
-<span class="doccomment">///     21 fuel, which requires 5 fuel, which requires no further fuel. So, the total</span>
-<span class="doccomment">///     fuel required for a module of mass 1969 is 654 + 216 + 70 + 21 + 5 = 966.</span>
-<span class="doccomment">///   * The fuel required by a module of mass 100756 and its fuel is:</span>
-<span class="doccomment">///     33583 + 11192 + 3728 + 1240 + 411 + 135 + 43 + 12 + 2 = 50346.</span>
+<span class="doccomment">///   * A module of mass `14` requires `2` fuel. This fuel requires no further fuel</span>
+<span class="doccomment">///     (`2` divided by `3` and rounded down is `0`, which would call for a negative fuel),</span>
+<span class="doccomment">///     so the total fuel required is still just `2`.</span>
+<span class="doccomment">///   * At first, a module of mass `1969` requires `654` fuel. Then, this fuel requires</span>
+<span class="doccomment">///     `216` more fuel (`654 / 3 - 2`). `216` then requires `70` more fuel, which requires</span>
+<span class="doccomment">///     `21` fuel, which requires `5` fuel, which requires no further fuel. So, the total</span>
+<span class="doccomment">///     fuel required for a module of mass `1969` is `654 + 216 + 70 + 21 + 5 = 966`.</span>
+<span class="doccomment">///   * The fuel required by a module of mass `100756` and its fuel is:</span>
+<span class="doccomment">///     `33583 + 11192 + 3728 + 1240 + 411 + 135 + 43 + 12 + 2 = 50346`.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// What is the sum of the fuel requirements for all of the modules on your</span>
+<span class="doccomment">/// *What is the sum of the fuel requirements* for all of the modules on your</span>
 <span class="doccomment">/// spacecraft when also taking into account the mass of the added fuel?</span>
 <span class="doccomment">/// (Calculate the fuel requirements for each module separately, then add them</span>
 <span class="doccomment">/// all up at the end.)</span>

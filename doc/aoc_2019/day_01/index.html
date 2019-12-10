@@ -10,22 +10,22 @@ the first. Each puzzle grants one star. Good luck!</p>
 <p>The Elves quickly load you into a spacecraft and prepare to launch.</p>
 <p>At the first Go / No Go poll, every Elf is Go until the Fuel Counter-Upper.
 They haven't determined the amount of fuel required yet.</p>
-<p>Fuel required to launch a given module is based on its mass. Specifically,
+<p>Fuel required to launch a given <em>module</em> is based on its <em>mass</em>. Specifically,
 to find the fuel required for a module, take its mass, divide by three,
 round down, and subtract 2.</p>
 <p>For example:</p>
 <ul>
-<li>For a mass of 12, divide by 3 and round down to get 4,
-then subtract 2 to get 2.</li>
-<li>For a mass of 14, dividing by 3 and rounding down still yields 4, so
-the fuel required is also 2.</li>
-<li>For a mass of 1969, the fuel required is 654.</li>
-<li>For a mass of 100756, the fuel required is 33583.</li>
+<li>For a mass of <code>12</code>, divide by <code>3</code> and round down to get <code>4</code>,
+then subtract <code>2</code> to get <code>2</code>.</li>
+<li>For a mass of <code>14</code>, dividing by <code>3</code> and rounding down still yields <code>4</code>, so
+the fuel required is also <code>2</code>.</li>
+<li>For a mass of <code>1969</code>, the fuel required is <code>654</code>.</li>
+<li>For a mass of <code>100756</code>, the fuel required is <code>33583</code>.</li>
 </ul>
 <p>The Fuel Counter-Upper needs to know the total fuel requirement. To find it,
 individually calculate the fuel needed for the mass of each module
 (your puzzle input), then add together all the fuel values.</p>
-<p>What is the sum of the fuel requirements for all of the modules
+<p><em>What is the sum of the fuel requirements</em> for all of the modules
 on your spacecraft?</p>
 </div><h2 id='functions' class='section-header'><a href="#functions">Functions</a></h2>
 <table><tr class='module-item'><td><a class="fn" href="fn.input_generator.html" title='aoc_2019::day_01::input_generator fn'>input_generator</a></td><td class='docblock-short'></td></tr><tr class='module-item'><td><a class="fn" href="fn.solve_part_1.html" title='aoc_2019::day_01::solve_part_1 fn'>solve_part_1</a></td><td class='docblock-short'></td></tr><tr class='module-item'><td><a class="fn" href="fn.solve_part_2.html" title='aoc_2019::day_01::solve_part_2 fn'>solve_part_2</a></td><td class='docblock-short'><p>Part Two</p>
