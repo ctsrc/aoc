@@ -130,8 +130,6 @@ impl WireSegment
 
 fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
 {
-  println!("wfsls");
-
   let mut wire_segments = vec![];
 
   let mut x_prev = 0;
@@ -161,7 +159,6 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
     x_prev = x_end;
     y_prev = y_end;
     distance_walked += wire_segment_length;
-    println!("Distance walked: {}", distance_walked);
   }
 
   wire_segments
@@ -174,9 +171,6 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 
   let wire1 = wire_from_single_line_str(str_lines.next().unwrap());
   let wire2 = wire_from_single_line_str(str_lines.next().unwrap());
-
-  //println!("{:?}", wire1);
-  //println!("{:?}", wire2);
 
   (wire1, wire2)
 }
@@ -192,8 +186,6 @@ impl<'a> WireSegmentIntersection<'a>
 {
   fn new (wires_a: &'a Vec<WireSegment>, wires_b: &'a Vec<WireSegment>) -> Self
   {
-    println!("wsi");
-
     let wires_a = wires_a.iter().filter(|wire| wire.orientation == Orientation::Horizontal).collect();
     let wires_b = wires_b.iter().filter(|wire| wire.orientation == Orientation::Vertical).collect();
 
@@ -207,16 +199,12 @@ impl<'a> Iterator for WireSegmentIntersection<'a>
 
   fn next (&mut self) -> Option<Self::Item>
   {
-    //println!("next {:?}", self.index);
-
     while self.index.0 < self.wires_a.len()
     {
-      //println!("dot zero {}", self.index.0);
       let horizontal_wire = &self.wires_a[self.index.0];
 
       while self.index.1 < self.wires_b.len()
       {
-        //println!("dot one {}", self.index.1);
         let vertical_wire = &self.wires_b[self.index.1];
         self.index.1 += 1;
 
@@ -242,8 +230,6 @@ fn min_manhattan_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Ve
   let wire_segment_intersection = WireSegmentIntersection::new(wires_a, wires_b);
   for (horizontal_wire, vertical_wire) in wire_segment_intersection
   {
-    //println!("{:?} {:?}", horizontal_wire, vertical_wire);
-
     let x_distance = if vertical_wire.x0 >= 0   { vertical_wire.x0 }   else { -vertical_wire.x0 };
     let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
 
@@ -358,8 +344,6 @@ fn min_walking_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<
 
     if walking_distance < min_walking_distance
     {
-      println!("h: {:?}", horizontal_wire);
-      println!("v: {:?}", vertical_wire);
       min_walking_distance = walking_distance;
     }
   }
