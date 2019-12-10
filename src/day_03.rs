@@ -247,17 +247,17 @@ pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
   min_manhattan_distance
 }
 
-const EX1INPUT: &str =
+#[cfg(test)] const EX1INPUT: &str =
   "R8,U5,L5,D3\n\
    U7,R6,D4,L4";
 #[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6); }
 
-const EX2INPUT: &str =
+#[cfg(test)] const EX2INPUT: &str =
   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
    U62,R66,U55,R34,D71,R55,D58,R83";
 #[test] fn part_one_ex_2 () { assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159); }
 
-const EX3INPUT: &str =
+#[cfg(test)] const EX3INPUT: &str =
   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
 #[test] fn part_one_ex_3 () { assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135); }
