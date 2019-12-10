@@ -111,7 +111,6 @@ fn does_number_satisfy_conditions_part_two (n: u32) -> bool
   let mut did_any_digits_repeat_only_twice_in_group = false;
   for digit in digits.iter().skip(1)
   {
-    //print!("digit: {}, ... ", digit);
     if *digit  < prev_digit { return false; }
     if *digit == prev_digit { curr_repeat_count += 1; }
     else
@@ -120,7 +119,6 @@ fn does_number_satisfy_conditions_part_two (n: u32) -> bool
         { did_any_digits_repeat_only_twice_in_group = true; }
       curr_repeat_count = 1;
     }
-    //println!("rc: {}, only twice: {}", curr_repeat_count, did_any_digits_repeat_only_twice_in_group);
     prev_digit = *digit;
   }
   if curr_repeat_count == 2 { did_any_digits_repeat_only_twice_in_group = true; }
