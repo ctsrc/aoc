@@ -1,1 +1,1 @@
-initSidebarItems({"enum":[["Direction",""]],"fn":[["input_generator",""],["solve_part_1",""]],"struct":[["WireSegment",""]]});
+initSidebarItems({"enum":[["Direction",""],["Orientation",""]],"fn":[["input_generator",""],["solve_part_1",""],["solve_part_2","Part Two"]],"struct":[["WireSegment",""]]});
