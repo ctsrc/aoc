@@ -164,20 +164,39 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 
 struct WireSegmentIntersectionFinder<'a>
 {
-  index: (usize, usize),
-  segments_a: Vec<&'a WireSegment>,
-  segments_b: Vec<&'a WireSegment>,
+  index: (usize, usize, usize),
+  segments_a: &'a Vec<WireSegment>,
+  vertical_segments_b: Vec<&'a WireSegment>,
+  horizontal_segments_b: Vec<&'a WireSegment>,
 }
 
 impl<'a> WireSegmentIntersectionFinder<'a>
 {
-  fn new (segments_a: &'a Vec<WireSegment>, segments_b: &'a Vec<WireSegment>) -> Self
+  fn new (wire_segments_a: &'a Vec<WireSegment>, wire_segments_b: &'a Vec<WireSegment>) -> Self
   {
-    let segments_a = segments_a.iter().filter(|segment| segment.orientation == Orientation::Horizontal).collect();
-    let segments_b = segments_b.iter().filter(|segment| segment.orientation == Orientation::Vertical).collect();
+    let mut vertical_segments_b   = vec![];
+    let mut horizontal_segments_b = vec![];
 
-    Self { index: (0, 0), segments_a, segments_b, }
+    for segment in wire_segments_b
+    {
+      if segment.orientation  == Orientation::Vertical { vertical_segments_b.push(segment); }
+      else                                             { horizontal_segments_b.push(segment); }
+    }
+
+    Self
+    {
+      index: (0, 0, 0),
+      segments_a: wire_segments_a,
+      vertical_segments_b,
+      horizontal_segments_b
+    }
   }
+}
+
+fn segments_intersect (horizontal_segment: &WireSegment, vertical_segment: &WireSegment) -> bool
+{
+  horizontal_segment.x0 < vertical_segment.x0 && horizontal_segment.x1 > vertical_segment.x1
+    && vertical_segment.y0 < horizontal_segment.y0 && vertical_segment.y1 > horizontal_segment.y1
 }
 
 impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
@@ -186,23 +205,31 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 
   fn next (&mut self) -> Option<Self::Item>
   {
-    while self.index.0 < self.segments_a.len()
+    for segment_a in &self.segments_a[self.index.0..]
     {
-      let horizontal_segment = &self.segments_a[self.index.0];
-
-      while self.index.1 < self.segments_b.len()
+      if segment_a.orientation == Orientation::Horizontal
       {
-        let vertical_segment = &self.segments_b[self.index.1];
-        self.index.1 += 1;
-
-        if horizontal_segment.x0 < vertical_segment.x0 && horizontal_segment.x1 > vertical_segment.x1
-          && vertical_segment.y0 < horizontal_segment.y0 && vertical_segment.y1 > horizontal_segment.y1
+        let horizontal_segment = segment_a;
+        for vertical_segment in &self.vertical_segments_b[self.index.1..]
         {
-          return Some((horizontal_segment, vertical_segment));
+          self.index.1 += 1;
+          if segments_intersect(horizontal_segment, vertical_segment)
+            { return Some((horizontal_segment, vertical_segment)); }
         }
+        self.index.1 = 0;
+      }
+      else
+      {
+        let vertical_segment = segment_a;
+        for horizontal_segment in &self.horizontal_segments_b[self.index.2..]
+        {
+          self.index.2 += 1;
+          if segments_intersect(horizontal_segment, vertical_segment)
+          { return Some((horizontal_segment, vertical_segment)); }
+        }
+        self.index.2 = 0;
       }
 
-      self.index.1 = 0;
       self.index.0 += 1;
     }
 
@@ -211,14 +238,11 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 }
 
 #[aoc(day3, part1)]
-pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
+pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
 
-  let wire_segment_intersections_1 = WireSegmentIntersectionFinder::new(&input_wires.0, &input_wires.1);
-  let wire_segment_intersections_2 = WireSegmentIntersectionFinder::new(&input_wires.1, &input_wires.0);
-
-  for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
+  for (horizontal_segment, vertical_segment) in WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
   {
     let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
     let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
@@ -301,14 +325,11 @@ pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 ///
 /// *What is the fewest combined steps the wires must take to reach an intersection?*
 #[aoc(day3, part2)]
-pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
+pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
 {
   let mut min_walking_distance = std::u32::MAX;
 
-  let wire_segment_intersections_1 = WireSegmentIntersectionFinder::new(&input_wires.0, &input_wires.1);
-  let wire_segment_intersections_2 = WireSegmentIntersectionFinder::new(&input_wires.1, &input_wires.0);
-
-  for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
+  for (horizontal_segment, vertical_segment) in WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
   {
     let horizontal_walking_distance_remaining =
       if horizontal_segment.direction == Direction::Right { vertical_segment.x0   - horizontal_segment.x0 }
