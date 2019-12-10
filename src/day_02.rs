@@ -217,5 +217,31 @@ pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
 #[aoc(day2, part2)]
 pub fn solve_part_2 (input_program: &Vec<Intcode>) -> u16
 {
-  unimplemented!();
+  let mut noun = 0;
+  let mut verb = 0;
+
+  'outer: while noun <= 99
+  {
+    verb = 0;
+
+    while verb <= 99
+    {
+      let mut program = input_program.clone();
+      program[1] = noun;
+      program[2] = verb;
+
+      let program_output = run_intcode_program(&mut program)[0];
+
+      if program_output == 19690720
+      {
+        break 'outer;
+      }
+
+      verb += 1;
+    }
+
+    noun += 1;
+  }
+
+  (100 * noun + verb) as u16
 }
