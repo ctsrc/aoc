@@ -6,7 +6,7 @@ My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
 |-----|-------------|--------|--------|
 |   1 | [The Tyranny of the Rocket Equation](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/) | [Solved](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_1.html) ⭐ | [Solved](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_2.html) ⭐ |
 |   2 | [1202 Program Alarm](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/) | [Solved](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/fn.solve_part_1.html) ⭐ | [Solved](https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/fn.solve_part_2.html) ⭐ |
-|   3 | | Pending | Pending |
+|   3 | Crossed Wires | In progress | Pending |
 |   4 | | Pending | Pending |
 |   5 | | Pending | Pending |
 |   6 | | Pending | Pending |
