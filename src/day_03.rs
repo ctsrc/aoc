@@ -165,18 +165,18 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 struct WireSegmentIntersection<'a>
 {
   index: (usize, usize),
-  wires_a: Vec<&'a WireSegment>,
-  wires_b: Vec<&'a WireSegment>,
+  segments_a: Vec<&'a WireSegment>,
+  segments_b: Vec<&'a WireSegment>,
 }
 
 impl<'a> WireSegmentIntersection<'a>
 {
-  fn new (wires_a: &'a Vec<WireSegment>, wires_b: &'a Vec<WireSegment>) -> Self
+  fn new (segments_a: &'a Vec<WireSegment>, segments_b: &'a Vec<WireSegment>) -> Self
   {
-    let wires_a = wires_a.iter().filter(|wire| wire.orientation == Orientation::Horizontal).collect();
-    let wires_b = wires_b.iter().filter(|wire| wire.orientation == Orientation::Vertical).collect();
+    let segments_a = segments_a.iter().filter(|segment| segment.orientation == Orientation::Horizontal).collect();
+    let segments_b = segments_b.iter().filter(|segment| segment.orientation == Orientation::Vertical).collect();
 
-    Self { index: (0, 0), wires_a, wires_b, }
+    Self { index: (0, 0), segments_a, segments_b, }
   }
 }
 
@@ -186,19 +186,19 @@ impl<'a> Iterator for WireSegmentIntersection<'a>
 
   fn next (&mut self) -> Option<Self::Item>
   {
-    while self.index.0 < self.wires_a.len()
+    while self.index.0 < self.segments_a.len()
     {
-      let horizontal_wire = &self.wires_a[self.index.0];
+      let horizontal_segment = &self.segments_a[self.index.0];
 
-      while self.index.1 < self.wires_b.len()
+      while self.index.1 < self.segments_b.len()
       {
-        let vertical_wire = &self.wires_b[self.index.1];
+        let vertical_segment = &self.segments_b[self.index.1];
         self.index.1 += 1;
 
-        if horizontal_wire.x0 < vertical_wire.x0 && horizontal_wire.x1 > vertical_wire.x1
-          && vertical_wire.y0 < horizontal_wire.y0 && vertical_wire.y1 > horizontal_wire.y1
+        if horizontal_segment.x0 < vertical_segment.x0 && horizontal_segment.x1 > vertical_segment.x1
+          && vertical_segment.y0 < horizontal_segment.y0 && vertical_segment.y1 > horizontal_segment.y1
         {
-          return Some((horizontal_wire, vertical_wire));
+          return Some((horizontal_segment, vertical_segment));
         }
       }
 
@@ -218,10 +218,10 @@ pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
   let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
   let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
 
-  for (horizontal_wire, vertical_wire) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
+  for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
-    let x_distance = if vertical_wire.x0 >= 0   { vertical_wire.x0 }   else { -vertical_wire.x0 };
-    let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
+    let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
+    let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
 
     let manhattan_distance = (x_distance + y_distance) as u16;
 
@@ -308,18 +308,18 @@ pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
   let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
   let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
 
-  for (horizontal_wire, vertical_wire) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
+  for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
     let horizontal_walking_distance_remaining =
-      if horizontal_wire.direction == Direction::Right { vertical_wire.x0   - horizontal_wire.x0 }
-      else                                             { horizontal_wire.x1 - vertical_wire.x0   };
+      if horizontal_segment.direction == Direction::Right { vertical_segment.x0   - horizontal_segment.x0 }
+      else                                                { horizontal_segment.x1 - vertical_segment.x0   };
 
     let vertical_walking_distance_remaining =
-      if vertical_wire.direction == Direction::Up { horizontal_wire.y0 - vertical_wire.y0   }
-      else                                        { vertical_wire.y1   - horizontal_wire.y0 };
+      if vertical_segment.direction == Direction::Up { horizontal_segment.y0 - vertical_segment.y0   }
+      else                                           { vertical_segment.y1   - horizontal_segment.y0 };
 
     let walking_distance =
-      (horizontal_wire.distance_walked + vertical_wire.distance_walked +
+      (horizontal_segment.distance_walked + vertical_segment.distance_walked +
        horizontal_walking_distance_remaining + vertical_walking_distance_remaining) as u32;
 
     if walking_distance < min_walking_distance
