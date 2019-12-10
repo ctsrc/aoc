@@ -185,6 +185,66 @@
 <span id="185">185</span>
 <span id="186">186</span>
 <span id="187">187</span>
+<span id="188">188</span>
+<span id="189">189</span>
+<span id="190">190</span>
+<span id="191">191</span>
+<span id="192">192</span>
+<span id="193">193</span>
+<span id="194">194</span>
+<span id="195">195</span>
+<span id="196">196</span>
+<span id="197">197</span>
+<span id="198">198</span>
+<span id="199">199</span>
+<span id="200">200</span>
+<span id="201">201</span>
+<span id="202">202</span>
+<span id="203">203</span>
+<span id="204">204</span>
+<span id="205">205</span>
+<span id="206">206</span>
+<span id="207">207</span>
+<span id="208">208</span>
+<span id="209">209</span>
+<span id="210">210</span>
+<span id="211">211</span>
+<span id="212">212</span>
+<span id="213">213</span>
+<span id="214">214</span>
+<span id="215">215</span>
+<span id="216">216</span>
+<span id="217">217</span>
+<span id="218">218</span>
+<span id="219">219</span>
+<span id="220">220</span>
+<span id="221">221</span>
+<span id="222">222</span>
+<span id="223">223</span>
+<span id="224">224</span>
+<span id="225">225</span>
+<span id="226">226</span>
+<span id="227">227</span>
+<span id="228">228</span>
+<span id="229">229</span>
+<span id="230">230</span>
+<span id="231">231</span>
+<span id="232">232</span>
+<span id="233">233</span>
+<span id="234">234</span>
+<span id="235">235</span>
+<span id="236">236</span>
+<span id="237">237</span>
+<span id="238">238</span>
+<span id="239">239</span>
+<span id="240">240</span>
+<span id="241">241</span>
+<span id="242">242</span>
+<span id="243">243</span>
+<span id="244">244</span>
+<span id="245">245</span>
+<span id="246">246</span>
+<span id="247">247</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -358,20 +418,80 @@
 <span class="attribute">#[<span class="ident">test</span>]</span> <span class="kw">fn</span> <span class="ident">part_one_ex_3</span> () { <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">run_intcode_program</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input_generator</span>(<span class="string">&quot;2,4,4,5,99,0&quot;</span>)),         <span class="kw-2">&amp;</span>[<span class="number">2</span>,<span class="number">4</span>,<span class="number">4</span>,<span class="number">5</span>,<span class="number">99</span>,<span class="number">9801</span>]); }
 <span class="attribute">#[<span class="ident">test</span>]</span> <span class="kw">fn</span> <span class="ident">part_one_ex_4</span> () { <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">run_intcode_program</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input_generator</span>(<span class="string">&quot;1,1,1,4,99,5,6,0,99&quot;</span>) ), <span class="kw-2">&amp;</span>[<span class="number">30</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">4</span>,<span class="number">2</span>,<span class="number">5</span>,<span class="number">6</span>,<span class="number">0</span>,<span class="number">99</span>]); }
 
-<span class="comment">/*
-/// ### Part Two
-///
-/// [https://adventofcode.com/2019/day/2#part2](https://adventofcode.com/2019/day/2#part2)
-///
-#[aoc(day2, part2)]
-pub fn solve_part_2 (input_masses: &amp;Vec&lt;Mass&gt;) -&gt; ()
+<span class="doccomment">/// ### Part Two</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// [https://adventofcode.com/2019/day/2#part2](https://adventofcode.com/2019/day/2#part2)</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// &quot;Good, the new computer seems to be working correctly! *Keep it nearby* during this mission -</span>
+<span class="doccomment">/// you&#39;ll probably use it again. Real Intcode computers support many more features than your</span>
+<span class="doccomment">/// new one, but we&#39;ll let you know what they are as you need them.&quot;</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// &quot;However, your current priority should be to complete your gravity assist around the Moon.</span>
+<span class="doccomment">/// For this mission to succeed, we should settle on some terminology for the parts you&#39;ve</span>
+<span class="doccomment">/// already built.&quot;</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Intcode programs are given as a list of integers; these values are used as the initial</span>
+<span class="doccomment">/// state for the computer&#39;s *memory*. When you run an Intcode program, make sure to start</span>
+<span class="doccomment">/// by initializing memory to the program&#39;s values. A position in memory is called an *address*</span>
+<span class="doccomment">/// (for example, the first value in memory is at &quot;address 0&quot;).</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Opcodes (like `1`, `2`, or `99`) mark the beginning of an *instruction*. The values used</span>
+<span class="doccomment">/// immediately after an opcode, if any, are called the instruction&#39;s *parameters*. For example,</span>
+<span class="doccomment">/// in the instruction `1,2,3,4`, `1` is the opcode; `2`, `3`, and `4` are the parameters.</span>
+<span class="doccomment">/// The instruction `99` contains only an opcode and has no parameters.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The address of the current instruction is called the *instruction pointer*; it starts at `0`.</span>
+<span class="doccomment">/// After an instruction finishes, the instruction pointer increases by *the number of values</span>
+<span class="doccomment">/// in the instruction*; until you add more instructions to the computer, this is always `4`</span>
+<span class="doccomment">/// (`1` opcode + `3` parameters) for the add and multiply instructions. (The halt instruction</span>
+<span class="doccomment">/// would increase the instruction pointer by `1`, but it halts the program instead.)</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// &quot;With terminology out of the way, we&#39;re ready to proceed. To complete the gravity assist,</span>
+<span class="doccomment">/// you need to *determine what pair of inputs produces the output `19690720`*.&quot;</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The inputs should still be provided to the program by replacing the values at addresses</span>
+<span class="doccomment">/// `1` and `2`, just like before. In this program, the value placed in address `1` is called</span>
+<span class="doccomment">/// the *noun*, and the value placed in address `2` is called the *verb*. Each of the two input</span>
+<span class="doccomment">/// values will be between `0` and `99`, inclusive.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Once the program has halted, its output is available at address `0`, also just like before.</span>
+<span class="doccomment">/// Each time you try a pair of inputs, make sure you first *reset the computer&#39;s memory</span>
+<span class="doccomment">/// to the values in the program* (your puzzle input) - in other words, don&#39;t reuse memory</span>
+<span class="doccomment">/// from a previous attempt.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Find the input *noun* and *verb* that cause the program to produce the output `19690720`.</span>
+<span class="doccomment">/// *What is `100 * noun + verb`?* (For example, if `noun=12` and `verb=2`, the answer would be</span>
+<span class="doccomment">/// `1202`.)</span>
+<span class="attribute">#[<span class="ident">aoc</span>(<span class="ident">day2</span>, <span class="ident">part2</span>)]</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_2</span> (<span class="ident">input_program</span>: <span class="kw-2">&amp;</span><span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Intcode</span><span class="op">&gt;</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u16</span>
 {
-  unimplemented!();
-}
+  <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">noun</span> <span class="op">=</span> <span class="number">0</span>;
+  <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">verb</span> <span class="op">=</span> <span class="number">0</span>;
 
-#[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&amp;input_generator(&quot;&quot;)), []); }
-#[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&amp;input_generator(&quot;&quot;)), []); }
-#[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&amp;input_generator(&quot;&quot;)), []); }
-*/</span>
+  <span class="lifetime">&#39;outer</span>: <span class="kw">while</span> <span class="ident">noun</span> <span class="op">&lt;</span><span class="op">=</span> <span class="number">99</span>
+  {
+    <span class="ident">verb</span> <span class="op">=</span> <span class="number">0</span>;
+
+    <span class="kw">while</span> <span class="ident">verb</span> <span class="op">&lt;</span><span class="op">=</span> <span class="number">99</span>
+    {
+      <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">program</span> <span class="op">=</span> <span class="ident">input_program</span>.<span class="ident">clone</span>();
+      <span class="ident">program</span>[<span class="number">1</span>] <span class="op">=</span> <span class="ident">noun</span>;
+      <span class="ident">program</span>[<span class="number">2</span>] <span class="op">=</span> <span class="ident">verb</span>;
+
+      <span class="kw">let</span> <span class="ident">program_output</span> <span class="op">=</span> <span class="ident">run_intcode_program</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">program</span>)[<span class="number">0</span>];
+
+      <span class="kw">if</span> <span class="ident">program_output</span> <span class="op">=</span><span class="op">=</span> <span class="number">19690720</span>
+      {
+        <span class="kw">break</span> <span class="lifetime">&#39;outer</span>;
+      }
+
+      <span class="ident">verb</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>;
+    }
+
+    <span class="ident">noun</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>;
+  }
+
+  (<span class="number">100</span> <span class="op">*</span> <span class="ident">noun</span> <span class="op">+</span> <span class="ident">verb</span>) <span class="kw">as</span> <span class="ident">u16</span>
+}
 </pre></div>
 </section><section id="search" class="content hidden"></section><section class="footer"></section><aside id="help" class="hidden"><div><h1 class="hidden">Help</h1><div class="shortcuts"><h2>Keyboard Shortcuts</h2><dl><dt><kbd>?</kbd></dt><dd>Show this help dialog</dd><dt><kbd>S</kbd></dt><dd>Focus the search field</dd><dt><kbd>↑</kbd></dt><dd>Move up in search results</dd><dt><kbd>↓</kbd></dt><dd>Move down in search results</dd><dt><kbd>↹</kbd></dt><dd>Switch tab</dd><dt><kbd>&#9166;</kbd></dt><dd>Go to active search result</dd><dt><kbd>+</kbd></dt><dd>Expand all sections</dd><dt><kbd>-</kbd></dt><dd>Collapse all sections</dd></dl></div><div class="infos"><h2>Search Tricks</h2><p>Prefix searches with a type followed by a colon (e.g., <code>fn:</code>) to restrict the search to a given type.</p><p>Accepted types are: <code>fn</code>, <code>mod</code>, <code>struct</code>, <code>enum</code>, <code>trait</code>, <code>type</code>, <code>macro</code>, and <code>const</code>.</p><p>Search functions by type signature (e.g., <code>vec -> usize</code> or <code>* -> vec</code>)</p><p>Search multiple things at once by splitting your query with comma (e.g., <code>str,u8</code> or <code>String,struct:Vec,test</code>)</p></div></div></aside><script>window.rootPath = "../../";window.currentCrate = "aoc_2019";</script><script src="../../aliases.js"></script><script src="../../main.js"></script><script src="../../source-script.js"></script><script src="../../source-files.js"></script><script defer src="../../search-index.js"></script></body></html>
