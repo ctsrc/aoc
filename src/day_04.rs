@@ -76,14 +76,58 @@ pub fn solve_part_1 (input_range: &RangeInclusive<u32>) -> usize
 #[test] fn part_one_ex_2 () { assert_eq!(does_number_satisfy_conditions(223450), false); }
 #[test] fn part_one_ex_3 () { assert_eq!(does_number_satisfy_conditions(123789), false); }
 
-/*
 /// ### Part Two
 ///
 /// [https://adventofcode.com/2019/day/4#part2](https://adventofcode.com/2019/day/4#part2)
 ///
+/// An Elf just remembered one more important detail: the two adjacent matching digits
+/// *are not part of a larger group of matching digits*.
+///
+/// Given this additional criterion, but still ignoring the range rule,
+/// the following are now true:
+///
+///   * `112233` meets these criteria because the digits never decrease
+///     and all repeated digits are exactly two digits long.
+///   * `123444` no longer meets the criteria
+///     (the repeated `44` is part of a larger group of `444`).
+///   * `111122` meets the criteria (even though `1` is repeated more than twice,
+///     it still contains a double `22`).
+///
+/// *How many different passwords* within the range given in your puzzle input
+/// meet all of the criteria?
 #[aoc(day4, part2)]
-pub fn solve_part_2 (input_range: &RangeInclusive<u32>) -> ()
+pub fn solve_part_2 (input_range: &RangeInclusive<u32>) -> usize
 {
-  unimplemented!();
+  let input_range = input_range.clone();
+  input_range.filter(|&n| does_number_satisfy_conditions_part_two(n)).collect::<Vec<_>>().len()
 }
-*/
+
+fn does_number_satisfy_conditions_part_two (n: u32) -> bool
+{
+  let digits: Vec<_> = (0..6).rev().map(|i| (n / 10_u32.pow(i)) % 10).collect();
+
+  let mut prev_digit = digits[0];
+  let mut curr_repeat_count = 1;
+  let mut did_any_digits_repeat_only_twice_in_group = false;
+  for digit in digits.iter().skip(1)
+  {
+    //print!("digit: {}, ... ", digit);
+    if *digit  < prev_digit { return false; }
+    if *digit == prev_digit { curr_repeat_count += 1; }
+    else
+    {
+      if curr_repeat_count == 2
+        { did_any_digits_repeat_only_twice_in_group = true; }
+      curr_repeat_count = 1;
+    }
+    //println!("rc: {}, only twice: {}", curr_repeat_count, did_any_digits_repeat_only_twice_in_group);
+    prev_digit = *digit;
+  }
+  if curr_repeat_count == 2 { did_any_digits_repeat_only_twice_in_group = true; }
+
+  did_any_digits_repeat_only_twice_in_group
+}
+
+#[test] fn part_two_ex_1 () { assert_eq!(does_number_satisfy_conditions_part_two(112233), true); }
+#[test] fn part_two_ex_2 () { assert_eq!(does_number_satisfy_conditions_part_two(123444), false); }
+#[test] fn part_two_ex_3 () { assert_eq!(does_number_satisfy_conditions_part_two(111122), true); }
