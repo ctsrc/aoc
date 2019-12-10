@@ -134,10 +134,10 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
     let (orientation, direction) =
       match &wire_segment_str.chars().next().unwrap()
       {
-        'U' => { y_end += wire_segment_length; ( Orientation::Vertical,   Direction::Up   ) },
-        'R' => { x_end += wire_segment_length; ( Orientation::Horizontal, Direction::Right) },
-        'D' => { y_end -= wire_segment_length; ( Orientation::Vertical,   Direction::Down )  },
-        'L' => { x_end -= wire_segment_length; ( Orientation::Horizontal, Direction::Left )  },
+        'U' => { y_end += wire_segment_length; (Orientation::Vertical,   Direction::Up   ) },
+        'R' => { x_end += wire_segment_length; (Orientation::Horizontal, Direction::Right) },
+        'D' => { y_end -= wire_segment_length; (Orientation::Vertical,   Direction::Down ) },
+        'L' => { x_end -= wire_segment_length; (Orientation::Horizontal, Direction::Left ) },
         _ => panic!("Bad wire segment format."),
       };
 
