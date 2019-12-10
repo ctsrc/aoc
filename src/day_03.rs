@@ -87,7 +87,7 @@
 
 use aoc_runner_derive::{aoc_generator, aoc};
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Direction
 {
   Undefined,
@@ -103,6 +103,16 @@ pub struct WireSegment
   y0: i16,
   x1: i16,
   y1: i16,
+}
+
+impl WireSegment
+{
+  fn new (direction: Direction, x_prev: i16, y_prev: i16, x_end: i16, y_end: i16) -> Self
+  {
+    let (x0, x1) = if x_prev <= x_end { (x_prev, x_end) } else { (x_end, x_prev) };
+    let (y0, y1) = if y_prev <= y_end { (y_prev, y_end) } else { (y_end, y_prev) };
+    Self { direction, x0, y0, x1, y1, }
+  }
 }
 
 fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
@@ -129,14 +139,7 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
       _ => panic!("Bad wire segment format."),
     }
 
-    wire_segments.push(WireSegment
-    {
-      direction,
-      x0: x_prev,
-      y0: y_prev,
-      x1: x_end,
-      y1: y_end,
-    });
+    wire_segments.push(WireSegment::new(direction, x_prev, y_prev, x_end, y_end));
 
     x_prev = x_end;
     y_prev = y_end;
@@ -149,19 +152,48 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
 pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 {
   let mut str_lines = input.lines();
+
   let wire1 = wire_from_single_line_str(str_lines.next().unwrap());
   let wire2 = wire_from_single_line_str(str_lines.next().unwrap());
 
-  println!("{:?}", wire1);
-  println!("{:?}", wire2);
+  //println!("{:?}", wire1);
+  //println!("{:?}", wire2);
 
   (wire1, wire2)
+}
+
+fn min_manhattan_distance_intersection (wires_a: &Vec<WireSegment>, wires_b: &Vec<WireSegment>) -> u16
+{
+  let mut min_manhattan_distance = std::u16::MAX;
+
+  for horizontal_wire in wires_a.iter().filter(|wire| wire.direction == Direction::Horizontal)
+    {
+      for vertical_wire in wires_b.iter().filter(|wire| wire.direction == Direction::Vertical)
+        {
+          if horizontal_wire.x0 < vertical_wire.x0 && horizontal_wire.x1 > vertical_wire.x1
+            && vertical_wire.y0 < horizontal_wire.y0 && vertical_wire.y1 > horizontal_wire.y1
+          {
+            let x_distance = if vertical_wire.x0 >= 0 { vertical_wire.x0 } else { -vertical_wire.x0 };
+            let y_distance = if horizontal_wire.y0 >= 0 { horizontal_wire.y0 } else { -horizontal_wire.y0 };
+
+            let manhattan_distance = (x_distance + y_distance) as u16;
+
+            if manhattan_distance < min_manhattan_distance
+            {
+              min_manhattan_distance = manhattan_distance;
+            }
+          }
+        }
+    }
+
+  min_manhattan_distance
 }
 
 #[aoc(day3, part1)]
 pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
-  unimplemented!();
+  std::cmp::min(min_manhattan_distance_intersection(&input_wires.0, &input_wires.1),
+            min_manhattan_distance_intersection(&input_wires.1, &input_wires.0))
 }
 
 const P1EX1INPUT: &str =
