@@ -11,5 +11,5 @@ keywords = ["aoc", "advent-of-code", "aoc2019", "advent-of-code-2019", "programm
 edition = "2018"
 
 [dependencies]
-aoc-runner = "*"
-aoc-runner-derive = "*"
+aoc-runner = "0.3.0"
+aoc-runner-derive = "0.3.0"
