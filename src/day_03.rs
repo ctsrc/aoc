@@ -164,10 +164,12 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 
 struct WireSegmentIntersectionFinder<'a>
 {
-  index: (usize, usize, usize),
   segments_a: &'a Vec<WireSegment>,
+  index_a: usize,
   vertical_segments_b: Vec<&'a WireSegment>,
+  index_vb: usize,
   horizontal_segments_b: Vec<&'a WireSegment>,
+  index_hb: usize,
 }
 
 impl<'a> WireSegmentIntersectionFinder<'a>
@@ -185,10 +187,12 @@ impl<'a> WireSegmentIntersectionFinder<'a>
 
     Self
     {
-      index: (0, 0, 0),
       segments_a: wire_segments_a,
+      index_a: 0,
       vertical_segments_b,
-      horizontal_segments_b
+      index_vb: 0,
+      horizontal_segments_b,
+      index_hb: 0,
     }
   }
 }
@@ -205,32 +209,32 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 
   fn next (&mut self) -> Option<Self::Item>
   {
-    for segment_a in &self.segments_a[self.index.0..]
+    for segment_a in &self.segments_a[self.index_a..]
     {
       if segment_a.orientation == Orientation::Horizontal
       {
         let horizontal_segment = segment_a;
-        for vertical_segment in &self.vertical_segments_b[self.index.1..]
+        for vertical_segment in &self.vertical_segments_b[self.index_vb..]
         {
-          self.index.1 += 1;
+          self.index_vb += 1;
           if segments_intersect(horizontal_segment, vertical_segment)
             { return Some((horizontal_segment, vertical_segment)); }
         }
-        self.index.1 = 0;
+        self.index_vb = 0;
       }
       else
       {
         let vertical_segment = segment_a;
-        for horizontal_segment in &self.horizontal_segments_b[self.index.2..]
+        for horizontal_segment in &self.horizontal_segments_b[self.index_hb..]
         {
-          self.index.2 += 1;
+          self.index_hb += 1;
           if segments_intersect(horizontal_segment, vertical_segment)
             { return Some((horizontal_segment, vertical_segment)); }
         }
-        self.index.2 = 0;
+        self.index_hb = 0;
       }
 
-      self.index.0 += 1;
+      self.index_a += 1;
     }
 
     None
