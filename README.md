@@ -52,7 +52,14 @@ Install the [cargo-aoc](https://github.com/gobanos/cargo-aoc) helper.
 cargo install cargo-aoc
 ```
 
-Then run the solutions
+Then run the solution for any of the implemented days (refer to list above).
+
+```bash
+cargo aoc -d <day>
+```
+
+Without an argument of day provided, cargo-aoc runs
+the solution for the highest implemented day.
 
 ```bash
 cargo aoc
