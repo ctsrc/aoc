@@ -88,10 +88,10 @@
 use aoc_runner_derive::{aoc_generator, aoc};
 
 #[derive(Debug, PartialEq)]
-pub enum Orientation { Undefined, Vertical, Horizontal }
+pub enum Orientation { Vertical, Horizontal }
 
 #[derive(Debug, PartialEq)]
-pub enum Direction   { Undefined, Up, Right, Down, Left }
+pub enum Direction   { Up, Right, Down, Left }
 
 #[derive(Debug)]
 pub struct WireSegment
@@ -126,21 +126,20 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
 
   for wire_segment_str in single_line.split(',')
   {
-    let mut orientation = Orientation::Undefined;
-    let mut direction   = Direction::Undefined;
     let mut x_end = x_prev;
     let mut y_end = y_prev;
 
     let wire_segment_length = &wire_segment_str[1..].parse::<i32>().unwrap();
 
-    match &wire_segment_str.chars().next().unwrap()
-    {
-      'U' => { y_end += wire_segment_length; orientation = Orientation::Vertical;   direction = Direction::Up;    },
-      'R' => { x_end += wire_segment_length; orientation = Orientation::Horizontal; direction = Direction::Right; },
-      'D' => { y_end -= wire_segment_length; orientation = Orientation::Vertical;   direction = Direction::Down;  },
-      'L' => { x_end -= wire_segment_length; orientation = Orientation::Horizontal; direction = Direction::Left;  },
-      _ => panic!("Bad wire segment format."),
-    }
+    let (orientation, direction) =
+      match &wire_segment_str.chars().next().unwrap()
+      {
+        'U' => { y_end += wire_segment_length; ( Orientation::Vertical,   Direction::Up   ) },
+        'R' => { x_end += wire_segment_length; ( Orientation::Horizontal, Direction::Right) },
+        'D' => { y_end -= wire_segment_length; ( Orientation::Vertical,   Direction::Down )  },
+        'L' => { x_end -= wire_segment_length; ( Orientation::Horizontal, Direction::Left )  },
+        _ => panic!("Bad wire segment format."),
+      };
 
     wire_segments.push(WireSegment::new(orientation, direction, distance_walked, x_prev, y_prev, x_end, y_end));
 
