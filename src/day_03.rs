@@ -87,22 +87,79 @@
 
 use aoc_runner_derive::{aoc_generator, aoc};
 
-pub struct Vec2
+#[derive(Debug)]
+pub enum Direction
 {
-  x: i16,
-  y: i16,
+  Undefined,
+  Vertical,
+  Horizontal,
+}
+
+#[derive(Debug)]
+pub struct WireSegment
+{
+  direction: Direction,
+  x0: i16,
+  y0: i16,
+  x1: i16,
+  y1: i16,
+}
+
+fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
+{
+  let mut wire_segments = vec![];
+
+  let mut x_prev = 0;
+  let mut y_prev = 0;
+
+  for wire_segment_str in single_line.split(',')
+  {
+    let mut direction = Direction::Undefined;
+    let mut x_end = x_prev;
+    let mut y_end = y_prev;
+
+    let wire_segment_length = &wire_segment_str[1..].parse::<i16>().unwrap();
+
+    match &wire_segment_str.chars().next().unwrap()
+    {
+      'U' => { y_end += wire_segment_length; direction = Direction::Vertical; },
+      'R' => { x_end += wire_segment_length; direction = Direction::Horizontal; },
+      'D' => { y_end -= wire_segment_length; direction = Direction::Vertical; },
+      'L' => { x_end -= wire_segment_length; direction = Direction::Horizontal; },
+      _ => panic!("Bad wire segment format."),
+    }
+
+    wire_segments.push(WireSegment
+    {
+      direction,
+      x0: x_prev,
+      y0: y_prev,
+      x1: x_end,
+      y1: y_end,
+    });
+
+    x_prev = x_end;
+    y_prev = y_end;
+  }
+
+  wire_segments
 }
 
 #[aoc_generator(day3)]
-pub fn input_generator (input: &str) -> (Vec<Vec2>, Vec<Vec2>)
+pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 {
-  let result = (vec![], vec![]);
-  unimplemented!();
-  result
+  let mut str_lines = input.lines();
+  let wire1 = wire_from_single_line_str(str_lines.next().unwrap());
+  let wire2 = wire_from_single_line_str(str_lines.next().unwrap());
+
+  println!("{:?}", wire1);
+  println!("{:?}", wire2);
+
+  (wire1, wire2)
 }
 
 #[aoc(day3, part1)]
-pub fn solve_part_1 (input_wires: &(Vec<Vec2>, Vec<Vec2>)) -> u16
+pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   unimplemented!();
 }
@@ -128,7 +185,7 @@ const P1EX3INPUT: &str =
 /// [https://adventofcode.com/2019/day/3#part2](https://adventofcode.com/2019/day/3#part2)
 ///
 #[aoc(day3, part2)]
-pub fn solve_part_2 (input_wires: &(Vec<Vec2>, Vec<Vec2>)) -> ()
+pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> ()
 {
   unimplemented!();
 }
