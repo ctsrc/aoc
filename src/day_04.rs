@@ -38,24 +38,38 @@
 //! *How many different passwords* within the range given in your puzzle input
 //! meet these criteria?
 
-use std::ops::Range;
+use std::ops::RangeInclusive;
 use aoc_runner_derive::{aoc_generator, aoc};
 
 #[aoc_generator(day4)]
-pub fn input_generator (input: &str) -> Range<u32>
+pub fn input_generator (input: &str) -> RangeInclusive<u32>
 {
-  unimplemented!();
+  let ends: Vec<_> = input.split('-').map(|n_str| n_str.parse::<u32>().unwrap()).collect();
+  let (low, high) = (ends[0], ends[1]);
+  low..=high
 }
 
 fn does_number_satisfy_conditions (n: u32) -> bool
 {
-  unimplemented!();
+  let digits: Vec<_> = (0..6).rev().map(|i| (n / 10_u32.pow(i)) % 10).collect();
+
+  let mut did_any_digit_repeat = false;
+  let mut prev_digit = digits[0];
+  for digit in digits.iter().skip(1)
+  {
+    if *digit  < prev_digit { return false; }
+    if *digit == prev_digit { did_any_digit_repeat = true; }
+    prev_digit = *digit;
+  }
+
+  did_any_digit_repeat
 }
 
 #[aoc(day4, part1)]
-pub fn solve_part_1 (input_range: &Range<u32>) -> u32
+pub fn solve_part_1 (input_range: &RangeInclusive<u32>) -> usize
 {
-  unimplemented!();
+  let input_range = input_range.clone();
+  input_range.filter(|&n| does_number_satisfy_conditions(n)).collect::<Vec<_>>().len()
 }
 
 #[test] fn part_one_ex_1 () { assert_eq!(does_number_satisfy_conditions(111111), true); }
@@ -68,7 +82,7 @@ pub fn solve_part_1 (input_range: &Range<u32>) -> u32
 /// [https://adventofcode.com/2019/day/4#part2](https://adventofcode.com/2019/day/4#part2)
 ///
 #[aoc(day4, part2)]
-pub fn solve_part_2 (input_range: &Range<u32>) -> ()
+pub fn solve_part_2 (input_range: &RangeInclusive<u32>) -> ()
 {
   unimplemented!();
 }
