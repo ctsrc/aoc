@@ -88,22 +88,10 @@
 use aoc_runner_derive::{aoc_generator, aoc};
 
 #[derive(Debug, PartialEq)]
-pub enum Orientation
-{
-  Undefined,
-  Vertical,
-  Horizontal,
-}
+pub enum Orientation { Undefined, Vertical, Horizontal }
 
 #[derive(Debug, PartialEq)]
-pub enum Direction
-{
-  Undefined,
-  Up,
-  Right,
-  Down,
-  Left,
-}
+pub enum Direction   { Undefined, Up, Right, Down, Left }
 
 #[derive(Debug)]
 pub struct WireSegment
