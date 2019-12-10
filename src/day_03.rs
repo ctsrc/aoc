@@ -162,14 +162,14 @@ pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
   (wire1, wire2)
 }
 
-struct WireSegmentIntersection<'a>
+struct WireSegmentIntersectionFinder<'a>
 {
   index: (usize, usize),
   segments_a: Vec<&'a WireSegment>,
   segments_b: Vec<&'a WireSegment>,
 }
 
-impl<'a> WireSegmentIntersection<'a>
+impl<'a> WireSegmentIntersectionFinder<'a>
 {
   fn new (segments_a: &'a Vec<WireSegment>, segments_b: &'a Vec<WireSegment>) -> Self
   {
@@ -180,7 +180,7 @@ impl<'a> WireSegmentIntersection<'a>
   }
 }
 
-impl<'a> Iterator for WireSegmentIntersection<'a>
+impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 {
   type Item = (&'a WireSegment, &'a WireSegment);
 
@@ -215,8 +215,8 @@ pub fn solve_part_1 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
 
-  let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
-  let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
+  let wire_segment_intersections_1 = WireSegmentIntersectionFinder::new(&input_wires.0, &input_wires.1);
+  let wire_segment_intersections_2 = WireSegmentIntersectionFinder::new(&input_wires.1, &input_wires.0);
 
   for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
@@ -305,8 +305,8 @@ pub fn solve_part_2 (input_wires: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
 {
   let mut min_walking_distance = std::u32::MAX;
 
-  let wire_segment_intersections_1 = WireSegmentIntersection::new(&input_wires.0, &input_wires.1);
-  let wire_segment_intersections_2 = WireSegmentIntersection::new(&input_wires.1, &input_wires.0);
+  let wire_segment_intersections_1 = WireSegmentIntersectionFinder::new(&input_wires.0, &input_wires.1);
+  let wire_segment_intersections_2 = WireSegmentIntersectionFinder::new(&input_wires.1, &input_wires.0);
 
   for (horizontal_segment, vertical_segment) in wire_segment_intersections_1.chain(wire_segment_intersections_2)
   {
