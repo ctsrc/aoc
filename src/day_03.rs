@@ -225,7 +225,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
         {
           self.index.2 += 1;
           if segments_intersect(horizontal_segment, vertical_segment)
-          { return Some((horizontal_segment, vertical_segment)); }
+            { return Some((horizontal_segment, vertical_segment)); }
         }
         self.index.2 = 0;
       }
