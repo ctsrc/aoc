@@ -125,7 +125,7 @@
 //! ⚠️ SPOILER ALERT ⚠️
 //!
 //! ```
-//! use aoc_2019::day_02::{input_generator, INPUT, solve_part_1};
+//! use aoc_2019::day_02::{INPUT, input_generator, solve_part_1};
 //! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
 //! ```
 
@@ -232,7 +232,7 @@ pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_02::{input_generator, INPUT, solve_part_2};
+/// use aoc_2019::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
 /// ```
 pub fn solve_part_2 (input_program: &Vec<Intcode>) -> u16

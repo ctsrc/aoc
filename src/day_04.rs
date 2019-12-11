@@ -52,7 +52,7 @@
 //! ⚠️ SPOILER ALERT ⚠️
 //!
 //! ```
-//! use aoc_2019::day_04::{input_generator, INPUT, solve_part_1};
+//! use aoc_2019::day_04::{INPUT, input_generator, solve_part_1};
 //! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
 //! ```
 
@@ -213,7 +213,7 @@ pub fn solve_part_1 (input_range: &DigitsNeverDecreasingRange) -> usize
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_04::{input_generator, INPUT, solve_part_2};
+/// use aoc_2019::day_04::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
 /// ```
 pub fn solve_part_2 (input_range: &DigitsNeverDecreasingRange) -> usize

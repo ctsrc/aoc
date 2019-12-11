@@ -112,7 +112,7 @@
 //! ⚠️ SPOILER ALERT ⚠️
 //!
 //! ```
-//! use aoc_2019::day_03::{input_generator, INPUT, solve_part_1};
+//! use aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
 //! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
 //! ```
 
@@ -369,7 +369,7 @@ pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_03::{input_generator, INPUT, solve_part_2};
+/// use aoc_2019::day_03::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 25676);
 /// ```
 pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32

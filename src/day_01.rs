@@ -67,7 +67,7 @@
 //! ⚠️ SPOILER ALERT ⚠️
 //!
 //! ```
-//! use aoc_2019::day_01::{input_generator, INPUT, solve_part_1};
+//! use aoc_2019::day_01::{INPUT, input_generator, solve_part_1};
 //! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
 //! ```
 
@@ -137,7 +137,7 @@ pub fn solve_part_1<T> (input_masses: &mut T) -> FuelRequired
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_01::{input_generator, INPUT, solve_part_2};
+/// use aoc_2019::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
 /// ```
 pub fn solve_part_2<T> (input_masses: &mut T) -> FuelRequired
