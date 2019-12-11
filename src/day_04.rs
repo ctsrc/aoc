@@ -55,10 +55,8 @@ fn satisfy_digits_not_decreasing<F1, F2> (digits: &mut [u8; 6], f1: F1, f2: F2)
   let mut prev_digit = digits[0];
   for (i, &mut digit) in digits.iter_mut().enumerate().skip(1)
   {
-    //print!("{}", digit);
     if digit < prev_digit
     {
-      //print!("*");
       f1(digits, i);
       for digit in digits[i..].iter_mut()
         { f2(digit, prev_digit); }
@@ -66,7 +64,6 @@ fn satisfy_digits_not_decreasing<F1, F2> (digits: &mut [u8; 6], f1: F1, f2: F2)
     }
     prev_digit = digit;
   }
-  //println!();
 }
 
 impl DigitsNeverDecreasingRange
@@ -82,9 +79,6 @@ impl DigitsNeverDecreasingRange
     satisfy_digits_not_decreasing(&mut end_value_inclusive, |digits, i| digits[i - 1] -= 1, |digit, prev_digit| *digit = 9);
 
     let exhausted = initial_value > end_value_inclusive;
-
-    //println!("Lower bound inclusive: {} -> {:?}", lower_bound_inclusive, initial_value);
-    //println!("Upper bound inclusive: {} -> {:?}", upper_bound_inclusive, end_value_inclusive);
 
     Self
     {
