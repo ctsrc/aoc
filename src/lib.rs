@@ -1,6 +1,8 @@
 //! ## Advent of Code 2019 Solutions
 //!
-//! Solutions for Advent of Code 2019.
+//! My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
+//!
+//! Source on GitHub: [https://github.com/ctsrc/aoc-2019](https://github.com/ctsrc/aoc-2019)
 
 pub mod day_01;
 pub mod day_02;
