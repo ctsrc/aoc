@@ -1,1 +1,1 @@
-initSidebarItems({"fn":[["input_generator",""],["solve_part_1",""],["solve_part_2","Part Two"]]});
+initSidebarItems({"fn":[["input_generator",""],["solve_part_1",""],["solve_part_2","Part Two"]],"struct":[["DigitsNeverDecreasingRange",""]]});
