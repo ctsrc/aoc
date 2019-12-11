@@ -14,109 +14,129 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-//! ## Day 3: Crossed Wires
-//!
-//! [https://adventofcode.com/2019/day/3](https://adventofcode.com/2019/day/3)
-//!
-//! The gravity assist was successful, and you're well on your way to the Venus
-//! refuelling station. During the rush back on Earth, the fuel management system
-//! wasn't completely installed, so that's next on the priority list.
-//!
-//! Opening the front panel reveals a jumble of wires. Specifically, *two wires* are
-//! connected to a central port and extend outward on a grid. You trace the path
-//! each wire takes as it leaves the central port, one wire per line of text
-//! (your puzzle input).
-//!
-//! The wires twist and turn, but the two wires occasionally cross paths.
-//! To fix the circuit, you need to *find the intersection point closest to
-//! the central port*. Because the wires are on a grid, use the
-//! [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry) for this
-//! measurement. While the wires do technically cross right at the central port
-//! where they both start, this point does not count, nor does a wire count as
-//! crossing with itself.
-//!
-//! For example, if the first wire's path is `R8,U5,L5,D3`, then starting from
-//! the central port (`o`), it goes right `8`, up `5`, left `5`, and finally down `3`:
-//!
-//! ```text
-//! ...........
-//! ...........
-//! ...........
-//! ....+----+.
-//! ....|....|.
-//! ....|....|.
-//! ....|....|.
-//! .........|.
-//! .o-------+.
-//! ...........
-//! ```
-//!
-//! Then, if the second wire's path is `U7,R6,D4,L4`, it goes
-//! up `7`, right `6`, down `4`, and left `4`:
-//!
-//! ```text
-//! ...........
-//! .+-----+...
-//! .|.....|...
-//! .|..+--X-+.
-//! .|..|..|.|.
-//! .|.-X--+.|.
-//! .|..|....|.
-//! .|.......|.
-//! .o-------+.
-//! ...........
-//! ```
-//!
-//! These wires cross at two locations (marked `X`), but the lower-left one is
-//! closer to the central port: its distance is `3 + 3 = 6`.
-//!
-//! Here are a few more examples:
-//!
-//!   * ```text
-//!     R75,D30,R83,U83,L12,D49,R71,U7,L72
-//!     U62,R66,U55,R34,D71,R55,D58,R83
-//!     ```
-//!     = distance `159`
-//!   * ```text
-//!     R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51
-//!     U98,R91,D20,R16,D67,R40,U7,R15,U6,R7
-//!     ```
-//!     = distance `135`
-//!
-//! *What is the Manhattan distance* from the central port to the closest intersection?
-//!
-//! ### Examples
-//!
-//! ```
-//! use aoc_2019::day_03::{input_generator, solve_part_1};
-//!
-//! const EX1INPUT: &str =
-//!   "R8,U5,L5,D3\n\
-//!    U7,R6,D4,L4";
-//!
-//! const EX2INPUT: &str =
-//!   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
-//!    U62,R66,U55,R34,D71,R55,D58,R83";
-//!
-//! const EX3INPUT: &str =
-//!   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
-//!    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
-//!
-//! assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6);
-//! assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159);
-//! assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135);
-//! ```
-//!
-//! ### Solution
-//!
-//! ⚠️ SPOILER ALERT ⚠️
-//!
-//! ```
-//! use aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
-//! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
-//! ```
-
 pub const INPUT: &str = include_str!("../input/2019/day3.txt");
+
+/// ### Day 3: Crossed Wires
+///
+/// [https://adventofcode.com/2019/day/3](https://adventofcode.com/2019/day/3)
+///
+/// The gravity assist was successful, and you're well on your way to the Venus
+/// refuelling station. During the rush back on Earth, the fuel management system
+/// wasn't completely installed, so that's next on the priority list.
+///
+/// Opening the front panel reveals a jumble of wires. Specifically, *two wires* are
+/// connected to a central port and extend outward on a grid. You trace the path
+/// each wire takes as it leaves the central port, one wire per line of text
+/// (your puzzle input).
+///
+/// The wires twist and turn, but the two wires occasionally cross paths.
+/// To fix the circuit, you need to *find the intersection point closest to
+/// the central port*. Because the wires are on a grid, use the
+/// [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry) for this
+/// measurement. While the wires do technically cross right at the central port
+/// where they both start, this point does not count, nor does a wire count as
+/// crossing with itself.
+///
+/// For example, if the first wire's path is `R8,U5,L5,D3`, then starting from
+/// the central port (`o`), it goes right `8`, up `5`, left `5`, and finally down `3`:
+///
+/// ```text
+/// ...........
+/// ...........
+/// ...........
+/// ....+----+.
+/// ....|....|.
+/// ....|....|.
+/// ....|....|.
+/// .........|.
+/// .o-------+.
+/// ...........
+/// ```
+///
+/// Then, if the second wire's path is `U7,R6,D4,L4`, it goes
+/// up `7`, right `6`, down `4`, and left `4`:
+///
+/// ```text
+/// ...........
+/// .+-----+...
+/// .|.....|...
+/// .|..+--X-+.
+/// .|..|..|.|.
+/// .|.-X--+.|.
+/// .|..|....|.
+/// .|.......|.
+/// .o-------+.
+/// ...........
+/// ```
+///
+/// These wires cross at two locations (marked `X`), but the lower-left one is
+/// closer to the central port: its distance is `3 + 3 = 6`.
+///
+/// Here are a few more examples:
+///
+///   * ```text
+///     R75,D30,R83,U83,L12,D49,R71,U7,L72
+///     U62,R66,U55,R34,D71,R55,D58,R83
+///     ```
+///     = distance `159`
+///   * ```text
+///     R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51
+///     U98,R91,D20,R16,D67,R40,U7,R15,U6,R7
+///     ```
+///     = distance `135`
+///
+/// *What is the Manhattan distance* from the central port to the closest intersection?
+///
+/// ### Examples
+///
+/// ```
+/// use aoc_2019::day_03::{input_generator, solve_part_1};
+///
+/// const EX1INPUT: &str =
+///   "R8,U5,L5,D3\n\
+///    U7,R6,D4,L4";
+///
+/// const EX2INPUT: &str =
+///   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
+///    U62,R66,U55,R34,D71,R55,D58,R83";
+///
+/// const EX3INPUT: &str =
+///   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
+///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+///
+/// assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6);
+/// assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159);
+/// assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135);
+/// ```
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
+/// ```
+
+pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
+{
+  let mut min_manhattan_distance = std::u16::MAX;
+
+  for (horizontal_segment, vertical_segment) in WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
+    {
+      let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
+      let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
+
+      let manhattan_distance = (x_distance + y_distance) as u16;
+
+      if manhattan_distance < min_manhattan_distance
+      {
+        min_manhattan_distance = manhattan_distance;
+      }
+    }
+
+  min_manhattan_distance
+}
 
 #[derive(Debug, PartialEq)]
 pub enum Orientation { Vertical, Horizontal }
@@ -271,27 +291,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
   }
 }
 
-pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
-{
-  let mut min_manhattan_distance = std::u16::MAX;
-
-  for (horizontal_segment, vertical_segment) in WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
-  {
-    let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
-    let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
-
-    let manhattan_distance = (x_distance + y_distance) as u16;
-
-    if manhattan_distance < min_manhattan_distance
-    {
-      min_manhattan_distance = manhattan_distance;
-    }
-  }
-
-  min_manhattan_distance
-}
-
-/// ### Part Two
+/// ### Day 3, Part Two
 ///
 /// [https://adventofcode.com/2019/day/3#part2](https://adventofcode.com/2019/day/3#part2)
 ///
