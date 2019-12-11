@@ -1,1 +1,1 @@
-initSidebarItems({"fn":[["input_generator",""],["solve_part_1",""],["solve_part_2","Part Two"]]});
+initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["solve_part_1",""],["solve_part_2","Part Two"]]});
