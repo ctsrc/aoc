@@ -76,7 +76,7 @@ impl DigitsNeverDecreasingRange
 
     let mut end_value_inclusive = [0_u8; 6];
     end_value_inclusive.clone_from_slice(&get_digits_of_n(upper_bound_inclusive));
-    satisfy_digits_not_decreasing(&mut end_value_inclusive, |digits, i| digits[i - 1] -= 1, |digit, prev_digit| *digit = 9);
+    satisfy_digits_not_decreasing(&mut end_value_inclusive, |digits, i| digits[i - 1] -= 1, |digit, _| *digit = 9);
 
     let exhausted = initial_value > end_value_inclusive;
 
