@@ -137,37 +137,6 @@ fn increment_to_next_non_decreasing_digits_value (digits: &mut [u8]) -> u8
   return 9;
 }
 
-#[derive(Copy, Clone)]
-pub struct DigitsAnyRepeatingAndNoneEverDecreasingRange
-{
-  digits_never_decreasing_range: DigitsNeverDecreasingRange
-}
-
-impl DigitsAnyRepeatingAndNoneEverDecreasingRange
-{
-  fn new (digits_never_decreasing_range: DigitsNeverDecreasingRange) -> Self
-  {
-    Self { digits_never_decreasing_range }
-  }
-}
-
-impl Iterator for DigitsAnyRepeatingAndNoneEverDecreasingRange
-{
-  type Item = [u8; 6];
-
-  fn next (&mut self) -> Option<Self::Item>
-  {
-    loop
-    {
-      match self.digits_never_decreasing_range.next()
-      {
-        Some(digits) => if any_digits_repeat(&digits) { return Some(digits) },
-        None => return None,
-      }
-    }
-  }
-}
-
 fn any_digits_repeat (digits: &[u8; 6]) -> bool
 {
   let mut prev_digit = digits[0];
@@ -181,18 +150,17 @@ fn any_digits_repeat (digits: &[u8; 6]) -> bool
 }
 
 #[aoc_generator(day4)]
-pub fn input_generator (input_range_inclusive_str: &str) -> DigitsAnyRepeatingAndNoneEverDecreasingRange
+pub fn input_generator (input_range_inclusive_str: &str) -> DigitsNeverDecreasingRange
 {
   let ends: Vec<_> = input_range_inclusive_str.split('-').map(|n_str| n_str.parse::<u32>().unwrap()).collect();
   let (lower_bound_inclusive, upper_bound_inclusive) = (ends[0], ends[1]);
-  DigitsAnyRepeatingAndNoneEverDecreasingRange::new(
-    DigitsNeverDecreasingRange::new(lower_bound_inclusive, upper_bound_inclusive))
+  DigitsNeverDecreasingRange::new(lower_bound_inclusive, upper_bound_inclusive)
 }
 
 #[aoc(day4, part1)]
-pub fn solve_part_1 (input_range: &DigitsAnyRepeatingAndNoneEverDecreasingRange) -> usize
+pub fn solve_part_1 (input_range: &DigitsNeverDecreasingRange) -> usize
 {
-  input_range.count()
+  input_range.filter(|digits| any_digits_repeat(digits)).count()
 }
 
 #[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&input_generator("111111-111111")), 1); }
@@ -219,40 +187,9 @@ pub fn solve_part_1 (input_range: &DigitsAnyRepeatingAndNoneEverDecreasingRange)
 /// *How many different passwords* within the range given in your puzzle input
 /// meet all of the criteria?
 #[aoc(day4, part2)]
-pub fn solve_part_2 (input_range: &DigitsAnyRepeatingAndNoneEverDecreasingRange) -> usize
+pub fn solve_part_2 (input_range: &DigitsNeverDecreasingRange) -> usize
 {
-  DigitsAnyRepeatExactlyTwiceAndNoneEverDecreasingRange::new(*input_range).count()
-}
-
-#[derive(Copy, Clone)]
-pub struct DigitsAnyRepeatExactlyTwiceAndNoneEverDecreasingRange
-{
-  digits_any_repeating_and_none_ever_decreasing_range: DigitsAnyRepeatingAndNoneEverDecreasingRange
-}
-
-impl DigitsAnyRepeatExactlyTwiceAndNoneEverDecreasingRange
-{
-  fn new (digits_any_repeating_and_none_ever_decreasing_range: DigitsAnyRepeatingAndNoneEverDecreasingRange) -> Self
-  {
-    Self { digits_any_repeating_and_none_ever_decreasing_range }
-  }
-}
-
-impl Iterator for DigitsAnyRepeatExactlyTwiceAndNoneEverDecreasingRange
-{
-  type Item = [u8; 6];
-
-  fn next (&mut self) -> Option<Self::Item>
-  {
-    loop
-    {
-      match self.digits_any_repeating_and_none_ever_decreasing_range.next()
-      {
-        Some(digits) => if any_digits_repeat_exactly_twice(&digits) { return Some(digits) },
-        None => return None,
-      }
-    }
-  }
+  input_range.filter(|digits| any_digits_repeat_exactly_twice(digits)).count()
 }
 
 fn any_digits_repeat_exactly_twice (digits: &[u8; 6]) -> bool
