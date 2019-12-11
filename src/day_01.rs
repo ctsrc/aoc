@@ -51,35 +51,41 @@
 //!
 //! *What is the sum of the fuel requirements* for all of the modules
 //! on your spacecraft?
+//!
+//! ### Examples
+//!
+//! ```
+//! use aoc_2019::day_01::{input_generator, solve_part_1};
+//! assert_eq!(solve_part_1(&mut input_generator(    "12")),     2);
+//! assert_eq!(solve_part_1(&mut input_generator(    "14")),     2);
+//! assert_eq!(solve_part_1(&mut input_generator(  "1969")),   654);
+//! assert_eq!(solve_part_1(&mut input_generator("100756")), 33583);
+//! ```
+//!
+//! ### Solution
+//!
+//! ⚠️ SPOILER ALERT ⚠️
+//!
+//! ```
+//! use aoc_2019::day_01::{input_generator, INPUT, solve_part_1};
+//! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
+//! ```
 
-use aoc_runner_derive::{aoc_generator, aoc};
+pub const INPUT: &str = include_str!("../input/2019/day1.txt");
 
 type Mass = i64;
 type FuelRequired = i64;
 
-#[aoc_generator(day1)]
-pub fn input_generator (input: &str) -> Vec<Mass>
+pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 {
-  let mut masses = vec![];
-
-  for mass_str in input.lines()
-  {
-    masses.push(mass_str.parse::<Mass>().unwrap());
-  }
-
-  masses
+  input .lines().map(|mass_str| mass_str.parse::<Mass>().unwrap())
 }
 
-#[aoc(day1, part1)]
-pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
+pub fn solve_part_1<T> (input_masses: &mut T) -> FuelRequired
+  where T: Iterator<Item = Mass>
 {
-  input_masses.into_iter().map(|mass| (mass / 3) - 2).sum()
+  input_masses.map(|mass| (mass / 3) - 2).sum()
 }
-
-#[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&input_generator(    "12")),     2); }
-#[test] fn part_one_ex_2 () { assert_eq!(solve_part_1(&input_generator(    "14")),     2); }
-#[test] fn part_one_ex_3 () { assert_eq!(solve_part_1(&input_generator(  "1969")),   654); }
-#[test] fn part_one_ex_4 () { assert_eq!(solve_part_1(&input_generator("100756")), 33583); }
 
 /// ### Part Two
 ///
@@ -116,10 +122,28 @@ pub fn solve_part_1 (input_masses: &Vec<Mass>) -> FuelRequired
 /// spacecraft when also taking into account the mass of the added fuel?
 /// (Calculate the fuel requirements for each module separately, then add them
 /// all up at the end.)
-#[aoc(day1, part2)]
-pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
+///
+/// ### Examples
+///
+/// ```
+/// use aoc_2019::day_01::{input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(    "14")),     2);
+/// assert_eq!(solve_part_2(&mut input_generator(  "1969")),   966);
+/// assert_eq!(solve_part_2(&mut input_generator("100756")), 50346);
+/// ```
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_01::{input_generator, INPUT, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
+/// ```
+pub fn solve_part_2<T> (input_masses: &mut T) -> FuelRequired
+  where T: Iterator<Item = Mass>
 {
-  input_masses.into_iter().map(|mass|
+  input_masses.map(|mass|
   {
     let mut total_fuel_needed_for_mass = 0;
 
@@ -136,7 +160,3 @@ pub fn solve_part_2 (input_masses: &Vec<Mass>) -> FuelRequired
     total_fuel_needed_for_mass
   }).sum()
 }
-
-#[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&input_generator(    "14")),     2); }
-#[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&input_generator(  "1969")),   966); }
-#[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&input_generator("100756")), 50346); }

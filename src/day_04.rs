@@ -37,8 +37,26 @@
 //!
 //! *How many different passwords* within the range given in your puzzle input
 //! meet these criteria?
+//!
+//! ### Examples
+//!
+//! ```
+//! use aoc_2019::day_04::{input_generator, solve_part_1};
+//! assert_eq!(solve_part_1(&input_generator("111111-111111")), 1);
+//! assert_eq!(solve_part_1(&input_generator("223450-223450")), 0);
+//! assert_eq!(solve_part_1(&input_generator("123789-123789")), 0);
+//! ```
+//!
+//! ### Solution
+//!
+//! ⚠️ SPOILER ALERT ⚠️
+//!
+//! ```
+//! use aoc_2019::day_04::{input_generator, INPUT, solve_part_1};
+//! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
+//! ```
 
-use aoc_runner_derive::{aoc_generator, aoc};
+pub const INPUT: &str = include_str!("../input/2019/day4.txt");
 
 #[derive(Copy, Clone)]
 pub struct DigitsNeverDecreasingRange
@@ -149,23 +167,17 @@ fn any_digits_repeat (digits: &[u8; 6]) -> bool
   false
 }
 
-#[aoc_generator(day4)]
 pub fn input_generator (input_range_inclusive_str: &str) -> DigitsNeverDecreasingRange
 {
-  let ends: Vec<_> = input_range_inclusive_str.split('-').map(|n_str| n_str.parse::<u32>().unwrap()).collect();
+  let ends: Vec<_> = input_range_inclusive_str.trim_end_matches('\n').split('-').map(|n_str| n_str.parse::<u32>().unwrap()).collect();
   let (lower_bound_inclusive, upper_bound_inclusive) = (ends[0], ends[1]);
   DigitsNeverDecreasingRange::new(lower_bound_inclusive, upper_bound_inclusive)
 }
 
-#[aoc(day4, part1)]
 pub fn solve_part_1 (input_range: &DigitsNeverDecreasingRange) -> usize
 {
   input_range.filter(|digits| any_digits_repeat(digits)).count()
 }
-
-#[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&input_generator("111111-111111")), 1); }
-#[test] fn part_one_ex_2 () { assert_eq!(solve_part_1(&input_generator("223450-223450")), 0); }
-#[test] fn part_one_ex_3 () { assert_eq!(solve_part_1(&input_generator("123789-123789")), 0); }
 
 /// ### Part Two
 ///
@@ -186,7 +198,24 @@ pub fn solve_part_1 (input_range: &DigitsNeverDecreasingRange) -> usize
 ///
 /// *How many different passwords* within the range given in your puzzle input
 /// meet all of the criteria?
-#[aoc(day4, part2)]
+///
+/// ### Examples
+///
+/// ```
+/// use aoc_2019::day_04::{input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&input_generator("112233-112233")), 1);
+/// assert_eq!(solve_part_2(&input_generator("123444-123444")), 0);
+/// assert_eq!(solve_part_2(&input_generator("111122-111122")), 1);
+/// ```
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_04::{input_generator, INPUT, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
+/// ```
 pub fn solve_part_2 (input_range: &DigitsNeverDecreasingRange) -> usize
 {
   input_range.filter(|digits| any_digits_repeat_exactly_twice(digits)).count()
@@ -213,7 +242,3 @@ fn any_digits_repeat_exactly_twice (digits: &[u8; 6]) -> bool
 
   did_any_digits_repeat_only_twice_in_group
 }
-
-#[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&input_generator("112233-112233")), 1); }
-#[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&input_generator("123444-123444")), 0); }
-#[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&input_generator("111122-111122")), 1); }

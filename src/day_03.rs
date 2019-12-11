@@ -84,8 +84,39 @@
 //!     = distance `135`
 //!
 //! *What is the Manhattan distance* from the central port to the closest intersection?
+//!
+//! ### Examples
+//!
+//! ```
+//! use aoc_2019::day_03::{input_generator, solve_part_1};
+//!
+//! const EX1INPUT: &str =
+//!   "R8,U5,L5,D3\n\
+//!    U7,R6,D4,L4";
+//!
+//! const EX2INPUT: &str =
+//!   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
+//!    U62,R66,U55,R34,D71,R55,D58,R83";
+//!
+//! const EX3INPUT: &str =
+//!   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
+//!    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+//!
+//! assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6);
+//! assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159);
+//! assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135);
+//! ```
+//!
+//! ### Solution
+//!
+//! ⚠️ SPOILER ALERT ⚠️
+//!
+//! ```
+//! use aoc_2019::day_03::{input_generator, INPUT, solve_part_1};
+//! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
+//! ```
 
-use aoc_runner_derive::{aoc_generator, aoc};
+pub const INPUT: &str = include_str!("../input/2019/day3.txt");
 
 #[derive(Debug, PartialEq)]
 pub enum Orientation { Vertical, Horizontal }
@@ -151,7 +182,6 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
   wire_segments
 }
 
-#[aoc_generator(day3)]
 pub fn input_generator (input: &str) -> (Vec<WireSegment>, Vec<WireSegment>)
 {
   let mut str_lines = input.lines();
@@ -241,7 +271,6 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
   }
 }
 
-#[aoc(day3, part1)]
 pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
@@ -261,22 +290,6 @@ pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
 
   min_manhattan_distance
 }
-
-#[cfg(test)] const EX1INPUT: &str =
-  "R8,U5,L5,D3\n\
-   U7,R6,D4,L4";
-
-#[cfg(test)] const EX2INPUT: &str =
-  "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
-   U62,R66,U55,R34,D71,R55,D58,R83";
-
-#[cfg(test)] const EX3INPUT: &str =
-  "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
-   U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
-
-#[test] fn part_one_ex_1 () { assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6); }
-#[test] fn part_one_ex_2 () { assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159); }
-#[test] fn part_one_ex_3 () { assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135); }
 
 /// ### Part Two
 ///
@@ -328,7 +341,37 @@ pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
 ///     = `410` steps
 ///
 /// *What is the fewest combined steps the wires must take to reach an intersection?*
-#[aoc(day3, part2)]
+///
+/// ### Examples
+///
+/// ```
+/// use aoc_2019::day_03::{input_generator, solve_part_2};
+///
+/// const EX1INPUT: &str =
+///   "R8,U5,L5,D3\n\
+///    U7,R6,D4,L4";
+///
+/// const EX2INPUT: &str =
+///   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
+///    U62,R66,U55,R34,D71,R55,D58,R83";
+///
+/// const EX3INPUT: &str =
+///   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
+///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+///
+/// assert_eq!(solve_part_2(&mut input_generator(EX1INPUT)), 30);
+/// assert_eq!(solve_part_2(&mut input_generator(EX2INPUT)), 610);
+/// assert_eq!(solve_part_2(&mut input_generator(EX3INPUT)), 410);
+/// ```
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_03::{input_generator, INPUT, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 25676);
+/// ```
 pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32
 {
   let mut min_walking_distance = std::u32::MAX;
@@ -355,7 +398,3 @@ pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
 
   min_walking_distance
 }
-
-#[test] fn part_two_ex_1 () { assert_eq!(solve_part_2(&mut input_generator(EX1INPUT)), 30); }
-#[test] fn part_two_ex_2 () { assert_eq!(solve_part_2(&mut input_generator(EX2INPUT)), 610); }
-#[test] fn part_two_ex_3 () { assert_eq!(solve_part_2(&mut input_generator(EX3INPUT)), 410); }

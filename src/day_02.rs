@@ -109,15 +109,33 @@
 //! caught fire. To do this, *before running the program*, replace position `1` with the value
 //! `12` and replace position `2` with the value `2`. *What value is left at position `0`*
 //! after the program halts?
+//!
+//! ### Examples
+//!
+//! ```
+//! use aoc_2019::day_02::{input_generator, run_intcode_program};
+//! assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")),           &[2,0,0,0,99]);
+//! assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")),           &[2,3,0,6,99]);
+//! assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")),         &[2,4,4,5,99,9801]);
+//! assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99") ), &[30,1,1,4,2,5,6,0,99]);
+//! ```
+//!
+//! ### Solution
+//!
+//! ⚠️ SPOILER ALERT ⚠️
+//!
+//! ```
+//! use aoc_2019::day_02::{input_generator, INPUT, solve_part_1};
+//! assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
+//! ```
 
-use aoc_runner_derive::{aoc_generator, aoc};
+pub const INPUT: &str = include_str!("../input/2019/day2.txt");
 
 type Intcode = usize;
 
-#[aoc_generator(day2)]
 pub fn input_generator (input: &str) -> Vec<Intcode>
 {
-  input.split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
+  input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
 }
 
 pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
@@ -156,7 +174,6 @@ pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
   program
 }
 
-#[aoc(day2, part1)]
 pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
 {
   let mut program = input_program.clone();
@@ -164,11 +181,6 @@ pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
   program[2] = 2;
   run_intcode_program(&mut program)[0]
 }
-
-#[test] fn part_one_ex_1 () { assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")),           &[2,0,0,0,99]); }
-#[test] fn part_one_ex_2 () { assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")),           &[2,3,0,6,99]); }
-#[test] fn part_one_ex_3 () { assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")),         &[2,4,4,5,99,9801]); }
-#[test] fn part_one_ex_4 () { assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99") ), &[30,1,1,4,2,5,6,0,99]); }
 
 /// ### Part Two
 ///
@@ -214,7 +226,15 @@ pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
 /// Find the input *noun* and *verb* that cause the program to produce the output `19690720`.
 /// *What is `100 * noun + verb`?* (For example, if `noun=12` and `verb=2`, the answer would be
 /// `1202`.)
-#[aoc(day2, part2)]
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_02::{input_generator, INPUT, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
+/// ```
 pub fn solve_part_2 (input_program: &Vec<Intcode>) -> u16
 {
   let mut noun = 0;
