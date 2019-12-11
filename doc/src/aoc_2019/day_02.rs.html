@@ -264,7 +264,6 @@
 <span id="264">264</span>
 <span id="265">265</span>
 <span id="266">266</span>
-<span id="267">267</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -282,122 +281,129 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */</span>
 
-<span class="doccomment">//! ## Day 2: 1202 Program Alarm</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! [https://adventofcode.com/2019/day/2](https://adventofcode.com/2019/day/2)</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! On the way to your [gravity assist](https://en.wikipedia.org/wiki/Gravity_assist)</span>
-<span class="doccomment">//! around the Moon, your ship computer beeps angrily about a</span>
-<span class="doccomment">//! &quot;[1202 program alarm](https://www.hq.nasa.gov/alsj/a11/a11.landing.html#1023832)&quot;.</span>
-<span class="doccomment">//! On the radio, an Elf is already explaining how to handle the situation:</span>
-<span class="doccomment">//! &quot;Don&#39;t worry, that&#39;s perfectly norma--&quot; The ship computer</span>
-<span class="doccomment">//! [bursts into flames](https://en.wikipedia.org/wiki/Halt_and_Catch_Fire).</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! You notify the Elves that the computer&#39;s</span>
-<span class="doccomment">//! [magic smoke](https://en.wikipedia.org/wiki/Magic_smoke) seems to have escaped.</span>
-<span class="doccomment">//! &quot;That computer ran *Intcode* programs like the gravity assist program it was working on;</span>
-<span class="doccomment">//! surely there are enough spare parts up there to build a new Intcode computer!&quot;</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! An Intcode program is a list of [integers](https://en.wikipedia.org/wiki/Integer)</span>
-<span class="doccomment">//! separated by commas (like `1,0,0,3,99`). To run one, start by looking at the first integer</span>
-<span class="doccomment">//! (called position `0`). Here, you will find an *opcode* - either `1`, `2`, or `99`.</span>
-<span class="doccomment">//! The opcode indicates what to do; for example, `99` means that the program is finished</span>
-<span class="doccomment">//! and should immediately halt. Encountering an unknown opcode means something went wrong.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Opcode `1` *adds* together numbers read from two positions and stores the result</span>
-<span class="doccomment">//! in a third position. The three integers *immediately after* the opcode tell you</span>
-<span class="doccomment">//! these three positions - the first two indicate the *positions* from which you should</span>
-<span class="doccomment">//! read the input values, and the third indicates the *position* at which the output</span>
-<span class="doccomment">//! should be stored.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! For example, if your Intcode computer encounters `1,10,20,30`, it should</span>
-<span class="doccomment">//! read the values at positions `10` and `20`, add those values, and then</span>
-<span class="doccomment">//! overwrite the value at position `30` with their sum.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Opcode `2` works exactly like opcode `1`, except it *multiplies* the two inputs</span>
-<span class="doccomment">//! instead of adding them. Again, the three integers after the opcode indicate</span>
-<span class="doccomment">//! *where* the inputs and outputs are, not their values.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Once you&#39;re done processing an opcode, *move to the next one*</span>
-<span class="doccomment">//! by stepping forward `4` positions.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! For example, suppose you have the following program:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```text</span>
-<span class="doccomment">//! 1,9,10,3,2,3,11,0,99,30,40,50</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! For the purposes of illustration, here is the same program split into multiple lines:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```text</span>
-<span class="doccomment">//! 1,9,10,3,</span>
-<span class="doccomment">//! 2,3,11,0,</span>
-<span class="doccomment">//! 99,</span>
-<span class="doccomment">//! 30,40,50</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! The first four integers, `1,9,10,3`, are at positions `0`, `1`, `2`, and `3`.</span>
-<span class="doccomment">//! Together, they represent the first opcode (`1`, addition), the positions of the two</span>
-<span class="doccomment">//! inputs (`9` and `10`), and the position of the output (`3`). To handle this opcode,</span>
-<span class="doccomment">//! you first need to get the values at the input positions: position `9` contains `30`,</span>
-<span class="doccomment">//! and position `10` contains `40`. *Add* these numbers together to get `70`. Then, store</span>
-<span class="doccomment">//! this value at the output position; here, the output position (`3`) is at position `3`,</span>
-<span class="doccomment">//! so it overwrites itself. Afterward, the program looks like this:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```text</span>
-<span class="doccomment">//! 1,9,10,70,</span>
-<span class="doccomment">//! 2,3,11,0,</span>
-<span class="doccomment">//! 99,</span>
-<span class="doccomment">//! 30,40,50</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Step forward `4` positions to reach the next opcode, `2`. This opcode works just like</span>
-<span class="doccomment">//! the previous, but it multiplies instead of adding. The inputs are at positions `3`</span>
-<span class="doccomment">//! and `11`; these positions contain `70` and `50` respectively. Multiplying these produces</span>
-<span class="doccomment">//! `3500`; this is stored at position `0`:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```text</span>
-<span class="doccomment">//! 3500,9,10,70,</span>
-<span class="doccomment">//! 2,3,11,0,</span>
-<span class="doccomment">//! 99,</span>
-<span class="doccomment">//! 30,40,50</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Stepping forward `4` more positions arrives at opcode `99`, halting the program.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Here are the initial and final states of a few more small programs:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//!   * `1,0,0,0,99` becomes `2,0,0,0,99` (`1 + 1 = 2`).</span>
-<span class="doccomment">//!   * `2,3,0,3,99` becomes `2,3,0,6,99` (`3 * 2 = 6`).</span>
-<span class="doccomment">//!   * `2,4,4,5,99,0` becomes `2,4,4,5,99,9801` (`99 * 99 = 9801`).</span>
-<span class="doccomment">//!   * `1,1,1,4,99,5,6,0,99` becomes `30,1,1,4,2,5,6,0,99`.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Once you have a working computer, the first step is to restore the gravity assist program</span>
-<span class="doccomment">//! (your puzzle input) to the &quot;1202 program alarm&quot; state it had just before the last computer</span>
-<span class="doccomment">//! caught fire. To do this, *before running the program*, replace position `1` with the value</span>
-<span class="doccomment">//! `12` and replace position `2` with the value `2`. *What value is left at position `0`*</span>
-<span class="doccomment">//! after the program halts?</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ### Examples</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//! use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
-<span class="doccomment">//! assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,0,0,0,99&quot;)),           &amp;[2,0,0,0,99]);</span>
-<span class="doccomment">//! assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,3,0,3,99&quot;)),           &amp;[2,3,0,6,99]);</span>
-<span class="doccomment">//! assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,4,4,5,99,0&quot;)),         &amp;[2,4,4,5,99,9801]);</span>
-<span class="doccomment">//! assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,1,1,4,99,5,6,0,99&quot;) ), &amp;[30,1,1,4,2,5,6,0,99]);</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ### Solution</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ⚠️ SPOILER ALERT ⚠️</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//! use aoc_2019::day_02::{INPUT, input_generator, solve_part_1};</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 3760627);</span>
-<span class="doccomment">//! ```</span>
-
 <span class="kw">pub</span> <span class="kw">const</span> <span class="ident">INPUT</span>: <span class="kw-2">&amp;</span><span class="ident">str</span> <span class="op">=</span> <span class="macro">include_str</span><span class="macro">!</span>(<span class="string">&quot;../input/2019/day2.txt&quot;</span>);
+
+<span class="doccomment">/// ### Day 2: 1202 Program Alarm</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// [https://adventofcode.com/2019/day/2](https://adventofcode.com/2019/day/2)</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// On the way to your [gravity assist](https://en.wikipedia.org/wiki/Gravity_assist)</span>
+<span class="doccomment">/// around the Moon, your ship computer beeps angrily about a</span>
+<span class="doccomment">/// &quot;[1202 program alarm](https://www.hq.nasa.gov/alsj/a11/a11.landing.html#1023832)&quot;.</span>
+<span class="doccomment">/// On the radio, an Elf is already explaining how to handle the situation:</span>
+<span class="doccomment">/// &quot;Don&#39;t worry, that&#39;s perfectly norma--&quot; The ship computer</span>
+<span class="doccomment">/// [bursts into flames](https://en.wikipedia.org/wiki/Halt_and_Catch_Fire).</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// You notify the Elves that the computer&#39;s</span>
+<span class="doccomment">/// [magic smoke](https://en.wikipedia.org/wiki/Magic_smoke) seems to have escaped.</span>
+<span class="doccomment">/// &quot;That computer ran *Intcode* programs like the gravity assist program it was working on;</span>
+<span class="doccomment">/// surely there are enough spare parts up there to build a new Intcode computer!&quot;</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// An Intcode program is a list of [integers](https://en.wikipedia.org/wiki/Integer)</span>
+<span class="doccomment">/// separated by commas (like `1,0,0,3,99`). To run one, start by looking at the first integer</span>
+<span class="doccomment">/// (called position `0`). Here, you will find an *opcode* - either `1`, `2`, or `99`.</span>
+<span class="doccomment">/// The opcode indicates what to do; for example, `99` means that the program is finished</span>
+<span class="doccomment">/// and should immediately halt. Encountering an unknown opcode means something went wrong.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Opcode `1` *adds* together numbers read from two positions and stores the result</span>
+<span class="doccomment">/// in a third position. The three integers *immediately after* the opcode tell you</span>
+<span class="doccomment">/// these three positions - the first two indicate the *positions* from which you should</span>
+<span class="doccomment">/// read the input values, and the third indicates the *position* at which the output</span>
+<span class="doccomment">/// should be stored.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// For example, if your Intcode computer encounters `1,10,20,30`, it should</span>
+<span class="doccomment">/// read the values at positions `10` and `20`, add those values, and then</span>
+<span class="doccomment">/// overwrite the value at position `30` with their sum.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Opcode `2` works exactly like opcode `1`, except it *multiplies* the two inputs</span>
+<span class="doccomment">/// instead of adding them. Again, the three integers after the opcode indicate</span>
+<span class="doccomment">/// *where* the inputs and outputs are, not their values.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Once you&#39;re done processing an opcode, *move to the next one*</span>
+<span class="doccomment">/// by stepping forward `4` positions.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// For example, suppose you have the following program:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">/// 1,9,10,3,2,3,11,0,99,30,40,50</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// For the purposes of illustration, here is the same program split into multiple lines:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">/// 1,9,10,3,</span>
+<span class="doccomment">/// 2,3,11,0,</span>
+<span class="doccomment">/// 99,</span>
+<span class="doccomment">/// 30,40,50</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The first four integers, `1,9,10,3`, are at positions `0`, `1`, `2`, and `3`.</span>
+<span class="doccomment">/// Together, they represent the first opcode (`1`, addition), the positions of the two</span>
+<span class="doccomment">/// inputs (`9` and `10`), and the position of the output (`3`). To handle this opcode,</span>
+<span class="doccomment">/// you first need to get the values at the input positions: position `9` contains `30`,</span>
+<span class="doccomment">/// and position `10` contains `40`. *Add* these numbers together to get `70`. Then, store</span>
+<span class="doccomment">/// this value at the output position; here, the output position (`3`) is at position `3`,</span>
+<span class="doccomment">/// so it overwrites itself. Afterward, the program looks like this:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">/// 1,9,10,70,</span>
+<span class="doccomment">/// 2,3,11,0,</span>
+<span class="doccomment">/// 99,</span>
+<span class="doccomment">/// 30,40,50</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Step forward `4` positions to reach the next opcode, `2`. This opcode works just like</span>
+<span class="doccomment">/// the previous, but it multiplies instead of adding. The inputs are at positions `3`</span>
+<span class="doccomment">/// and `11`; these positions contain `70` and `50` respectively. Multiplying these produces</span>
+<span class="doccomment">/// `3500`; this is stored at position `0`:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">/// 3500,9,10,70,</span>
+<span class="doccomment">/// 2,3,11,0,</span>
+<span class="doccomment">/// 99,</span>
+<span class="doccomment">/// 30,40,50</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Stepping forward `4` more positions arrives at opcode `99`, halting the program.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Here are the initial and final states of a few more small programs:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">///   * `1,0,0,0,99` becomes `2,0,0,0,99` (`1 + 1 = 2`).</span>
+<span class="doccomment">///   * `2,3,0,3,99` becomes `2,3,0,6,99` (`3 * 2 = 6`).</span>
+<span class="doccomment">///   * `2,4,4,5,99,0` becomes `2,4,4,5,99,9801` (`99 * 99 = 9801`).</span>
+<span class="doccomment">///   * `1,1,1,4,99,5,6,0,99` becomes `30,1,1,4,2,5,6,0,99`.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Once you have a working computer, the first step is to restore the gravity assist program</span>
+<span class="doccomment">/// (your puzzle input) to the &quot;1202 program alarm&quot; state it had just before the last computer</span>
+<span class="doccomment">/// caught fire. To do this, *before running the program*, replace position `1` with the value</span>
+<span class="doccomment">/// `12` and replace position `2` with the value `2`. *What value is left at position `0`*</span>
+<span class="doccomment">/// after the program halts?</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ### Examples</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,0,0,0,99&quot;)),           &amp;[2,0,0,0,99]);</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,3,0,3,99&quot;)),           &amp;[2,3,0,6,99]);</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,4,4,5,99,0&quot;)),         &amp;[2,4,4,5,99,9801]);</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,1,1,4,99,5,6,0,99&quot;) ), &amp;[30,1,1,4,2,5,6,0,99]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ### Solution</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ⚠️ SPOILER ALERT ⚠️</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// use aoc_2019::day_02::{INPUT, input_generator, solve_part_1};</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 3760627);</span>
+<span class="doccomment">/// ```</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span> (<span class="ident">input_program</span>: <span class="kw-2">&amp;</span><span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Intcode</span><span class="op">&gt;</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">Intcode</span>
+{
+  <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">program</span> <span class="op">=</span> <span class="ident">input_program</span>.<span class="ident">clone</span>();
+  <span class="ident">program</span>[<span class="number">1</span>] <span class="op">=</span> <span class="number">12</span>;
+  <span class="ident">program</span>[<span class="number">2</span>] <span class="op">=</span> <span class="number">2</span>;
+  <span class="ident">run_intcode_program</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">program</span>)[<span class="number">0</span>]
+}
 
 <span class="kw">type</span> <span class="ident">Intcode</span> <span class="op">=</span> <span class="ident">usize</span>;
 
@@ -442,15 +448,7 @@
   <span class="ident">program</span>
 }
 
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span> (<span class="ident">input_program</span>: <span class="kw-2">&amp;</span><span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Intcode</span><span class="op">&gt;</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">Intcode</span>
-{
-  <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">program</span> <span class="op">=</span> <span class="ident">input_program</span>.<span class="ident">clone</span>();
-  <span class="ident">program</span>[<span class="number">1</span>] <span class="op">=</span> <span class="number">12</span>;
-  <span class="ident">program</span>[<span class="number">2</span>] <span class="op">=</span> <span class="number">2</span>;
-  <span class="ident">run_intcode_program</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">program</span>)[<span class="number">0</span>]
-}
-
-<span class="doccomment">/// ### Part Two</span>
+<span class="doccomment">/// ### Day 2, Part Two</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// [https://adventofcode.com/2019/day/2#part2](https://adventofcode.com/2019/day/2#part2)</span>
 <span class="doccomment">///</span>

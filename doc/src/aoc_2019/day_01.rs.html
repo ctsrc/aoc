@@ -159,7 +159,6 @@
 <span id="159">159</span>
 <span id="160">160</span>
 <span id="161">161</span>
-<span id="162">162</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -177,64 +176,69 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */</span>
 
-<span class="doccomment">//! ## Day 1: The Tyranny of the Rocket Equation</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! [https://adventofcode.com/2019/day/1](https://adventofcode.com/2019/day/1)</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Santa has become stranded at the edge of the Solar System while delivering</span>
-<span class="doccomment">//! presents to other planets! To accurately calculate his position in space,</span>
-<span class="doccomment">//! safely align his warp drive, and return to Earth in time to save Christmas,</span>
-<span class="doccomment">//! he needs you to bring him measurements from fifty stars.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Collect stars by solving puzzles. Two puzzles will be made available on each</span>
-<span class="doccomment">//! day in the Advent calendar; the second puzzle is unlocked when you complete</span>
-<span class="doccomment">//! the first. Each puzzle grants one star. Good luck!</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! The Elves quickly load you into a spacecraft and prepare to launch.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! At the first Go / No Go poll, every Elf is Go until the Fuel Counter-Upper.</span>
-<span class="doccomment">//! They haven&#39;t determined the amount of fuel required yet.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! Fuel required to launch a given *module* is based on its *mass*. Specifically,</span>
-<span class="doccomment">//! to find the fuel required for a module, take its mass, divide by three,</span>
-<span class="doccomment">//! round down, and subtract 2.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! For example:</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//!   * For a mass of `12`, divide by `3` and round down to get `4`,</span>
-<span class="doccomment">//!     then subtract `2` to get `2`.</span>
-<span class="doccomment">//!   * For a mass of `14`, dividing by `3` and rounding down still yields `4`, so</span>
-<span class="doccomment">//!     the fuel required is also `2`.</span>
-<span class="doccomment">//!   * For a mass of `1969`, the fuel required is `654`.</span>
-<span class="doccomment">//!   * For a mass of `100756`, the fuel required is `33583`.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! The Fuel Counter-Upper needs to know the total fuel requirement. To find it,</span>
-<span class="doccomment">//! individually calculate the fuel needed for the mass of each module</span>
-<span class="doccomment">//! (your puzzle input), then add together all the fuel values.</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! *What is the sum of the fuel requirements* for all of the modules</span>
-<span class="doccomment">//! on your spacecraft?</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ### Examples</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//! use aoc_2019::day_01::{input_generator, solve_part_1};</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(    &quot;12&quot;)),     2);</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(    &quot;14&quot;)),     2);</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(  &quot;1969&quot;)),   654);</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(&quot;100756&quot;)), 33583);</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ### Solution</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ⚠️ SPOILER ALERT ⚠️</span>
-<span class="doccomment">//!</span>
-<span class="doccomment">//! ```</span>
-<span class="doccomment">//! use aoc_2019::day_01::{INPUT, input_generator, solve_part_1};</span>
-<span class="doccomment">//! assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 3403509);</span>
-<span class="doccomment">//! ```</span>
-
 <span class="kw">pub</span> <span class="kw">const</span> <span class="ident">INPUT</span>: <span class="kw-2">&amp;</span><span class="ident">str</span> <span class="op">=</span> <span class="macro">include_str</span><span class="macro">!</span>(<span class="string">&quot;../input/2019/day1.txt&quot;</span>);
+
+<span class="doccomment">/// ### Day 1: The Tyranny of the Rocket Equation</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// [https://adventofcode.com/2019/day/1](https://adventofcode.com/2019/day/1)</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Santa has become stranded at the edge of the Solar System while delivering</span>
+<span class="doccomment">/// presents to other planets! To accurately calculate his position in space,</span>
+<span class="doccomment">/// safely align his warp drive, and return to Earth in time to save Christmas,</span>
+<span class="doccomment">/// he needs you to bring him measurements from fifty stars.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Collect stars by solving puzzles. Two puzzles will be made available on each</span>
+<span class="doccomment">/// day in the Advent calendar; the second puzzle is unlocked when you complete</span>
+<span class="doccomment">/// the first. Each puzzle grants one star. Good luck!</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The Elves quickly load you into a spacecraft and prepare to launch.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// At the first Go / No Go poll, every Elf is Go until the Fuel Counter-Upper.</span>
+<span class="doccomment">/// They haven&#39;t determined the amount of fuel required yet.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Fuel required to launch a given *module* is based on its *mass*. Specifically,</span>
+<span class="doccomment">/// to find the fuel required for a module, take its mass, divide by three,</span>
+<span class="doccomment">/// round down, and subtract 2.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// For example:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">///   * For a mass of `12`, divide by `3` and round down to get `4`,</span>
+<span class="doccomment">///     then subtract `2` to get `2`.</span>
+<span class="doccomment">///   * For a mass of `14`, dividing by `3` and rounding down still yields `4`, so</span>
+<span class="doccomment">///     the fuel required is also `2`.</span>
+<span class="doccomment">///   * For a mass of `1969`, the fuel required is `654`.</span>
+<span class="doccomment">///   * For a mass of `100756`, the fuel required is `33583`.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The Fuel Counter-Upper needs to know the total fuel requirement. To find it,</span>
+<span class="doccomment">/// individually calculate the fuel needed for the mass of each module</span>
+<span class="doccomment">/// (your puzzle input), then add together all the fuel values.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// *What is the sum of the fuel requirements* for all of the modules</span>
+<span class="doccomment">/// on your spacecraft?</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ### Examples</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// use aoc_2019::day_01::{input_generator, solve_part_1};</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(    &quot;12&quot;)),     2);</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(    &quot;14&quot;)),     2);</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(  &quot;1969&quot;)),   654);</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(&quot;100756&quot;)), 33583);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ### Solution</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ⚠️ SPOILER ALERT ⚠️</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// use aoc_2019::day_01::{INPUT, input_generator, solve_part_1};</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 3403509);</span>
+<span class="doccomment">/// ```</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span><span class="op">&lt;</span><span class="ident">T</span><span class="op">&gt;</span> (<span class="ident">input_masses</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">T</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">FuelRequired</span>
+  <span class="kw">where</span> <span class="ident">T</span>: <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">Mass</span><span class="op">&gt;</span>
+{
+  <span class="ident">input_masses</span>.<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass</span><span class="op">|</span> (<span class="ident">mass</span> <span class="op">/</span> <span class="number">3</span>) <span class="op">-</span> <span class="number">2</span>).<span class="ident">sum</span>()
+}
 
 <span class="kw">type</span> <span class="ident">Mass</span> <span class="op">=</span> <span class="ident">i64</span>;
 <span class="kw">type</span> <span class="ident">FuelRequired</span> <span class="op">=</span> <span class="ident">i64</span>;
@@ -244,13 +248,7 @@
   <span class="ident">input</span> .<span class="ident">lines</span>().<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass_str</span><span class="op">|</span> <span class="ident">mass_str</span>.<span class="ident">parse</span>::<span class="op">&lt;</span><span class="ident">Mass</span><span class="op">&gt;</span>().<span class="ident">unwrap</span>())
 }
 
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span><span class="op">&lt;</span><span class="ident">T</span><span class="op">&gt;</span> (<span class="ident">input_masses</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">T</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">FuelRequired</span>
-  <span class="kw">where</span> <span class="ident">T</span>: <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">Mass</span><span class="op">&gt;</span>
-{
-  <span class="ident">input_masses</span>.<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass</span><span class="op">|</span> (<span class="ident">mass</span> <span class="op">/</span> <span class="number">3</span>) <span class="op">-</span> <span class="number">2</span>).<span class="ident">sum</span>()
-}
-
-<span class="doccomment">/// ### Part Two</span>
+<span class="doccomment">/// ### Day 1, Part Two</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// [https://adventofcode.com/2019/day/1#part2](https://adventofcode.com/2019/day/1#part2)</span>
 <span class="doccomment">///</span>

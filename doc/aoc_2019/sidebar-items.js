@@ -1,1 +1,1 @@
-initSidebarItems({"mod":[["day_01","Day 1: The Tyranny of the Rocket Equation"],["day_02","Day 2: 1202 Program Alarm"],["day_03","Day 3: Crossed Wires"],["day_04","Day 4: Secure Container"]]});
+initSidebarItems({"mod":[["day_01",""],["day_02",""],["day_03",""],["day_04",""]]});
