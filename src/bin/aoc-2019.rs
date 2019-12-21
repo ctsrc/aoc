@@ -34,8 +34,8 @@ fn main () -> std::io::Result<()>
       let day: usize = day_str_split.next().unwrap().parse().unwrap();
       let part = match day_str_split.next()
       {
-        None => Part::Both,
         Some(part_num_str) => Part::from(part_num_str),
+        None => Part::Both,
       };
 
       if day <= AOC_SOLUTION_PRINTERS.len()
