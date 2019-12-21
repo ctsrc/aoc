@@ -32,17 +32,10 @@ fn main () -> std::io::Result<()>
     {
       let mut day_str_split = day_str.split('.');
       let day: usize = day_str_split.next().unwrap().parse().unwrap();
-      let part =
+      let part = match day_str_split.next()
       {
-        if let Some(part_num_str) = day_str_split.next()
-        {
-          if part_num_str == "1"
-            { Part::One }
-          else
-            { Part::Two }
-        }
-        else
-          { Part::Both }
+        None => Part::Both,
+        Some(part_num_str) => Part::from(part_num_str),
       };
 
       if day <= AOC_SOLUTION_PRINTERS.len()

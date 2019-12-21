@@ -87,6 +87,19 @@ pub enum Part
   Both,
 }
 
+impl std::convert::From<&str> for Part
+{
+  fn from (part_num_str: &str) -> Self
+  {
+    match part_num_str
+    {
+      "1" => Self::One,
+      "2" => Self::Two,
+      _ => panic!("Unknown part {}", part_num_str),
+    }
+  }
+}
+
 impl std::fmt::Display for Part
 {
   fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error>
