@@ -125,17 +125,17 @@ pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
   let mut min_manhattan_distance = std::u16::MAX;
 
   for (horizontal_segment, vertical_segment) in WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
+  {
+    let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
+    let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
+
+    let manhattan_distance = (x_distance + y_distance) as u16;
+
+    if manhattan_distance < min_manhattan_distance
     {
-      let x_distance = if vertical_segment.x0   >= 0 { vertical_segment.x0   } else { -vertical_segment.x0   };
-      let y_distance = if horizontal_segment.y0 >= 0 { horizontal_segment.y0 } else { -horizontal_segment.y0 };
-
-      let manhattan_distance = (x_distance + y_distance) as u16;
-
-      if manhattan_distance < min_manhattan_distance
-      {
-        min_manhattan_distance = manhattan_distance;
-      }
+      min_manhattan_distance = manhattan_distance;
     }
+  }
 
   min_manhattan_distance
 }
@@ -184,15 +184,14 @@ fn wire_from_single_line_str (single_line: &str) -> Vec<WireSegment>
 
     let wire_segment_length = &wire_segment_str[1..].parse::<i32>().unwrap();
 
-    let (orientation, direction) =
-      match &wire_segment_str.chars().next().unwrap()
-      {
-        'U' => { y_end += wire_segment_length; (Orientation::Vertical,   Direction::Up   ) },
-        'R' => { x_end += wire_segment_length; (Orientation::Horizontal, Direction::Right) },
-        'D' => { y_end -= wire_segment_length; (Orientation::Vertical,   Direction::Down ) },
-        'L' => { x_end -= wire_segment_length; (Orientation::Horizontal, Direction::Left ) },
-        _ => panic!("Bad wire segment format."),
-      };
+    let (orientation, direction) = match &wire_segment_str.chars().next().unwrap()
+    {
+      'U' => { y_end += wire_segment_length; (Orientation::Vertical,   Direction::Up   ) },
+      'R' => { x_end += wire_segment_length; (Orientation::Horizontal, Direction::Right) },
+      'D' => { y_end -= wire_segment_length; (Orientation::Vertical,   Direction::Down ) },
+      'L' => { x_end -= wire_segment_length; (Orientation::Horizontal, Direction::Left ) },
+      _ => panic!("Bad wire segment format."),
+    };
 
     wire_segments.push(WireSegment::new(orientation, direction, distance_walked, x_prev, y_prev, x_end, y_end));
 
@@ -393,9 +392,7 @@ pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
        horizontal_walking_distance_remaining + vertical_walking_distance_remaining) as u32;
 
     if walking_distance < min_walking_distance
-    {
-      min_walking_distance = walking_distance;
-    }
+      { min_walking_distance = walking_distance; }
   }
 
   min_walking_distance

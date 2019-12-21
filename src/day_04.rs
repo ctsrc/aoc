@@ -239,7 +239,8 @@ fn any_digits_repeat_exactly_twice (digits: &[u8; 6]) -> bool
     }
     prev_digit = *digit;
   }
-  if curr_repeat_count == 2 { did_any_digits_repeat_only_twice_in_group = true; }
+  if curr_repeat_count == 2
+    { did_any_digits_repeat_only_twice_in_group = true; }
 
   did_any_digits_repeat_only_twice_in_group
 }
