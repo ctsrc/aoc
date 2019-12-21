@@ -30,21 +30,20 @@ fn main () -> std::io::Result<()>
     let days = days_sub.values_of("day").unwrap();
     for day_str in days
     {
-      let day_str_split: Vec<_> = day_str.split('.').collect();
+      let mut day_str_split = day_str.split('.');
+      let day: usize = day_str_split.next().unwrap().parse().unwrap();
       let part =
       {
-        if day_str_split.len() == 1
-          { Part::Both }
-        else
+        if let Some(part_num_str) = day_str_split.next()
         {
-          if day_str_split[1] == "1"
+          if part_num_str == "1"
             { Part::One }
           else
             { Part::Two }
         }
+        else
+          { Part::Both }
       };
-
-      let day: usize = day_str_split[0].parse().unwrap();
 
       if day <= AOC_SOLUTION_PRINTERS.len()
       {
