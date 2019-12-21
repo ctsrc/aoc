@@ -85,7 +85,7 @@ type FuelRequired = i64;
 
 pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 {
-  input .lines().map(|mass_str| mass_str.parse::<Mass>().unwrap())
+  input.lines().map(|mass_str| mass_str.parse::<Mass>().unwrap())
 }
 
 /// ### Day 1, Part Two
