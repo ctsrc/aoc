@@ -1,1 +1,1 @@
-initSidebarItems({"mod":[["day_01",""],["day_02",""],["day_03",""],["day_04",""]]});
+initSidebarItems({"constant":[["AOC_SOLUTION_PRINTERS",""]],"enum":[["Part",""]],"mod":[["day_01",""],["day_02",""],["day_03",""],["day_04",""]]});

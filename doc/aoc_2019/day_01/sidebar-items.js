@@ -1,1 +1,1 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["solve_part_1","Day 1: The Tyranny of the Rocket Equation"],["solve_part_2","Day 1, Part Two"]]});
+initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 1: The Tyranny of the Rocket Equation"],["solve_part_2","Day 1, Part Two"]]});
