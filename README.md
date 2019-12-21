@@ -46,7 +46,50 @@ cargo test
 
 ## Running solutions
 
-TODO
+### Running solution for highest day number solved
+
+```bash
+cargo run
+```
+
+### Running solutions for all solved days with both parts
+
+```bash
+cargo run -- -a
+```
+
+### Running solutions for selected days
+
+Both parts of some day, for example day 3
+
+```bash
+cargo run -- days 3
+```
+
+Part one of some day, for example day 3
+
+```bash
+cargo run -- days 3.1
+```
+
+Part two of some day, for example day 3
+
+```bash
+cargo run -- days 3.2
+```
+
+Both parts of each of multiple days, for example days 1, 2 and 3
+
+```bash
+cargo run -- days 1 2 3
+```
+
+Selected parts of multiple days, for example part 1 of day 3
+and part 2 of day 2 and both parts of day 1.
+
+```bash
+cargo run -- days 3.1 2.2 1
+```
 
 [1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/
 [2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/
