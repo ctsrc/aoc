@@ -249,7 +249,7 @@
 
 <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">input_generator</span> (<span class="ident">input</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">impl</span> <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">Mass</span><span class="op">&gt;</span>
 {
-  <span class="ident">input</span> .<span class="ident">lines</span>().<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass_str</span><span class="op">|</span> <span class="ident">mass_str</span>.<span class="ident">parse</span>::<span class="op">&lt;</span><span class="ident">Mass</span><span class="op">&gt;</span>().<span class="ident">unwrap</span>())
+  <span class="ident">input</span>.<span class="ident">lines</span>().<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass_str</span><span class="op">|</span> <span class="ident">mass_str</span>.<span class="ident">parse</span>::<span class="op">&lt;</span><span class="ident">Mass</span><span class="op">&gt;</span>().<span class="ident">unwrap</span>())
 }
 
 <span class="doccomment">/// ### Day 1, Part Two</span>
