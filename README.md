@@ -4,10 +4,10 @@ My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
 
 | Day | Puzzle name | Part 1 | Part 2 |
 |-----|-------------|--------|--------|
-|   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐ |
-|   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐ | [Solved][D02P2] ⭐ |
-|   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐ | [Solved][D03P2] ⭐ |
-|   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐ | [Solved][D04P2] ⭐ |
+|   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐️ |
+|   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ |
+|   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ |
+|   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ |
 |   5 | | Pending | Pending |
 |   6 | | Pending | Pending |
 |   7 | | Pending | Pending |
