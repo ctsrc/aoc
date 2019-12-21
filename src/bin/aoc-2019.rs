@@ -20,7 +20,7 @@ use clap::App;
 
 use aoc_2019::{Part, AOC_SOLUTION_PRINTERS};
 
-fn main ()
+fn main () -> std::io::Result<()>
 {
   let yaml = load_yaml!("cli.yaml");
   let args = App::from_yaml(yaml).version(crate_version!()).get_matches();
@@ -28,20 +28,45 @@ fn main ()
   if let Some(days_sub) = args.subcommand_matches("days")
   {
     let days = days_sub.values_of("day").unwrap();
-    for day in days
+    for day_str in days
     {
-      println!("{}", day);
+      let day_str_split: Vec<_> = day_str.split('.').collect();
+      let part =
+      {
+        if day_str_split.len() == 1
+          { Part::Both }
+        else
+        {
+          if day_str_split[1] == "1"
+            { Part::One }
+          else
+            { Part::Two }
+        }
+      };
+
+      let day: usize = day_str_split[0].parse().unwrap();
+
+      if day <= AOC_SOLUTION_PRINTERS.len()
+      {
+        AOC_SOLUTION_PRINTERS[(day - 1) as usize](part)?;
+      }
+      else
+      {
+        panic!("Day {} - Not implemented!", day);
+      }
     }
   }
   else if args.is_present("run_all")
   {
     for print_solution_day_n in AOC_SOLUTION_PRINTERS
     {
-      print_solution_day_n(Part::Both);
+      print_solution_day_n(Part::Both)?;
     }
   }
   else
   {
-    AOC_SOLUTION_PRINTERS[AOC_SOLUTION_PRINTERS.len() - 1](Part::Both);
+    AOC_SOLUTION_PRINTERS[AOC_SOLUTION_PRINTERS.len() - 1](Part::Both)?;
   }
+
+  Ok(())
 }
