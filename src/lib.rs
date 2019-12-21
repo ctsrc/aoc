@@ -15,6 +15,7 @@ pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] =
 macro_rules! solution_printer {
   ($day_n: expr, $printer_name: ident, $input_generator: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) =>
   {
+    use std::io::Write;
     pub fn $printer_name (part: crate::Part) -> std::io::Result<()>
     {
       if part == crate::Part::Both
