@@ -14,6 +14,8 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+solution_printer!(3, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+
 pub const INPUT: &str = include_str!("../input/2019/day3.txt");
 
 /// ### Day 3: Crossed Wires
