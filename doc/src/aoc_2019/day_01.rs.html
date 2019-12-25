@@ -244,8 +244,8 @@
   <span class="ident">input_masses</span>.<span class="ident">map</span>(<span class="op">|</span><span class="ident">mass</span><span class="op">|</span> (<span class="ident">mass</span> <span class="op">/</span> <span class="number">3</span>) <span class="op">-</span> <span class="number">2</span>).<span class="ident">sum</span>()
 }
 
-<span class="kw">type</span> <span class="ident">Mass</span> <span class="op">=</span> <span class="ident">i64</span>;
-<span class="kw">type</span> <span class="ident">FuelRequired</span> <span class="op">=</span> <span class="ident">i64</span>;
+<span class="kw">pub</span> <span class="kw">type</span> <span class="ident">Mass</span> <span class="op">=</span> <span class="ident">i64</span>;
+<span class="kw">pub</span> <span class="kw">type</span> <span class="ident">FuelRequired</span> <span class="op">=</span> <span class="ident">i64</span>;
 
 <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">input_generator</span> (<span class="ident">input</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">impl</span> <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">Mass</span><span class="op">&gt;</span>
 {
