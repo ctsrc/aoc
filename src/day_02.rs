@@ -140,7 +140,7 @@ pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
   run_intcode_program(&mut program)[0]
 }
 
-type Intcode = usize;
+pub type Intcode = usize;
 
 pub fn input_generator (input: &str) -> Vec<Intcode>
 {

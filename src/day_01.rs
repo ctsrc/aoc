@@ -80,8 +80,8 @@ pub fn solve_part_1<T> (input_masses: &mut T) -> FuelRequired
   input_masses.map(|mass| (mass / 3) - 2).sum()
 }
 
-type Mass = i64;
-type FuelRequired = i64;
+pub type Mass = i64;
+pub type FuelRequired = i64;
 
 pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 {
