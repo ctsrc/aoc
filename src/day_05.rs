@@ -154,6 +154,16 @@ pub fn input_generator (input: &str) -> Memory
   input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
 }
 
+#[derive(Debug)]
+enum Instruction
+{
+  Add,
+  Multiply,
+  ReadFromStdin,
+  WriteToStdout,
+  Exit,
+}
+
 pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> (&'a Memory, Stdout)
 {
   let mut pc = 0;
@@ -163,59 +173,37 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> (&
   loop
   {
     let opcode = memory[pc];
-    //println!("pc {} opcode {}", pc, opcode);
 
-    if opcode % 100 == 1 || opcode % 100 == 2
+    let (instruction, param_values_in_mem, num_potentially_positional_params) = match opcode % 100
     {
-      let param_1_position_mode = ((opcode /   100) & 1) == 0;
-      let param_2_position_mode = ((opcode /  1000) & 1) == 0;
-      let param_3_position_mode = ((opcode / 10000) & 1) == 0;
-      assert_eq!(param_3_position_mode, true);
+       1 => (Instruction::Add,           &memory[pc+1..pc+4], 2),
+       2 => (Instruction::Multiply,      &memory[pc+1..pc+4], 2),
+       3 => (Instruction::ReadFromStdin, &memory[pc+1..pc+2], 0),
+       4 => (Instruction::WriteToStdout, &memory[pc+1..pc+2], 1),
+      99 => (Instruction::Exit,          &[][..], 0),
+      _ => panic!("Invalid opcode {} at position {}", opcode, pc),
+    };
 
-      let mut param_1_value = memory[pc + 1];
-      if param_1_position_mode
-        { param_1_value = memory[param_1_value as usize]; }
-      //println!("  param 1 value {}, pos mode {}", param_1_value, param_1_position_mode);
-
-      let mut param_2_value = memory[pc + 2];
-      if param_2_position_mode
-        { param_2_value = memory[param_2_value as usize]; }
-      //println!("  param 2 value {}, pos mode {}", param_2_value, param_2_position_mode);
-
-      let target_pos = memory[pc + 3] as usize;
-      //println!("  target pos {}", target_pos);
-
-      memory[target_pos] =
-        if opcode % 100 == 1
-          { param_1_value + param_2_value }
-        else
-          { param_1_value * param_2_value };
-
-      pc += 4;
-    }
-    else if opcode == 3
+    let mut param_values = Vec::from(param_values_in_mem);
+    let mut param_modes = opcode / 100;
+    for i in 0..num_potentially_positional_params
     {
-      let target_pos = memory[pc + 1] as usize;
-      memory[target_pos] = *stdin_iter.next().unwrap();
-      pc += 2;
+      if param_modes & 1 == 0 // position mode
+        { param_values[i] = memory[param_values[i] as usize]; }
+      param_modes /= 10;
     }
-    else if opcode % 100 == 4
+    assert_eq!(param_modes, 0);
+
+    match instruction
     {
-      let param_1_position_mode = ((opcode / 100) & 1) == 0;
-      let mut param_1_value = memory[pc + 1];
-      if param_1_position_mode
-        { param_1_value = memory[param_1_value as usize]; }
-      stdout.push(param_1_value);
-      pc += 2;
+      Instruction::Add           => memory[param_values[2] as usize] = param_values[0] + param_values[1],
+      Instruction::Multiply      => memory[param_values[2] as usize] = param_values[0] * param_values[1],
+      Instruction::ReadFromStdin => memory[param_values[0] as usize] = *stdin_iter.next().unwrap(),
+      Instruction::WriteToStdout => stdout.push(param_values[0]),
+      Instruction::Exit => break,
     }
-    else if opcode == 99
-    {
-      break;
-    }
-    else
-    {
-      panic!("Invalid opcode {} at position {}", opcode, pc);
-    }
+
+    pc += param_values.len() + 1;
   }
 
   (memory, stdout)
