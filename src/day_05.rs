@@ -136,7 +136,7 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 ///
 /// ```
 /// use aoc_2019::day_05::{INPUT, input_generator, solve_part_1};
-/// //assert_eq!(solve_part_1(&mut input_generator(INPUT)), ?);
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 5182797);
 /// ```
 pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
 {
