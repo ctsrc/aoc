@@ -74,7 +74,7 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 ///
 /// ```text
 /// ABCDE
-/// 1002
+///  1002
 ///
 /// DE - two-digit opcode,      02 == opcode 2
 ///  C - mode of 1st parameter,  0 == position mode
