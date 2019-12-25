@@ -181,7 +181,7 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> (&
        3 => (Instruction::ReadFromStdin, &memory[pc+1..pc+2], 0),
        4 => (Instruction::WriteToStdout, &memory[pc+1..pc+2], 1),
       99 => (Instruction::Exit,          &[][..], 0),
-      _ => panic!("Invalid opcode {} at position {}", opcode, pc),
+       _ => panic!("Invalid opcode {} at position {}", opcode, pc),
     };
 
     let mut param_values = Vec::from(param_values_in_mem);
