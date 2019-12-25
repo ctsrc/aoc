@@ -243,6 +243,7 @@
 <span id="243">243</span>
 <span id="244">244</span>
 <span id="245">245</span>
+<span id="246">246</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -485,7 +486,8 @@
     }
     <span class="ident">prev_digit</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">digit</span>;
   }
-  <span class="kw">if</span> <span class="ident">curr_repeat_count</span> <span class="op">=</span><span class="op">=</span> <span class="number">2</span> { <span class="ident">did_any_digits_repeat_only_twice_in_group</span> <span class="op">=</span> <span class="bool-val">true</span>; }
+  <span class="kw">if</span> <span class="ident">curr_repeat_count</span> <span class="op">=</span><span class="op">=</span> <span class="number">2</span>
+    { <span class="ident">did_any_digits_repeat_only_twice_in_group</span> <span class="op">=</span> <span class="bool-val">true</span>; }
 
   <span class="ident">did_any_digits_repeat_only_twice_in_group</span>
 }
