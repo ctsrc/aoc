@@ -11,6 +11,7 @@ Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 |   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ |
 |   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ |
 |   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ |
+|   4 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | Pending |
 |   5 | | Pending | Pending |
 |   6 | | Pending | Pending |
 |   7 | | Pending | Pending |
@@ -98,6 +99,7 @@ cargo run -- days 3.1 2.2 1
 [2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/
 [3]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_03/
 [4]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/
+[5]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/
 [D01P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_1.html
 [D01P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_2.html
 [D02P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/fn.solve_part_1.html
@@ -106,3 +108,4 @@ cargo run -- days 3.1 2.2 1
 [D03P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_03/fn.solve_part_2.html
 [D04P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_1.html
 [D04P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_2.html
+[D05P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/fn.solve_part_1.html
