@@ -11,8 +11,7 @@ Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 |   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ |
 |   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ |
 |   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ |
-|   4 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | Pending |
-|   5 | | Pending | Pending |
+|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | Pending |
 |   6 | | Pending | Pending |
 |   7 | | Pending | Pending |
 |   8 | | Pending | Pending |
