@@ -141,7 +141,7 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
 {
   let stdin = vec![1];
-  let (memory, stdout) = run_intcode_program(input_memory, &stdin);
+  let (_memory, stdout) = run_intcode_program(input_memory, &stdin);
   return *(stdout.iter().last().unwrap())
 }
 
