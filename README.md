@@ -11,7 +11,7 @@ Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 |   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ |
 |   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ |
 |   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ |
-|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | Pending |
+|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | [Solved][D05P2] ⭐️ |
 |   6 | | Pending | Pending |
 |   7 | | Pending | Pending |
 |   8 | | Pending | Pending |
@@ -108,3 +108,4 @@ cargo run -- days 3.1 2.2 1
 [D04P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_1.html
 [D04P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_2.html
 [D05P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/fn.solve_part_1.html
+[D05P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/fn.solve_part_2.html

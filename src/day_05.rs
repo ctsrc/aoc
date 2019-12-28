@@ -167,6 +167,10 @@ enum Instruction
   Multiply,
   ReadFromStdin,
   WriteToStdout,
+  JumpIfTrue,
+  JumpIfFalse,
+  LessThan,
+  Equals,
   Exit,
 }
 
@@ -180,36 +184,44 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
   {
     let opcode = memory[pc];
 
-    let (instruction, param_values_in_mem, num_potentially_positional_params) = match opcode % 100
+    let (instruction, input_param_values_in_mem, output_param_value_in_mem) = match opcode % 100
     {
-       1 => (Instruction::Add,           &memory[pc+1..pc+4], 2),
-       2 => (Instruction::Multiply,      &memory[pc+1..pc+4], 2),
-       3 => (Instruction::ReadFromStdin, &memory[pc+1..pc+2], 0),
-       4 => (Instruction::WriteToStdout, &memory[pc+1..pc+2], 1),
-      99 => (Instruction::Exit,          &[][..], 0),
+       1 => (Instruction::Add,           &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       2 => (Instruction::Multiply,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       3 => (Instruction::ReadFromStdin, &[][..],              Some(memory[pc+1])),
+       4 => (Instruction::WriteToStdout, &memory[pc+1..=pc+1], None),
+       5 => (Instruction::JumpIfTrue,    &memory[pc+1..=pc+2], None),
+       6 => (Instruction::JumpIfFalse,   &memory[pc+1..=pc+2], None),
+       7 => (Instruction::LessThan,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       8 => (Instruction::Equals,        &memory[pc+1..=pc+2], Some(memory[pc+3])),
+      99 => (Instruction::Exit,          &[][..],              None),
        _ => panic!("Invalid opcode {} at position {}", opcode, pc),
     };
 
-    let mut param_values = Vec::from(param_values_in_mem);
-    let mut param_modes = opcode / 100;
-    for i in 0..num_potentially_positional_params
+    let mut input_param_values = Vec::from(input_param_values_in_mem);
+    let mut input_param_modes = opcode / 100;
+    for input_param_value in input_param_values.iter_mut()
     {
-      if param_modes & 1 == 0 // position mode
-        { param_values[i] = memory[param_values[i] as usize]; }
-      param_modes /= 10;
+      if input_param_modes & 1 == 0 // position mode
+        { *input_param_value = memory[*input_param_value as usize]; }
+      input_param_modes /= 10;
     }
-    assert_eq!(param_modes, 0);
+    assert_eq!(input_param_modes, 0);
+
+    pc += input_param_values.len() + output_param_value_in_mem.is_some() as usize + 1;
 
     match instruction
     {
-      Instruction::Add           => memory[param_values[2] as usize] = param_values[0] + param_values[1],
-      Instruction::Multiply      => memory[param_values[2] as usize] = param_values[0] * param_values[1],
-      Instruction::ReadFromStdin => memory[param_values[0] as usize] = *stdin_iter.next().unwrap(),
-      Instruction::WriteToStdout => stdout.push(param_values[0]),
+      Instruction::Add           => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] + input_param_values[1],
+      Instruction::Multiply      => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] * input_param_values[1],
+      Instruction::ReadFromStdin => memory[output_param_value_in_mem.unwrap() as usize] = *stdin_iter.next().unwrap(),
+      Instruction::WriteToStdout => stdout.push(input_param_values[0]),
+      Instruction::JumpIfTrue    => if input_param_values[0] != 0 { pc = input_param_values[1] as usize; },
+      Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
+      Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
+      Instruction::Equals        => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0] == input_param_values[1]) as Intcode,
       Instruction::Exit => break,
     }
-
-    pc += param_values.len() + 1;
   }
 
   EmulationFinished
@@ -329,7 +341,18 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![8]).stdout, vec![1000 as Intcode]);
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![9]).stdout, vec![1001 as Intcode]);
 /// ```
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use aoc_2019::day_05::{INPUT, input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 12077198);
+/// ```
 pub fn solve_part_2 (input_memory: &mut Memory) -> Intcode
 {
-  unimplemented!();
+  let stdin = vec![5];
+  let emulation_finished = run_intcode_program(input_memory, &stdin);
+  return *(emulation_finished.stdout.iter().last().unwrap())
 }
