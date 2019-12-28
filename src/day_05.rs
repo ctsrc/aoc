@@ -198,8 +198,8 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
        _ => panic!("Invalid opcode {} at position {}", opcode, pc),
     };
 
-    let mut input_param_values = Vec::from(input_param_values_in_mem);
     let mut input_param_modes = opcode / 100;
+    let mut input_param_values = Vec::from(input_param_values_in_mem);
     for input_param_value in input_param_values.iter_mut()
     {
       if input_param_modes & 1 == 0 // position mode
