@@ -161,13 +161,9 @@ pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
 
       program[target_pos] =
         if opcode == 1
-        {
-          program[program[pc + 1]] + program[program[pc + 2]]
-        }
+          { program[program[pc + 1]] + program[program[pc + 2]] }
         else
-        {
-          program[program[pc + 1]] * program[program[pc + 2]]
-        };
+          { program[program[pc + 1]] * program[program[pc + 2]] };
     }
     else if opcode == 99
     {
