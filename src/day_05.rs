@@ -125,7 +125,7 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 ///
 /// ```
 /// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &vec![1337]).stdout, vec![1337 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &vec![1337]).outputs_port_b, vec![1337 as Intcode]);
 /// assert_eq!(run_intcode_program(&mut input_generator("1002,4,3,4,33"), &[]).memory, &vec![1002 as Intcode,4,3,4,99]);
 /// assert_eq!(run_intcode_program(&mut input_generator("1101,100,-1,4,0"), &[]).memory, &vec![1101 as Intcode,100,-1,4,99]);
 /// ```
@@ -140,14 +140,14 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 /// ```
 pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
 {
-  let stdin = vec![1];
-  let emulation_finished = run_intcode_program(input_memory, &stdin);
-  return *(emulation_finished.stdout.iter().last().unwrap())
+  let inputs_port_a = vec![1];
+  let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
+  return *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }
 
 pub type Intcode = i32;
 pub type Memory = Vec<Intcode>;
-pub type Stdout = Vec<Intcode>;
+pub type OutputsPortB = Vec<Intcode>;
 
 pub fn input_generator (input: &str) -> Memory
 {
@@ -156,16 +156,16 @@ pub fn input_generator (input: &str) -> Memory
 
 pub struct EmulationFinished<'a>
 {
-  pub memory: &'a Memory,
-  pub stdout: Stdout,
+  pub memory:         &'a Memory,
+  pub outputs_port_b: OutputsPortB,
 }
 
 enum Instruction
 {
   Add,
   Multiply,
-  ReadFromStdin,
-  WriteToStdout,
+  ReadFromPortA,
+  WriteToPortB,
   JumpIfTrue,
   JumpIfFalse,
   LessThan,
@@ -173,11 +173,11 @@ enum Instruction
   Exit,
 }
 
-pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> EmulationFinished<'a>
+pub fn run_intcode_program<'a> (memory: &'a mut Memory, inputs_port_a: &[Intcode]) -> EmulationFinished<'a>
 {
   let mut pc = 0;
-  let mut stdout: Stdout = vec![];
-  let mut stdin_iter = stdin.iter();
+  let mut outputs_port_b: OutputsPortB = vec![];
+  let mut inputs_port_a_iter = inputs_port_a.iter();
 
   loop
   {
@@ -187,8 +187,8 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
     {
        1 => (Instruction::Add,           &memory[pc+1..=pc+2], Some(memory[pc+3])),
        2 => (Instruction::Multiply,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
-       3 => (Instruction::ReadFromStdin, &[][..],              Some(memory[pc+1])),
-       4 => (Instruction::WriteToStdout, &memory[pc+1..=pc+1], None),
+       3 => (Instruction::ReadFromPortA, &[][..],              Some(memory[pc+1])),
+       4 => (Instruction::WriteToPortB,  &memory[pc+1..=pc+1], None),
        5 => (Instruction::JumpIfTrue,    &memory[pc+1..=pc+2], None),
        6 => (Instruction::JumpIfFalse,   &memory[pc+1..=pc+2], None),
        7 => (Instruction::LessThan,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
@@ -213,8 +213,8 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
     {
       Instruction::Add           => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] + input_param_values[1],
       Instruction::Multiply      => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] * input_param_values[1],
-      Instruction::ReadFromStdin => memory[output_param_value_in_mem.unwrap() as usize] = *stdin_iter.next().unwrap(),
-      Instruction::WriteToStdout => stdout.push(input_param_values[0]),
+      Instruction::ReadFromPortA => memory[output_param_value_in_mem.unwrap() as usize] = *inputs_port_a_iter.next().unwrap(),
+      Instruction::WriteToPortB  => outputs_port_b.push(input_param_values[0]),
       Instruction::JumpIfTrue    => if input_param_values[0] != 0 { pc = input_param_values[1] as usize; },
       Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
       Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
@@ -226,7 +226,7 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
   EmulationFinished
   {
     memory,
-    stdout,
+    outputs_port_b,
   }
 }
 
@@ -309,36 +309,36 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
 /// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
 ///
 /// let memory_compare_input_to_8_1 = input_generator("3,9,8,9,10,9,4,9,99,-1,8");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![8]).stdout, vec![1 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![9]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![8]).outputs_port_b, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![9]).outputs_port_b, vec![0 as Intcode]);
 ///
 /// let memory_compare_input_to_8_2 = input_generator("3,9,7,9,10,9,4,9,99,-1,8");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![7]).stdout, vec![1 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![8]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![7]).outputs_port_b, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![8]).outputs_port_b, vec![0 as Intcode]);
 ///
 /// let memory_compare_input_to_8_3 = input_generator("3,3,1108,-1,8,3,4,3,99");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![8]).stdout, vec![1 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![9]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![8]).outputs_port_b, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![9]).outputs_port_b, vec![0 as Intcode]);
 ///
 /// let memory_compare_input_to_8_4 = input_generator("3,3,1107,-1,8,3,4,3,99");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![7]).stdout, vec![1 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![8]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![7]).outputs_port_b, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![8]).outputs_port_b, vec![0 as Intcode]);
 ///
 /// let memory_jump_compare_to_zero_1 = input_generator("3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9");
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![0]).stdout, vec![0 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![2]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![0]).outputs_port_b, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![2]).outputs_port_b, vec![1 as Intcode]);
 ///
 /// let memory_jump_compare_to_zero_2 = input_generator("3,3,1105,-1,9,1101,0,0,12,4,12,99,1");
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![0]).stdout, vec![0 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![2]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![0]).outputs_port_b, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![2]).outputs_port_b, vec![1 as Intcode]);
 ///
 /// let memory_larger_example = input_generator("\
 ///   3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,\
 ///   1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,\
 ///   999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
-/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![7]).stdout, vec![ 999 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![8]).stdout, vec![1000 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![9]).stdout, vec![1001 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![7]).outputs_port_b, vec![ 999 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![8]).outputs_port_b, vec![1000 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![9]).outputs_port_b, vec![1001 as Intcode]);
 /// ```
 ///
 /// ### Solution
@@ -351,7 +351,7 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> Em
 /// ```
 pub fn solve_part_2 (input_memory: &mut Memory) -> Intcode
 {
-  let stdin = vec![5];
-  let emulation_finished = run_intcode_program(input_memory, &stdin);
-  return *(emulation_finished.stdout.iter().last().unwrap())
+  let inputs_port_a = vec![5];
+  let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
+  return *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }
