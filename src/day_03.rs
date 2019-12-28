@@ -140,13 +140,12 @@ pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> 
   min_manhattan_distance
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(PartialEq)]
 pub enum Orientation { Vertical, Horizontal }
 
-#[derive(Debug, PartialEq)]
+#[derive(PartialEq)]
 pub enum Direction   { Up, Right, Down, Left }
 
-#[derive(Debug)]
 pub struct WireSegment
 {
   orientation: Orientation,

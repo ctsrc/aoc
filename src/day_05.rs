@@ -160,7 +160,6 @@ pub struct EmulationFinished<'a>
   pub stdout: Stdout,
 }
 
-#[derive(Debug)]
 enum Instruction
 {
   Add,
