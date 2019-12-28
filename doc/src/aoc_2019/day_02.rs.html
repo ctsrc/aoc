@@ -262,10 +262,6 @@
 <span id="262">262</span>
 <span id="263">263</span>
 <span id="264">264</span>
-<span id="265">265</span>
-<span id="266">266</span>
-<span id="267">267</span>
-<span id="268">268</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -430,13 +426,9 @@
 
       <span class="ident">program</span>[<span class="ident">target_pos</span>] <span class="op">=</span>
         <span class="kw">if</span> <span class="ident">opcode</span> <span class="op">=</span><span class="op">=</span> <span class="number">1</span>
-        {
-          <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">1</span>]] <span class="op">+</span> <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">2</span>]]
-        }
+          { <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">1</span>]] <span class="op">+</span> <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">2</span>]] }
         <span class="kw">else</span>
-        {
-          <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">1</span>]] <span class="op">*</span> <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">2</span>]]
-        };
+          { <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">1</span>]] <span class="op">*</span> <span class="ident">program</span>[<span class="ident">program</span>[<span class="ident">pc</span> <span class="op">+</span> <span class="number">2</span>]] };
     }
     <span class="kw">else</span> <span class="kw">if</span> <span class="ident">opcode</span> <span class="op">=</span><span class="op">=</span> <span class="number">99</span>
     {
