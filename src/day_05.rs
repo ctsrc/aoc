@@ -125,9 +125,9 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 ///
 /// ```
 /// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &vec![1337]).1, vec![1337 as Intcode]);
-/// assert_eq!(run_intcode_program(&mut input_generator("1002,4,3,4,33"), &[]).0, &vec![1002 as Intcode,4,3,4,99]);
-/// assert_eq!(run_intcode_program(&mut input_generator("1101,100,-1,4,0"), &[]).0, &vec![1101 as Intcode,100,-1,4,99]);
+/// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &vec![1337]).stdout, vec![1337 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut input_generator("1002,4,3,4,33"), &[]).memory, &vec![1002 as Intcode,4,3,4,99]);
+/// assert_eq!(run_intcode_program(&mut input_generator("1101,100,-1,4,0"), &[]).memory, &vec![1101 as Intcode,100,-1,4,99]);
 /// ```
 ///
 /// ### Solution
@@ -141,8 +141,8 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
 {
   let stdin = vec![1];
-  let (_memory, stdout) = run_intcode_program(input_memory, &stdin);
-  return *(stdout.iter().last().unwrap())
+  let emulation_finished = run_intcode_program(input_memory, &stdin);
+  return *(emulation_finished.stdout.iter().last().unwrap())
 }
 
 pub type Intcode = i32;
@@ -152,6 +152,12 @@ pub type Stdout = Vec<Intcode>;
 pub fn input_generator (input: &str) -> Memory
 {
   input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
+}
+
+pub struct EmulationFinished<'a>
+{
+  pub memory: &'a Memory,
+  pub stdout: Stdout,
 }
 
 #[derive(Debug)]
@@ -164,7 +170,7 @@ enum Instruction
   Exit,
 }
 
-pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> (&'a Memory, Stdout)
+pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> EmulationFinished<'a>
 {
   let mut pc = 0;
   let mut stdout: Stdout = vec![];
@@ -206,15 +212,124 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, stdin: &[Intcode]) -> (&
     pc += param_values.len() + 1;
   }
 
-  (memory, stdout)
+  EmulationFinished
+  {
+    memory,
+    stdout,
+  }
 }
 
 /// ### Day 5, Part Two
 ///
 /// [https://adventofcode.com/2019/day/5#part2](https://adventofcode.com/2019/day/5#part2)
 ///
-/// Pending
-pub fn solve_part_2 (input_program: &Vec<Intcode>) -> Intcode
+/// The air conditioner comes online! Its cold air feels good for a while,
+/// but then the TEST alarms start to go off. Since the air conditioner can't
+/// vent its heat anywhere but back into the spacecraft, it's actually making
+/// the air inside the ship *warmer*.
+///
+/// Instead, you'll need to use the TEST to extend the
+/// [thermal radiators](https://en.wikipedia.org/wiki/Spacecraft_thermal_control).
+/// Fortunately, the diagnostic program (your puzzle input) is already
+/// equipped for this. Unfortunately, your Intcode computer is not.
+///
+/// Your computer is only missing a few opcodes:
+///
+///   * Opcode `5` is *jump-if-true*: if the first parameter is *non-zero*, it sets
+///     the instruction pointer to the value from the second parameter.
+///     Otherwise, it does nothing.
+///   * Opcode `6` is *jump-if-false*: if the first parameter *is zero*, it sets
+///     the instruction pointer to the value from the second parameter.
+///     Otherwise, it does nothing.
+///   * Opcode `7` is *less than*: if the first parameter is *less than* the second
+///     parameter, it stores `1` in the position given by the third parameter.
+///     Otherwise, it stores `0`.
+///   * Opcode `8` is *equals*: if the first parameter is equal to the second
+///     parameter, it stores `1` in the position given by the third parameter.
+///     Otherwise, it stores `0`.
+///
+/// Like all instructions, these instructions need to support *parameter modes*
+/// as described above.
+///
+/// Normally, after an instruction is finished, the instruction pointer
+/// increases by the number of values in that instruction. *However*, if the
+/// instruction modifies the instruction pointer, that value is used and the
+/// instruction pointer is *not automatically increased*.
+///
+/// For example, here are several programs that take one input, compare it to
+/// the value `8`, and then produce one output:
+///
+///   * `3,9,8,9,10,9,4,9,99,-1,8` - Using *position mode*, consider whether the
+///     input is *equal to* `8`; output `1` (if it is) or `0` (if it is not).
+///   * `3,9,7,9,10,9,4,9,99,-1,8` - Using *position mode*, consider whether the
+///     input is *less than* `8`; output `1` (if it is) or `0` (if it is not).
+///   * `3,3,1108,-1,8,3,4,3,99` - Using *immediate mode*, consider whether the
+///     input is *equal to* `8`; output `1` (if it is) or `0` (if it is not).
+///   * `3,3,1107,-1,8,3,4,3,99` - Using *immediate mode*, consider whether the
+///     input is *less than* `8`; output `1` (if it is) or `0` (if it is not).
+///
+/// Here are some jump tests that take an input, then output `0` if the input
+/// was zero or `1` if the input was non-zero:
+///
+///   * `3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9` (using *position mode*)
+///   * `3,3,1105,-1,9,1101,0,0,12,4,12,99,1` (using *immediate mode*)
+///
+/// Here's a larger example:
+///
+/// ```text
+/// 3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,
+/// 1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,
+/// 999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99
+/// ```
+///
+/// The above example program uses an input instruction to ask for a single
+/// number. The program will then output `999` if the input value is below `8`,
+/// output `1000` if the input value is equal to `8`, or output `1001` if the input
+/// value is greater than `8`.
+///
+/// This time, when the TEST diagnostic program runs its input instruction to
+/// get the ID of the system to test, *provide it `5`*, the ID for the ship's
+/// thermal radiator controller. This diagnostic test suite only outputs one
+/// number, the diagnostic code.
+///
+/// ### Examples
+///
+/// ```
+/// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
+///
+/// let memory_compare_input_to_8_1 = input_generator("3,9,8,9,10,9,4,9,99,-1,8");
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![8]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &vec![9]).stdout, vec![0 as Intcode]);
+///
+/// let memory_compare_input_to_8_2 = input_generator("3,9,7,9,10,9,4,9,99,-1,8");
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![7]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &vec![8]).stdout, vec![0 as Intcode]);
+///
+/// let memory_compare_input_to_8_3 = input_generator("3,3,1108,-1,8,3,4,3,99");
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![8]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &vec![9]).stdout, vec![0 as Intcode]);
+///
+/// let memory_compare_input_to_8_4 = input_generator("3,3,1107,-1,8,3,4,3,99");
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![7]).stdout, vec![1 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &vec![8]).stdout, vec![0 as Intcode]);
+///
+/// let memory_jump_compare_to_zero_1 = input_generator("3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9");
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![0]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &vec![2]).stdout, vec![1 as Intcode]);
+///
+/// let memory_jump_compare_to_zero_2 = input_generator("3,3,1105,-1,9,1101,0,0,12,4,12,99,1");
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![0]).stdout, vec![0 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &vec![2]).stdout, vec![1 as Intcode]);
+///
+/// let memory_larger_example = input_generator("\
+///   3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,\
+///   1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,\
+///   999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![7]).stdout, vec![ 999 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![8]).stdout, vec![1000 as Intcode]);
+/// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &vec![9]).stdout, vec![1001 as Intcode]);
+/// ```
+pub fn solve_part_2 (input_memory: &mut Memory) -> Intcode
 {
   unimplemented!();
 }
