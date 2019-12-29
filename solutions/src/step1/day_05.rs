@@ -16,7 +16,7 @@
 
 solution_printer!(5, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
-pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
+pub const INPUT: &str = include_str!("../../../input/2019/day5.txt");
 
 /// ### Day 5: Sunny with a Chance of Asteroids
 ///

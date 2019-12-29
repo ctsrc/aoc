@@ -1,14 +1,5 @@
-[package]
-name = "aoc_2019"
-publish = false
-description = "Advent of Code 2019"
-license = "ISC"
-readme = "README.md"
-repository = "https://github.com/ctsrc/aoc-2019"
-version = "0.5.1"
-authors = ["Erik Nordstrøm <erik@nordstroem.no>"]
-keywords = ["aoc", "advent-of-code", "aoc2019", "advent-of-code-2019", "programming-puzzles"]
-edition = "2018"
-
-[dependencies]
-clap = { version = "2.33.0", default-features = false, features = ["yaml"] }
+[workspace]
+members = [
+  "solutions",
+  "puzzle-desc-md",
+]

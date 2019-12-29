@@ -22,7 +22,7 @@ use aoc_2019::{Part, AOC_SOLUTION_PRINTERS};
 
 fn main () -> std::io::Result<()>
 {
-  let yaml = load_yaml!("cli.yaml");
+  let yaml = load_yaml!("aoc-2019-cli.yaml");
   let args = App::from_yaml(yaml).version(crate_version!()).get_matches();
 
   if let Some(days_sub) = args.subcommand_matches("days")

@@ -1,0 +1,9 @@
+name: puzzle-desc-md
+about: AoC 2019 Puzzle Description HTML <article> fragment to markdown converter
+args:
+  - output_fmt_docstring:
+      long: docstring-format
+      help: Prefix empty lines of output with "///" and prefix non-empty lines of output with "/// ".
+  - html_article_fragment_file:
+      required: true
+      help: File with AoC 2019 Puzzle Description HTML <article> fragment.

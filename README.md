@@ -44,7 +44,7 @@ https://ctsrc.github.io/aoc-2019/doc/aoc_2019/
 ## Running tests
 
 ```bash
-cargo test
+cargo test -p aoc_2019
 ```
 
 ## Running solutions

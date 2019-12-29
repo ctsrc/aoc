@@ -16,7 +16,7 @@
 
 solution_printer!(1, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
-pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
+pub const INPUT: &str = include_str!("../../../input/2019/day1.txt");
 
 /// ### Day 1: The Tyranny of the Rocket Equation
 ///
