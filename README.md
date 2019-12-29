@@ -5,33 +5,33 @@ You'll need the Rust toolchain to build from source – get it from
 the official site at https://rustup.rs. I am currently using
 Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 
-| Day | Puzzle name | Part 1 | Part 2 |
-|-----|-------------|--------|--------|
-|   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐️ |
-|   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ |
-|   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ |
-|   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ |
-|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | [Solved][D05P2] ⭐️ |
-|   6 | | Pending | Pending |
-|   7 | | Pending | Pending |
-|   8 | | Pending | Pending |
-|   9 | | Pending | Pending |
-|  10 | | Pending | Pending |
-|  11 | | Pending | Pending |
-|  12 | | Pending | Pending |
-|  13 | | Pending | Pending |
-|  14 | | Pending | Pending |
-|  15 | | Pending | Pending |
-|  16 | | Pending | Pending |
-|  17 | | Pending | Pending |
-|  18 | | Pending | Pending |
-|  19 | | Pending | Pending |
-|  20 | | Pending | Pending |
-|  21 | | Pending | Pending |
-|  22 | | Pending | Pending |
-|  23 | | Pending | Pending |
-|  24 | | Pending | Pending |
-|  25 | | Pending | Pending |
+| Day | Puzzle name | Part 1 in Rust | Part 2 in Rust | Part 1 in Intcode | Part 2 in Intcode |
+|-----|-------------|----------------|----------------|-------------------|-------------------|
+|   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐️ | Pending | Pending |
+|   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ | Pending | Pending |
+|   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ | Pending | Pending |
+|   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ | Pending | Pending |
+|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | [Solved][D05P2] ⭐️ | Pending | Pending |
+|   6 | | Pending | Pending | Pending | Pending |
+|   7 | | Pending | Pending | Pending | Pending |
+|   8 | | Pending | Pending | Pending | Pending |
+|   9 | | Pending | Pending | Pending | Pending |
+|  10 | | Pending | Pending | Pending | Pending |
+|  11 | | Pending | Pending | Pending | Pending |
+|  12 | | Pending | Pending | Pending | Pending |
+|  13 | | Pending | Pending | Pending | Pending |
+|  14 | | Pending | Pending | Pending | Pending |
+|  15 | | Pending | Pending | Pending | Pending |
+|  16 | | Pending | Pending | Pending | Pending |
+|  17 | | Pending | Pending | Pending | Pending |
+|  18 | | Pending | Pending | Pending | Pending |
+|  19 | | Pending | Pending | Pending | Pending |
+|  20 | | Pending | Pending | Pending | Pending |
+|  21 | | Pending | Pending | Pending | Pending |
+|  22 | | Pending | Pending | Pending | Pending |
+|  23 | | Pending | Pending | Pending | Pending |
+|  24 | | Pending | Pending | Pending | Pending |
+|  25 | | Pending | Pending | Pending | Pending |
 
 ## Docs
 
