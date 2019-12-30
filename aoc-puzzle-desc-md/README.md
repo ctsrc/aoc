@@ -1,5 +1,7 @@
 # AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Converter
 
+[![Crates.io](https://img.shields.io/crates/v/aoc-puzzle-desc-md.svg)](https://crates.io/crates/aoc-puzzle-desc-md)
+
 Convert [AoC'19 Puzzle Description HTML fragments](https://github.com/ctsrc/aoc-2019/tree/html_fragments)
 to Markdown.
 
