@@ -37,10 +37,19 @@ const MD_A_TEXT_END:     &'static str = "]";
 const MD_A_URL_BEGIN:    &'static str = "(";
 const MD_A_URL_END:      &'static str = ")";
 const MD_LI:             &'static str = "  - ";
+const MD_LI_CONTINUES:   &'static str = "    ";
 const MD_PRE_CODE_BEGIN: &'static str = "```text";
 const MD_PRE_CODE_END:   &'static str = "```";
 
 type ParsingStackOpenTags = Vec<TagToken>;
+
+#[derive(PartialEq)]
+enum PartRepr
+{
+  Oneline,
+  Multiline,
+  Either,
+}
 
 fn main () -> std::io::Result<()>
 {
@@ -84,10 +93,43 @@ fn main () -> std::io::Result<()>
     else if line.starts_with("<li>")
     {
       let (_, line) = line.split_at(4);
-      let (line, p_closing_tag) = line.split_at( line.len() - 5);
-      assert_eq!(p_closing_tag, "</li>");
-      // TODO: Handle line contents for li type.
-      md_lines.push(vec![MD_LI, line]);
+      let (line, li_closing_tag) = line.split_at( line.len() - 5);
+      assert_eq!(li_closing_tag, "</li>");
+
+      let mut md_chunk = vec![MD_LI];
+      let mut prev_repr = PartRepr::Either;
+      let children = split_text_at_outermost_tag_boundaries(line);
+      for child in children
+      {
+        let cur_repr = if child.starts_with("<code>") && child.find("<br>").is_some()
+        {
+          if prev_repr == PartRepr::Oneline
+          {
+            md_lines.push(md_chunk);
+            md_chunk = vec![MD_LI_CONTINUES];
+          }
+          // TODO
+          unimplemented!();
+          PartRepr::Multiline
+        }
+        else
+        {
+          if prev_repr == PartRepr::Multiline
+          {
+            md_lines.push(md_chunk);
+            md_chunk = vec![MD_LI_CONTINUES];
+            md_chunk.append(&mut convert_inner_text_to_markdown(child.trim_start(), &mut parsing_stack_open_tags));
+          }
+          else
+          {
+            md_chunk.append(&mut convert_inner_text_to_markdown(child, &mut parsing_stack_open_tags));
+          }
+          PartRepr::Oneline
+        };
+
+        prev_repr = cur_repr;
+      }
+      md_lines.push(md_chunk);
     }
     else if line.starts_with("<pre><code>")
     {
@@ -133,6 +175,33 @@ fn main () -> std::io::Result<()>
   }
 
   Ok(())
+}
+
+fn split_text_at_outermost_tag_boundaries (text: &str) -> Vec<&str>
+{
+  let mut ret = vec![];
+  let mut text = text;
+
+  while let Some(opening_tag_start_pos) = text.find("<")
+  {
+    let (part, text_remain) = text.split_at(opening_tag_start_pos);
+    if part.len() > 0 { ret.push(part); }
+
+    let opening_tag_end_pos = text_remain.find(">").unwrap();
+    let tag_name = get_tag_name(&text_remain[..=opening_tag_end_pos]);
+
+    let closing_tag = ["</", tag_name, ">"].join("");
+    let closing_tag_pos = text_remain.find(&closing_tag).unwrap();
+    let (part, text_remain) = text_remain.split_at(closing_tag_pos + closing_tag.len());
+
+    ret.push(part);
+
+    text = text_remain;
+  }
+
+  if text.len() > 0 { ret.push(text); }
+
+  ret
 }
 
 fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_tags: &mut ParsingStackOpenTags) -> Vec<&'a str>
