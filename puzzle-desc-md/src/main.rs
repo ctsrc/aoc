@@ -40,7 +40,7 @@ const MD_LI:             &'static str = "  - ";
 const MD_PRE_CODE_BEGIN: &'static str = "```text";
 const MD_PRE_CODE_END:   &'static str = "```";
 
-type ParsingStack = Vec<TagToken>;
+type ParsingStackOpenTags = Vec<TagToken>;
 
 fn main () -> std::io::Result<()>
 {
@@ -135,7 +135,7 @@ fn main () -> std::io::Result<()>
   Ok(())
 }
 
-fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_tags: &mut ParsingStack) -> Vec<&'a str>
+fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_tags: &mut ParsingStackOpenTags) -> Vec<&'a str>
 {
   let mut ret = vec![];
   let mut inner_text = inner_text;
