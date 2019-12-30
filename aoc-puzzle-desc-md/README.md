@@ -1,7 +1,7 @@
-# AoC'19 Puzzle Description HTML `<article>` fragment to markdown converter
+# AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Converter
 
 Convert [AoC'19 Puzzle Description HTML fragments](https://github.com/ctsrc/aoc-2019/tree/html_fragments)
-to markdown.
+to Markdown.
 
 ## Usage
 

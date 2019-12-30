@@ -1,5 +1,5 @@
 name: puzzle-desc-md
-about: AoC'19 Puzzle Description HTML <article> fragment to markdown converter
+about: AoC'19 Puzzle Description HTML <article> Fragment to Markdown Converter
 args:
   - output_fmt_docstring:
       long: docstring-format
