@@ -3,7 +3,6 @@ name = "aoc-puzzle-desc-md"
 publish = false
 description = "AoC'19 Puzzle Description HTML <article> fragment to markdown converter"
 license = "ISC"
-readme = "README.md"
 repository = "https://github.com/ctsrc/aoc-2019"
 version = "0.0.0"
 authors = ["Erik Nordstrøm <erik@nordstroem.no>"]
