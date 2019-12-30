@@ -135,7 +135,7 @@ fn main () -> std::io::Result<()>
   Ok(())
 }
 
-fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack: &mut ParsingStack) -> Vec<&'a str>
+fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_tags: &mut ParsingStack) -> Vec<&'a str>
 {
   let mut ret = vec![];
   let mut inner_text = inner_text;
@@ -157,7 +157,7 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack: &mut 
     let tag_token = match tag_name
     {
       "em"   =>
-        if parsing_stack.contains(&TagToken::Code) || parsing_stack.contains(&TagToken::PreCode)
+        if parsing_stack_open_tags.contains(&TagToken::Code) || parsing_stack_open_tags.contains(&TagToken::PreCode)
           { TagToken::IgnoreEm }
         else
           { TagToken::Em },
@@ -168,15 +168,17 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack: &mut 
     };
 
     push_md(&mut ret, &tag_token, true);
-    parsing_stack.push(tag_token);
+    parsing_stack_open_tags.push(tag_token);
 
     match in_tag.find("<")
     {
-      Some(inner_tag_pos) => { ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack)); },
-      None => ret.push(in_tag),
+      Some(inner_tag_pos) =>
+        { ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack_open_tags)); },
+      None =>
+        ret.push(in_tag),
     }
 
-    assert_eq!(parsing_stack.pop().unwrap(), tag_token);
+    assert_eq!(parsing_stack_open_tags.pop().unwrap(), tag_token);
     push_md(&mut ret, &tag_token, false);
 
     if tag_token == TagToken::A
