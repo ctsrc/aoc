@@ -172,7 +172,7 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
 
     match in_tag.find("<")
     {
-      Some(inner_tag_pos) =>
+      Some(_) =>
         { ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack_open_tags)); },
       None =>
         ret.push(in_tag),
