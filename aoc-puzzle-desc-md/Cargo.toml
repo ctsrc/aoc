@@ -1,5 +1,5 @@
 [package]
-name = "puzzle-desc-md"
+name = "aoc-puzzle-desc-md"
 publish = false
 description = "AoC 2019 Puzzle Description HTML <article> fragment to markdown converter"
 license = "ISC"

@@ -1,5 +1,5 @@
 [workspace]
 members = [
   "solutions",
-  "puzzle-desc-md",
+  "aoc-puzzle-desc-md",
 ]
