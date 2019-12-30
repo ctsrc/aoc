@@ -9,7 +9,7 @@ to Markdown.
 
 Markdown output is written to stdout. Use shell redirection features to write or append the output to a file.
 
-### Markdown
+### Output plain Markdown
 
 ```bash
 aoc-puzzle-desc-md path/to/fragment.htm
@@ -21,7 +21,7 @@ or via cargo
 cargo run --bin aoc-puzzle-desc-md -- path/to/fragment.htm
 ```
 
-### Markdown with Rust docstring prefixes on every line
+### Output Markdown with Rust docstring prefixes on every line
 
 ```bash
 aoc-puzzle-desc-md --docstring-format path/to/fragment.htm
