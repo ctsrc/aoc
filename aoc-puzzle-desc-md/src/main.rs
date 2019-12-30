@@ -69,6 +69,7 @@ fn main () -> std::io::Result<()>
 
   let mut md_lines: Vec<Vec<&str>> = vec![];
 
+  // TODO: Since we ended up using regexes in one place only, replace use of regex with simple find.
   let heading_re = Regex::new("^<h2[^>]*>--- (.*) ---</h2>").unwrap();
   let heading_cap = heading_re.captures_iter(html_frag_str).next().unwrap();
   let heading = format!("### {}", &heading_cap[1]);
