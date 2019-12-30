@@ -1,6 +1,6 @@
 [package]
 name = "aoc-puzzle-desc-md"
-publish = false
+publish = true
 description = "AoC'19 Puzzle Description HTML <article> Fragment to Markdown Converter"
 license = "ISC"
 readme = "README.md"
