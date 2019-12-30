@@ -19,10 +19,11 @@ use clap::crate_version;
 use clap::App;
 use regex::Regex;
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Copy, Clone, Debug)]
 enum TagToken
 {
   Em,
+  IgnoreEm,
   Code,
   A,
   PreCode,
@@ -33,9 +34,13 @@ const MD_EM:             &'static str = "*";
 const MD_CODE:           &'static str = "`";
 const MD_A_TEXT_BEGIN:   &'static str = "[";
 const MD_A_TEXT_END:     &'static str = "]";
+const MD_A_URL_BEGIN:    &'static str = "(";
+const MD_A_URL_END:      &'static str = ")";
 const MD_LI:             &'static str = "  - ";
 const MD_PRE_CODE_BEGIN: &'static str = "```text";
 const MD_PRE_CODE_END:   &'static str = "```";
+
+type ParsingStack = Vec<TagToken>;
 
 fn main () -> std::io::Result<()>
 {
@@ -71,7 +76,7 @@ fn main () -> std::io::Result<()>
       let (line, p_closing_tag) = line.split_at( line.len() - 4);
       assert_eq!(p_closing_tag, "</p>");
       md_lines.push(vec![]);
-      md_lines.push(treat_line_contents_for_p(line));
+      md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags));
     }
     else if line == "<ul>"
       { md_lines.push(vec![]); }
@@ -90,19 +95,17 @@ fn main () -> std::io::Result<()>
       md_lines.push(vec![]);
       md_lines.push(vec![MD_PRE_CODE_BEGIN]);
 
+      parsing_stack_open_tags.push(TagToken::PreCode);
       if line.ends_with("</code></pre>")
       {
         let (line, _) = line.split_at(line.len() - 13);
         if line.len() > 0
-          { md_lines.push(strip_any_em_tags_in_code(line)); }
+          { md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags)); }
         md_lines.push(vec![MD_PRE_CODE_END]);
+        assert_eq!(parsing_stack_open_tags.pop().unwrap(), TagToken::PreCode);
       }
-      else
-      {
-        parsing_stack_open_tags.push(TagToken::PreCode);
-        if line.len() > 0
-          { md_lines.push(strip_any_em_tags_in_code(line)); }
-      }
+      else if line.len() > 0
+        { md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags)); }
     }
     else if line.ends_with("</code></pre>")
     {
@@ -110,17 +113,13 @@ fn main () -> std::io::Result<()>
       assert_eq!(popped, TagToken::PreCode);
       let (line, _) = line.split_at(line.len() - 13);
       if line.len() > 0
-        { md_lines.push(strip_any_em_tags_in_code(line)); }
+        { md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags)); }
       md_lines.push(vec![MD_PRE_CODE_END]);
-    }
-    else if parsing_stack_open_tags.contains(&TagToken::PreCode)
-    {
-      md_lines.push(strip_any_em_tags_in_code(line));
     }
     else
     {
-      md_lines.push(vec![line]);
-    };
+      md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags));
+    }
   }
 
   assert_eq!(parsing_stack_open_tags.len(), 0);
@@ -133,89 +132,66 @@ fn main () -> std::io::Result<()>
     println!();
   }
 
-  //println!("{}", html_frag_str);
-
   Ok(())
 }
 
-fn strip_any_em_tags_in_code (line: &str) -> Vec<&str>
+fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack: &mut ParsingStack) -> Vec<&'a str>
 {
   let mut ret = vec![];
-  let mut line = line;
+  let mut inner_text = inner_text;
 
-  while let Some(em_open_pos) = line.find("<em>")
+  while let Some(opening_tag_start_pos) = inner_text.find("<")
   {
-    let (part, line_remain) = line.split_at(em_open_pos);
-    if part.len() > 0 { ret.push(part); }
-    let (_, line_remain) = line_remain.split_at(4);
-
-    let em_close_pos = line_remain.find("</em>").unwrap();
-    let (part, line_remain) = line_remain.split_at(em_close_pos);
-    if part.len() > 0 { ret.push(part); }
-    let (_, line_remain) = line_remain.split_at(5);
-
-    line = line_remain;
-  }
-
-  if line.len() > 0 { ret.push(line); }
-
-  ret
-}
-
-fn treat_line_contents_for_p (line: &str) -> Vec<&str>
-{
-  let mut ret = vec![];
-  let mut line = line;
-
-  while let Some(opening_tag_start_pos) = line.find("<")
-  {
-    let (part, line_remain) = line.split_at(opening_tag_start_pos);
+    let (part, inner_text_remain) = inner_text.split_at(opening_tag_start_pos);
     if part.len() > 0 { ret.push(part); }
 
-    let opening_tag_end_pos = line_remain.find(">").unwrap();
-    let (opening_tag, line_remain) = line_remain.split_at(opening_tag_end_pos + 1);
+    let opening_tag_end_pos = inner_text_remain.find(">").unwrap();
+    let (opening_tag, inner_text_remain) = inner_text_remain.split_at(opening_tag_end_pos + 1);
     let tag_name = get_tag_name(opening_tag);
 
     let closing_tag = ["</", tag_name, ">"].join("");
-    let closing_tag_pos = line_remain.find(&closing_tag).unwrap();
-    let (in_tag, line_remain) = line_remain.split_at(closing_tag_pos);
-    let (_, line_remain) = line_remain.split_at(closing_tag.len());
+    let closing_tag_pos = inner_text_remain.find(&closing_tag).unwrap();
+    let (in_tag, inner_text_remain) = inner_text_remain.split_at(closing_tag_pos);
+    let (_, inner_text_remain) = inner_text_remain.split_at(closing_tag.len());
 
     let tag_token = match tag_name
     {
-      "em"   => TagToken::Em,
+      "em"   =>
+        if parsing_stack.contains(&TagToken::Code) || parsing_stack.contains(&TagToken::PreCode)
+          { TagToken::IgnoreEm }
+        else
+          { TagToken::Em },
       "code" => TagToken::Code,
       "span" => TagToken::Span,
       "a"    => TagToken::A,
       &_     => panic!("Unknown tag name `{}' in tag {}", tag_name, opening_tag),
     };
 
-    push_md_in_p(&mut ret, &tag_token, true);
+    push_md(&mut ret, &tag_token, true);
+    parsing_stack.push(tag_token);
 
     match in_tag.find("<")
     {
-      Some(_) =>
-      {
-        if tag_token == TagToken::Code
-        {
-          ret.copy_from_slice(&strip_any_em_tags_in_code(in_tag))
-        }
-        else
-        {
-          println!("At tag {}", opening_tag);
-          println!("Inside: {}", in_tag);
-          unimplemented!()
-        }
-      },
-      None    => ret.push(in_tag),
+      Some(inner_tag_pos) => { ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack)); },
+      None => ret.push(in_tag),
     }
 
-    push_md_in_p(&mut ret, &tag_token, false);
+    assert_eq!(parsing_stack.pop().unwrap(), tag_token);
+    push_md(&mut ret, &tag_token, false);
 
-    line = line_remain;
+    if tag_token == TagToken::A
+    {
+      ret.push(MD_A_URL_BEGIN);
+      let href_start_pos = opening_tag.find("href=\"").unwrap() + 6;
+      let href_end_pos = href_start_pos + opening_tag[href_start_pos..].find("\"").unwrap();
+      ret.push(&opening_tag[href_start_pos..href_end_pos]);
+      ret.push(MD_A_URL_END);
+    }
+
+    inner_text = inner_text_remain;
   }
 
-  if line.len() > 0 { ret.push(line); }
+  if inner_text.len() > 0 { ret.push(inner_text); }
 
   ret
 }
@@ -225,14 +201,15 @@ fn get_tag_name (text: &str) -> &str
   &text[1..text.find(" ").unwrap_or(text.find(">").unwrap())]
 }
 
-fn push_md_in_p (ret: &mut Vec<&str>, tag_token: &TagToken, opening: bool)
+fn push_md (ret: &mut Vec<&str>, tag_token: &TagToken, opening: bool)
 {
   match tag_token
   {
-    TagToken::Em      => ret.push(MD_EM),
-    TagToken::Code    => ret.push(MD_CODE),
-    TagToken::A       => ret.push(if opening { MD_A_TEXT_BEGIN } else { MD_A_TEXT_END }),
-    TagToken::Span    => (), // we ignore the <span whatever=blah> opening and closing tags.
-    TagToken::PreCode => (), // <pre><code> and </code></pre> is not relevant in this context
+    TagToken::Em       => ret.push(MD_EM),
+    TagToken::IgnoreEm => (),
+    TagToken::Code     => ret.push(MD_CODE),
+    TagToken::A        => ret.push(if opening { MD_A_TEXT_BEGIN } else { MD_A_TEXT_END }),
+    TagToken::Span     => (), // we ignore the <span whatever=blah> opening and closing tags.
+    TagToken::PreCode  => (), // <pre><code> and </code></pre> is not relevant in this context
   }
 }
