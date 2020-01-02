@@ -150,6 +150,7 @@ fn get_total_number_of_orbits_direct_and_indirect (orbits: &Orbits, body: &str, 
 
 pub type OrbitPair<'a> = (&'a str, &'a str);
 pub type Orbits<'a> = HashMap<&'a str, Vec<&'a str>>;
+pub type Orbiting<'a> = HashMap<&'a str, &'a str>;
 
 pub fn orbits_from_orbit_pairs<'a, T> (orbit_pairs: &mut T) -> Orbits<'a>
   where T: Iterator<Item = OrbitPair<'a>>
@@ -169,6 +170,7 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
   {
     let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(")").unwrap());
     let orbiter = &remain[1..];
+    //println!("Orbiter {}, orbited {}", orbited, orbiter);
     (orbited, orbiter)
   })
 }
@@ -245,17 +247,17 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
 ///
 /// const EXINPUT: &str =
 ///   "COM)B\n\
-///    B)C
-///    C)D
-///    D)E
-///    E)F
-///    B)G
-///    G)H
-///    D)I
-///    E)J
-///    J)K
-///    K)L
-///    K)YOU
+///    B)C\n\
+///    C)D\n\
+///    D)E\n\
+///    E)F\n\
+///    B)G\n\
+///    G)H\n\
+///    D)I\n\
+///    E)J\n\
+///    J)K\n\
+///    K)L\n\
+///    K)YOU\n\
 ///    I)SAN";
 ///
 /// assert_eq!(solve_part_2(&mut input_generator(EXINPUT)), 4);
@@ -266,11 +268,73 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// //use aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
-/// //assert_eq!(solve_part_2(input_generator(INPUT)), ());
+/// use aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 370);
 /// ```
-pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> u32
+pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize
   where T: Iterator<Item = OrbitPair<'a>>
 {
-  unimplemented!()
+  let orbiting = orbiting_from_orbit_pairs(input_orbit_pairs);
+
+  let mut you_orbit = *orbiting.get("YOU").unwrap();
+  //println!("You orbit:    {:?}", you_orbit);
+  let mut santa_orbits = *orbiting.get("SAN").unwrap();
+  //println!("Santa orbits: {:?}", santa_orbits);
+
+  let mut you_orbits_from_com = vec![];
+  while you_orbit != "COM"
+  {
+    you_orbits_from_com.push(you_orbit);
+    you_orbit = *orbiting.get(you_orbit).unwrap();
+  }
+  drop(you_orbit);
+  //println!("You orbit from COM:   {:?}", you_orbits_from_com);
+
+  let mut santa_orbits_from_com = vec![];
+  while santa_orbits != "COM"
+  {
+    santa_orbits_from_com.push(santa_orbits);
+    santa_orbits = *orbiting.get(santa_orbits).unwrap();
+  }
+  drop(santa_orbits);
+  //println!("Santa orbit from COM: {:?}", santa_orbits_from_com);
+
+  let mut distance_between_you_and_santa = 0;
+
+  let mut you_orbits_from_com: &[&str] = &*you_orbits_from_com;
+  if you_orbits_from_com.len() > santa_orbits_from_com.len()
+  {
+    let num_orbits_from_com_diff = you_orbits_from_com.len() - santa_orbits_from_com.len();
+    you_orbits_from_com = &you_orbits_from_com[num_orbits_from_com_diff..];
+    distance_between_you_and_santa += num_orbits_from_com_diff;
+  }
+
+  let mut santa_orbits_from_com: &[&str] = &*santa_orbits_from_com;
+  if santa_orbits_from_com.len() > santa_orbits_from_com.len()
+  {
+    let num_orbits_from_com_diff = santa_orbits_from_com.len() - you_orbits_from_com.len();
+    santa_orbits_from_com = &santa_orbits_from_com[num_orbits_from_com_diff..];
+    distance_between_you_and_santa += num_orbits_from_com_diff;
+  }
+
+  //println!("You orbit from COM:   {:?}", you_orbits_from_com);
+  //println!("Santa orbit from COM: {:?}", santa_orbits_from_com);
+
+  if you_orbits_from_com.len() > 0
+  {
+    while you_orbits_from_com[0] != santa_orbits_from_com[0]
+    {
+      you_orbits_from_com = &you_orbits_from_com[1..];
+      santa_orbits_from_com = &santa_orbits_from_com[1..];
+      distance_between_you_and_santa += 2;
+    }
+  }
+
+  distance_between_you_and_santa
+}
+
+pub fn orbiting_from_orbit_pairs<'a, T> (orbit_pairs: &mut T) -> Orbiting<'a>
+  where T: Iterator<Item = OrbitPair<'a>>
+{
+  orbit_pairs.map(|(orbited, orbiter)| (orbiter, orbited)).collect()
 }
