@@ -15,7 +15,6 @@
  */
 
 use std::collections::HashMap;
-use std::collections::hash_map::Entry;
 
 solution_printer!(6, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
@@ -118,7 +117,7 @@ pub const INPUT: &str = include_str!("../../../input/2019/day6.txt");
 ///    J)K\n\
 ///    K)L";
 ///
-/// assert_eq!(solve_part_1(&input_generator(EXINPUT)), 42);
+/// assert_eq!(solve_part_1(&mut input_generator(EXINPUT)), 42);
 /// ```
 ///
 /// ### Solution
@@ -127,51 +126,139 @@ pub const INPUT: &str = include_str!("../../../input/2019/day6.txt");
 ///
 /// ```
 /// use aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator(INPUT)), 333679);
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 333679);
 /// ```
-pub fn solve_part_1 (input_orbits: &Orbits) -> u32
+pub fn solve_part_1<'a, T> (input_orbit_pairs: &mut T) -> u32
+  where T: Iterator<Item = OrbitPair<'a>>
 {
-  get_total_orbits_direct_and_indirect(input_orbits, "COM", 0)
+  let orbits = orbits_from_orbit_pairs(input_orbit_pairs);
+  get_total_orbits_direct_and_indirect(&orbits, "COM", 0)
 }
 
-fn get_total_orbits_direct_and_indirect (input_orbits: &Orbits, planet: &str, num_others_orbited_by_planet: u32) -> u32
+fn get_total_orbits_direct_and_indirect (orbits: &Orbits, planet: &str, num_others_orbited_by_planet: u32) -> u32
 {
-  match input_orbits.get(planet)
+  match orbits.get(planet)
   {
     None => num_others_orbited_by_planet,
     Some(orbiters) =>
     {
       num_others_orbited_by_planet + orbiters.iter().map(|&orbiter|
-        get_total_orbits_direct_and_indirect(input_orbits, orbiter, num_others_orbited_by_planet + 1)).sum::<u32>()
+        get_total_orbits_direct_and_indirect(orbits, orbiter, num_others_orbited_by_planet + 1)).sum::<u32>()
     },
   }
 }
 
+pub type OrbitPair<'a> = (&'a str, &'a str);
 pub type Orbits<'a> = HashMap<&'a str, Vec<&'a str>>;
 
-pub fn input_generator (input: &str) -> Orbits
+pub fn orbits_from_orbit_pairs<'a, T> (orbit_pairs: &mut T) -> Orbits<'a>
+  where T: Iterator<Item = OrbitPair<'a>>
 {
   let mut orbits = Orbits::new();
-
-  for orbit in input.lines()
+  for (orbited, orbiter) in orbit_pairs
   {
-    let (orbited, remain) = orbit.split_at(orbit.find(")").unwrap());
-    let orbiter = &remain[1..];
     let orbiters = orbits.entry(orbited).or_insert(Default::default());
     orbiters.push(orbiter);
   }
-
   orbits
+}
+
+pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
+{
+  input.lines().map(|orbit_pair_str|
+  {
+    let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(")").unwrap());
+    let orbiter = &remain[1..];
+    (orbited, orbiter)
+  })
 }
 
 /// ### Day 6, Part Two
 ///
 /// [https://adventofcode.com/2019/day/6#part2](https://adventofcode.com/2019/day/6#part2)
 ///
+/// Now, you just need to figure out how many *orbital transfers* you (`YOU`) need
+/// to take to get to Santa (`SAN`).
+///
+/// You start at the object `YOU` are orbiting; your destination is the object
+/// `SAN` is orbiting. An orbital transfer lets you move from any object to an
+/// object orbiting or orbited by that object.
+///
+/// For example, suppose you have the following map:
+///
+/// ```text
+/// COM)B
+/// B)C
+/// C)D
+/// D)E
+/// E)F
+/// B)G
+/// G)H
+/// D)I
+/// E)J
+/// J)K
+/// K)L
+/// K)YOU
+/// I)SAN
+/// ```
+///
+/// Visually, the above map of orbits looks like this:
+///
+/// ```text
+///                           YOU
+///                          /
+///         G - H       J - K - L
+///        /           /
+/// COM - B - C - D - E - F
+///                \
+///                 I - SAN
+/// ```
+///
+/// In this example, `YOU` are in orbit around `K`, and `SAN` is in orbit around `I`.
+/// To move from `K` to `I`, a minimum of `4` orbital transfers are required:
+///
+///   - `K` to `J`
+///   - `J` to `E`
+///   - `E` to `D`
+///   - `D` to `I`
+///
+/// Afterward, the map of orbits looks like this:
+///
+/// ```text
+///         G - H       J - K - L
+///        /           /
+/// COM - B - C - D - E - F
+///                \
+///                 I - SAN
+///                  \
+///                   YOU
+/// ```
+///
+/// *What is the minimum number of orbital transfers required* to move from the
+/// object `YOU` are orbiting to the object `SAN` is orbiting? (Between the objects
+/// they are orbiting - *not* between `YOU` and `SAN`.)
 ///
 /// ### Examples
 ///
 /// ```
+/// use aoc_2019::day_06::{Orbits, input_generator, solve_part_2};
+///
+/// const EXINPUT: &str =
+///   "COM)B\n\
+///    B)C
+///    C)D
+///    D)E
+///    E)F
+///    B)G
+///    G)H
+///    D)I
+///    E)J
+///    J)K
+///    K)L
+///    K)YOU
+///    I)SAN";
+///
+/// assert_eq!(solve_part_2(&mut input_generator(EXINPUT)), 4);
 /// ```
 ///
 /// ### Solution
@@ -182,7 +269,8 @@ pub fn input_generator (input: &str) -> Orbits
 /// //use aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
 /// //assert_eq!(solve_part_2(input_generator(INPUT)), ());
 /// ```
-pub fn solve_part_2 (input_orbits: &Orbits) -> u16
+pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> u32
+  where T: Iterator<Item = OrbitPair<'a>>
 {
   unimplemented!()
 }
