@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -80,6 +80,10 @@ fn main () -> std::io::Result<()>
 
   for line in html_frag_str.lines()
   {
+    let line =
+      if parsing_stack_open_tags.contains(&TagToken::PreCode) { line }
+      else { line.trim() };
+    //println!("{}", line);
     if line.starts_with("<p>")
     {
       let (_, line) = line.split_at(3);
