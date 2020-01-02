@@ -132,10 +132,10 @@ pub fn solve_part_1<'a, T> (input_orbit_pairs: &mut T) -> u32
   where T: Iterator<Item = OrbitPair<'a>>
 {
   let orbits = orbits_from_orbit_pairs(input_orbit_pairs);
-  get_total_orbits_direct_and_indirect(&orbits, "COM", 0)
+  get_total_number_of_orbits_direct_and_indirect(&orbits, "COM", 0)
 }
 
-fn get_total_orbits_direct_and_indirect (orbits: &Orbits, body: &str, num_others_orbited_by_body: u32) -> u32
+fn get_total_number_of_orbits_direct_and_indirect (orbits: &Orbits, body: &str, num_others_orbited_by_body: u32) -> u32
 {
   match orbits.get(body)
   {
@@ -143,7 +143,7 @@ fn get_total_orbits_direct_and_indirect (orbits: &Orbits, body: &str, num_others
     Some(orbiters) =>
     {
       num_others_orbited_by_body + orbiters.iter().map(|&orbiter|
-        get_total_orbits_direct_and_indirect(orbits, orbiter, num_others_orbited_by_body + 1)).sum::<u32>()
+        get_total_number_of_orbits_direct_and_indirect(orbits, orbiter, num_others_orbited_by_body + 1)).sum::<u32>()
     },
   }
 }
