@@ -126,12 +126,25 @@ pub const INPUT: &str = include_str!("../../../input/2019/day6.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// //use aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
-/// //assert_eq!(solve_part_1(input_generator(INPUT)), ());
+/// use aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&input_generator(INPUT)), 333679);
 /// ```
-pub fn solve_part_1 (input_orbits: &Orbits) -> u16
+pub fn solve_part_1 (input_orbits: &Orbits) -> u32
 {
-  unimplemented!()
+  get_total_orbits_direct_and_indirect(input_orbits, "COM", 0)
+}
+
+fn get_total_orbits_direct_and_indirect (input_orbits: &Orbits, planet: &str, num_others_orbited_by_planet: u32) -> u32
+{
+  match input_orbits.get(planet)
+  {
+    None => num_others_orbited_by_planet,
+    Some(orbiters) =>
+    {
+      num_others_orbited_by_planet + orbiters.iter().map(|&orbiter|
+        get_total_orbits_direct_and_indirect(input_orbits, orbiter, num_others_orbited_by_planet + 1)).sum::<u32>()
+    },
+  }
 }
 
 pub type Orbits<'a> = HashMap<&'a str, Vec<&'a str>>;
@@ -142,7 +155,8 @@ pub fn input_generator (input: &str) -> Orbits
 
   for orbit in input.lines()
   {
-    let (orbited, orbiter) = orbit.split_at(orbit.find(")").unwrap());
+    let (orbited, remain) = orbit.split_at(orbit.find(")").unwrap());
+    let orbiter = &remain[1..];
     let orbiters = orbits.entry(orbited).or_insert(Default::default());
     orbiters.push(orbiter);
   }
