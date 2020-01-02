@@ -135,15 +135,15 @@ pub fn solve_part_1<'a, T> (input_orbit_pairs: &mut T) -> u32
   get_total_orbits_direct_and_indirect(&orbits, "COM", 0)
 }
 
-fn get_total_orbits_direct_and_indirect (orbits: &Orbits, planet: &str, num_others_orbited_by_planet: u32) -> u32
+fn get_total_orbits_direct_and_indirect (orbits: &Orbits, body: &str, num_others_orbited_by_body: u32) -> u32
 {
-  match orbits.get(planet)
+  match orbits.get(body)
   {
-    None => num_others_orbited_by_planet,
+    None => num_others_orbited_by_body,
     Some(orbiters) =>
     {
-      num_others_orbited_by_planet + orbiters.iter().map(|&orbiter|
-        get_total_orbits_direct_and_indirect(orbits, orbiter, num_others_orbited_by_planet + 1)).sum::<u32>()
+      num_others_orbited_by_body + orbiters.iter().map(|&orbiter|
+        get_total_orbits_direct_and_indirect(orbits, orbiter, num_others_orbited_by_body + 1)).sum::<u32>()
     },
   }
 }
