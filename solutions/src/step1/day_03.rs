@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -119,7 +119,6 @@ pub const INPUT: &str = include_str!("../../../input/2019/day3.txt");
 /// use aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
 /// ```
-
 pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
 {
   let mut min_manhattan_distance = std::u16::MAX;
