@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -307,7 +307,7 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, inputs_port_a: &InputsPo
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
+/// use aoc_2019::day_05::{input_generator, run_intcode_program};
 ///
 /// let memory_compare_input_to_8_1 = input_generator("3,9,8,9,10,9,4,9,99,-1,8");
 /// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[8]).outputs_port_b, [1]);

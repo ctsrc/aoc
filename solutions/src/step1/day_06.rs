@@ -102,7 +102,7 @@ pub const INPUT: &str = include_str!("../../../input/2019/day6.txt");
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_06::{Orbits, input_generator, solve_part_1};
+/// use aoc_2019::day_06::{input_generator, solve_part_1};
 ///
 /// const EXINPUT: &str =
 ///   "COM)B\n\
@@ -242,7 +242,7 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_06::{Orbits, input_generator, solve_part_2};
+/// use aoc_2019::day_06::{input_generator, solve_part_2};
 ///
 /// const EXINPUT: &str =
 ///   "COM)B\n\
