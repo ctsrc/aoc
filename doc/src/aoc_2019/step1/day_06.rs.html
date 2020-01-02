@@ -186,6 +186,94 @@
 <span id="186">186</span>
 <span id="187">187</span>
 <span id="188">188</span>
+<span id="189">189</span>
+<span id="190">190</span>
+<span id="191">191</span>
+<span id="192">192</span>
+<span id="193">193</span>
+<span id="194">194</span>
+<span id="195">195</span>
+<span id="196">196</span>
+<span id="197">197</span>
+<span id="198">198</span>
+<span id="199">199</span>
+<span id="200">200</span>
+<span id="201">201</span>
+<span id="202">202</span>
+<span id="203">203</span>
+<span id="204">204</span>
+<span id="205">205</span>
+<span id="206">206</span>
+<span id="207">207</span>
+<span id="208">208</span>
+<span id="209">209</span>
+<span id="210">210</span>
+<span id="211">211</span>
+<span id="212">212</span>
+<span id="213">213</span>
+<span id="214">214</span>
+<span id="215">215</span>
+<span id="216">216</span>
+<span id="217">217</span>
+<span id="218">218</span>
+<span id="219">219</span>
+<span id="220">220</span>
+<span id="221">221</span>
+<span id="222">222</span>
+<span id="223">223</span>
+<span id="224">224</span>
+<span id="225">225</span>
+<span id="226">226</span>
+<span id="227">227</span>
+<span id="228">228</span>
+<span id="229">229</span>
+<span id="230">230</span>
+<span id="231">231</span>
+<span id="232">232</span>
+<span id="233">233</span>
+<span id="234">234</span>
+<span id="235">235</span>
+<span id="236">236</span>
+<span id="237">237</span>
+<span id="238">238</span>
+<span id="239">239</span>
+<span id="240">240</span>
+<span id="241">241</span>
+<span id="242">242</span>
+<span id="243">243</span>
+<span id="244">244</span>
+<span id="245">245</span>
+<span id="246">246</span>
+<span id="247">247</span>
+<span id="248">248</span>
+<span id="249">249</span>
+<span id="250">250</span>
+<span id="251">251</span>
+<span id="252">252</span>
+<span id="253">253</span>
+<span id="254">254</span>
+<span id="255">255</span>
+<span id="256">256</span>
+<span id="257">257</span>
+<span id="258">258</span>
+<span id="259">259</span>
+<span id="260">260</span>
+<span id="261">261</span>
+<span id="262">262</span>
+<span id="263">263</span>
+<span id="264">264</span>
+<span id="265">265</span>
+<span id="266">266</span>
+<span id="267">267</span>
+<span id="268">268</span>
+<span id="269">269</span>
+<span id="270">270</span>
+<span id="271">271</span>
+<span id="272">272</span>
+<span id="273">273</span>
+<span id="274">274</span>
+<span id="275">275</span>
+<span id="276">276</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -204,7 +292,6 @@
  */</span>
 
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">collections</span>::<span class="ident">HashMap</span>;
-<span class="kw">use</span> <span class="ident">std</span>::<span class="ident">collections</span>::<span class="ident">hash_map</span>::<span class="ident">Entry</span>;
 
 <span class="macro">solution_printer</span><span class="macro">!</span>(<span class="number">6</span>, <span class="ident">print_solution</span>, <span class="ident">input_generator</span>, <span class="ident">INPUT</span>, <span class="ident">solve_part_1</span>, <span class="ident">solve_part_2</span>);
 
@@ -307,7 +394,7 @@
 <span class="doccomment">///    J)K\n\</span>
 <span class="doccomment">///    K)L&quot;;</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// assert_eq!(solve_part_1(&amp;input_generator(EXINPUT)), 42);</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EXINPUT)), 42);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Solution</span>
@@ -316,51 +403,139 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_06::{INPUT, input_generator, solve_part_1};</span>
-<span class="doccomment">/// assert_eq!(solve_part_1(&amp;input_generator(INPUT)), 333679);</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 333679);</span>
 <span class="doccomment">/// ```</span>
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span> (<span class="ident">input_orbits</span>: <span class="kw-2">&amp;</span><span class="ident">Orbits</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u32</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_1</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span>, <span class="ident">T</span><span class="op">&gt;</span> (<span class="ident">input_orbit_pairs</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">T</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u32</span>
+  <span class="kw">where</span> <span class="ident">T</span>: <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">OrbitPair</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span><span class="op">&gt;</span>
 {
-  <span class="ident">get_total_orbits_direct_and_indirect</span>(<span class="ident">input_orbits</span>, <span class="string">&quot;COM&quot;</span>, <span class="number">0</span>)
+  <span class="kw">let</span> <span class="ident">orbits</span> <span class="op">=</span> <span class="ident">orbits_from_orbit_pairs</span>(<span class="ident">input_orbit_pairs</span>);
+  <span class="ident">get_total_orbits_direct_and_indirect</span>(<span class="kw-2">&amp;</span><span class="ident">orbits</span>, <span class="string">&quot;COM&quot;</span>, <span class="number">0</span>)
 }
 
-<span class="kw">fn</span> <span class="ident">get_total_orbits_direct_and_indirect</span> (<span class="ident">input_orbits</span>: <span class="kw-2">&amp;</span><span class="ident">Orbits</span>, <span class="ident">planet</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>, <span class="ident">num_others_orbited_by_planet</span>: <span class="ident">u32</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u32</span>
+<span class="kw">fn</span> <span class="ident">get_total_orbits_direct_and_indirect</span> (<span class="ident">orbits</span>: <span class="kw-2">&amp;</span><span class="ident">Orbits</span>, <span class="ident">planet</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>, <span class="ident">num_others_orbited_by_planet</span>: <span class="ident">u32</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u32</span>
 {
-  <span class="kw">match</span> <span class="ident">input_orbits</span>.<span class="ident">get</span>(<span class="ident">planet</span>)
+  <span class="kw">match</span> <span class="ident">orbits</span>.<span class="ident">get</span>(<span class="ident">planet</span>)
   {
     <span class="prelude-val">None</span> <span class="op">=</span><span class="op">&gt;</span> <span class="ident">num_others_orbited_by_planet</span>,
     <span class="prelude-val">Some</span>(<span class="ident">orbiters</span>) <span class="op">=</span><span class="op">&gt;</span>
     {
       <span class="ident">num_others_orbited_by_planet</span> <span class="op">+</span> <span class="ident">orbiters</span>.<span class="ident">iter</span>().<span class="ident">map</span>(<span class="op">|</span><span class="kw-2">&amp;</span><span class="ident">orbiter</span><span class="op">|</span>
-        <span class="ident">get_total_orbits_direct_and_indirect</span>(<span class="ident">input_orbits</span>, <span class="ident">orbiter</span>, <span class="ident">num_others_orbited_by_planet</span> <span class="op">+</span> <span class="number">1</span>)).<span class="ident">sum</span>::<span class="op">&lt;</span><span class="ident">u32</span><span class="op">&gt;</span>()
+        <span class="ident">get_total_orbits_direct_and_indirect</span>(<span class="ident">orbits</span>, <span class="ident">orbiter</span>, <span class="ident">num_others_orbited_by_planet</span> <span class="op">+</span> <span class="number">1</span>)).<span class="ident">sum</span>::<span class="op">&lt;</span><span class="ident">u32</span><span class="op">&gt;</span>()
     },
   }
 }
 
+<span class="kw">pub</span> <span class="kw">type</span> <span class="ident">OrbitPair</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="op">=</span> (<span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span>, <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span>);
 <span class="kw">pub</span> <span class="kw">type</span> <span class="ident">Orbits</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="op">=</span> <span class="ident">HashMap</span><span class="op">&lt;</span><span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span>, <span class="ident">Vec</span><span class="op">&lt;</span><span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span><span class="op">&gt;</span><span class="op">&gt;</span>;
 
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">input_generator</span> (<span class="ident">input</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">Orbits</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">orbits_from_orbit_pairs</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span>, <span class="ident">T</span><span class="op">&gt;</span> (<span class="ident">orbit_pairs</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">T</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">Orbits</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>
+  <span class="kw">where</span> <span class="ident">T</span>: <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">OrbitPair</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span><span class="op">&gt;</span>
 {
   <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">orbits</span> <span class="op">=</span> <span class="ident">Orbits</span>::<span class="ident">new</span>();
-
-  <span class="kw">for</span> <span class="ident">orbit</span> <span class="kw">in</span> <span class="ident">input</span>.<span class="ident">lines</span>()
+  <span class="kw">for</span> (<span class="ident">orbited</span>, <span class="ident">orbiter</span>) <span class="kw">in</span> <span class="ident">orbit_pairs</span>
   {
-    <span class="kw">let</span> (<span class="ident">orbited</span>, <span class="ident">remain</span>) <span class="op">=</span> <span class="ident">orbit</span>.<span class="ident">split_at</span>(<span class="ident">orbit</span>.<span class="ident">find</span>(<span class="string">&quot;)&quot;</span>).<span class="ident">unwrap</span>());
-    <span class="kw">let</span> <span class="ident">orbiter</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="ident">remain</span>[<span class="number">1</span>..];
     <span class="kw">let</span> <span class="ident">orbiters</span> <span class="op">=</span> <span class="ident">orbits</span>.<span class="ident">entry</span>(<span class="ident">orbited</span>).<span class="ident">or_insert</span>(<span class="ident">Default</span>::<span class="ident">default</span>());
     <span class="ident">orbiters</span>.<span class="ident">push</span>(<span class="ident">orbiter</span>);
   }
-
   <span class="ident">orbits</span>
+}
+
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">input_generator</span> (<span class="ident">input</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">impl</span> <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">OrbitPair</span><span class="op">&gt;</span>
+{
+  <span class="ident">input</span>.<span class="ident">lines</span>().<span class="ident">map</span>(<span class="op">|</span><span class="ident">orbit_pair_str</span><span class="op">|</span>
+  {
+    <span class="kw">let</span> (<span class="ident">orbited</span>, <span class="ident">remain</span>) <span class="op">=</span> <span class="ident">orbit_pair_str</span>.<span class="ident">split_at</span>(<span class="ident">orbit_pair_str</span>.<span class="ident">find</span>(<span class="string">&quot;)&quot;</span>).<span class="ident">unwrap</span>());
+    <span class="kw">let</span> <span class="ident">orbiter</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="ident">remain</span>[<span class="number">1</span>..];
+    (<span class="ident">orbited</span>, <span class="ident">orbiter</span>)
+  })
 }
 
 <span class="doccomment">/// ### Day 6, Part Two</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// [https://adventofcode.com/2019/day/6#part2](https://adventofcode.com/2019/day/6#part2)</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// Now, you just need to figure out how many *orbital transfers* you (`YOU`) need</span>
+<span class="doccomment">/// to take to get to Santa (`SAN`).</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// You start at the object `YOU` are orbiting; your destination is the object</span>
+<span class="doccomment">/// `SAN` is orbiting. An orbital transfer lets you move from any object to an</span>
+<span class="doccomment">/// object orbiting or orbited by that object.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// For example, suppose you have the following map:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">/// COM)B</span>
+<span class="doccomment">/// B)C</span>
+<span class="doccomment">/// C)D</span>
+<span class="doccomment">/// D)E</span>
+<span class="doccomment">/// E)F</span>
+<span class="doccomment">/// B)G</span>
+<span class="doccomment">/// G)H</span>
+<span class="doccomment">/// D)I</span>
+<span class="doccomment">/// E)J</span>
+<span class="doccomment">/// J)K</span>
+<span class="doccomment">/// K)L</span>
+<span class="doccomment">/// K)YOU</span>
+<span class="doccomment">/// I)SAN</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Visually, the above map of orbits looks like this:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">///                           YOU</span>
+<span class="doccomment">///                          /</span>
+<span class="doccomment">///         G - H       J - K - L</span>
+<span class="doccomment">///        /           /</span>
+<span class="doccomment">/// COM - B - C - D - E - F</span>
+<span class="doccomment">///                \</span>
+<span class="doccomment">///                 I - SAN</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// In this example, `YOU` are in orbit around `K`, and `SAN` is in orbit around `I`.</span>
+<span class="doccomment">/// To move from `K` to `I`, a minimum of `4` orbital transfers are required:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">///   - `K` to `J`</span>
+<span class="doccomment">///   - `J` to `E`</span>
+<span class="doccomment">///   - `E` to `D`</span>
+<span class="doccomment">///   - `D` to `I`</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Afterward, the map of orbits looks like this:</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```text</span>
+<span class="doccomment">///         G - H       J - K - L</span>
+<span class="doccomment">///        /           /</span>
+<span class="doccomment">/// COM - B - C - D - E - F</span>
+<span class="doccomment">///                \</span>
+<span class="doccomment">///                 I - SAN</span>
+<span class="doccomment">///                  \</span>
+<span class="doccomment">///                   YOU</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// *What is the minimum number of orbital transfers required* to move from the</span>
+<span class="doccomment">/// object `YOU` are orbiting to the object `SAN` is orbiting? (Between the objects</span>
+<span class="doccomment">/// they are orbiting - *not* between `YOU` and `SAN`.)</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Examples</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
+<span class="doccomment">/// use aoc_2019::day_06::{Orbits, input_generator, solve_part_2};</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// const EXINPUT: &amp;str =</span>
+<span class="doccomment">///   &quot;COM)B\n\</span>
+<span class="doccomment">///    B)C</span>
+<span class="doccomment">///    C)D</span>
+<span class="doccomment">///    D)E</span>
+<span class="doccomment">///    E)F</span>
+<span class="doccomment">///    B)G</span>
+<span class="doccomment">///    G)H</span>
+<span class="doccomment">///    D)I</span>
+<span class="doccomment">///    E)J</span>
+<span class="doccomment">///    J)K</span>
+<span class="doccomment">///    K)L</span>
+<span class="doccomment">///    K)YOU</span>
+<span class="doccomment">///    I)SAN&quot;;</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EXINPUT)), 4);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Solution</span>
@@ -371,7 +546,8 @@
 <span class="doccomment">/// //use aoc_2019::day_06::{INPUT, input_generator, solve_part_2};</span>
 <span class="doccomment">/// //assert_eq!(solve_part_2(input_generator(INPUT)), ());</span>
 <span class="doccomment">/// ```</span>
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_2</span> (<span class="ident">input_orbits</span>: <span class="kw-2">&amp;</span><span class="ident">Orbits</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u16</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_2</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span>, <span class="ident">T</span><span class="op">&gt;</span> (<span class="ident">input_orbit_pairs</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">T</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">u32</span>
+  <span class="kw">where</span> <span class="ident">T</span>: <span class="ident">Iterator</span><span class="op">&lt;</span><span class="ident">Item</span> <span class="op">=</span> <span class="ident">OrbitPair</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span><span class="op">&gt;</span>
 {
   <span class="macro">unimplemented</span><span class="macro">!</span>()
 }

@@ -1,1 +1,1 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 6: Universal Orbit Map"],["solve_part_2","Day 6, Part Two"]],"type":[["Orbits",""]]});
+initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["orbits_from_orbit_pairs",""],["print_solution",""],["solve_part_1","Day 6: Universal Orbit Map"],["solve_part_2","Day 6, Part Two"]],"type":[["OrbitPair",""],["Orbits",""]]});
