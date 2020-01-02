@@ -170,7 +170,6 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
   {
     let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(")").unwrap());
     let orbiter = &remain[1..];
-    //println!("Orbiter {}, orbited {}", orbited, orbiter);
     (orbited, orbiter)
   })
 }
@@ -277,9 +276,7 @@ pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize
   let orbiting = orbiting_from_orbit_pairs(input_orbit_pairs);
 
   let mut you_orbit = *orbiting.get("YOU").unwrap();
-  //println!("You orbit:    {:?}", you_orbit);
   let mut santa_orbits = *orbiting.get("SAN").unwrap();
-  //println!("Santa orbits: {:?}", santa_orbits);
 
   let mut you_orbits_from_com = vec![];
   while you_orbit != "COM"
@@ -288,7 +285,6 @@ pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize
     you_orbit = *orbiting.get(you_orbit).unwrap();
   }
   drop(you_orbit);
-  //println!("You orbit from COM:   {:?}", you_orbits_from_com);
 
   let mut santa_orbits_from_com = vec![];
   while santa_orbits != "COM"
@@ -297,7 +293,6 @@ pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize
     santa_orbits = *orbiting.get(santa_orbits).unwrap();
   }
   drop(santa_orbits);
-  //println!("Santa orbit from COM: {:?}", santa_orbits_from_com);
 
   let mut distance_between_you_and_santa = 0;
 
@@ -316,9 +311,6 @@ pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize
     santa_orbits_from_com = &santa_orbits_from_com[num_orbits_from_com_diff..];
     distance_between_you_and_santa += num_orbits_from_com_diff;
   }
-
-  //println!("You orbit from COM:   {:?}", you_orbits_from_com);
-  //println!("Santa orbit from COM: {:?}", santa_orbits_from_com);
 
   if you_orbits_from_com.len() > 0
   {
