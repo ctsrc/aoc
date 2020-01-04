@@ -75,7 +75,7 @@ fn main () -> std::io::Result<()>
   let heading_cap = heading_re.captures_iter(html_frag_str).next().unwrap();
   let heading = format!("### {}", &heading_cap[1]);
   md_lines.push(vec![&heading]);
-  let (_, html_frag_str) = html_frag_str.split_at(heading_cap[0].len());
+  let html_frag_str = &html_frag_str[heading_cap[0].len()..];
 
   let mut parsing_stack_open_tags = vec![];
 
@@ -87,8 +87,7 @@ fn main () -> std::io::Result<()>
     //println!("{}", line);
     if line.starts_with("<p>")
     {
-      let (_, line) = line.split_at(3);
-      let (line, p_closing_tag) = line.split_at( line.len() - 4);
+      let (line, p_closing_tag) = line[3..].split_at( line.len() - 3 - 4);
       assert_eq!(p_closing_tag, "</p>");
       md_lines.push(vec![]);
       md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags));
@@ -98,8 +97,7 @@ fn main () -> std::io::Result<()>
     else if line == "</ul>" {}
     else if line.starts_with("<li>")
     {
-      let (_, line) = line.split_at(4);
-      let (line, li_closing_tag) = line.split_at( line.len() - 5);
+      let (line, li_closing_tag) = line[4..].split_at( line.len() - 4 - 5);
       assert_eq!(li_closing_tag, "</li>");
 
       let mut md_chunk = vec![MD_LI];
@@ -191,14 +189,14 @@ fn main () -> std::io::Result<()>
     }
     else if line.starts_with("<pre><code>")
     {
-      let (_, line) = line.split_at(11);
+      let line = &line[11..];
       md_lines.push(vec![]);
       md_lines.push(vec![MD_PRE_CODE_BEGIN]);
 
       parsing_stack_open_tags.push(TagToken::PreCode);
       if line.ends_with("</code></pre>")
       {
-        let (line, _) = line.split_at(line.len() - 13);
+        let line = &line[..line.len() - 13];
         if line.len() > 0
           { md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags)); }
         md_lines.push(vec![MD_PRE_CODE_END]);
@@ -211,7 +209,7 @@ fn main () -> std::io::Result<()>
     {
       let popped = parsing_stack_open_tags.pop().unwrap();
       assert_eq!(popped, TagToken::PreCode);
-      let (line, _) = line.split_at(line.len() - 13);
+      let line = &line[..line.len() - 13];
       if line.len() > 0
         { md_lines.push(convert_inner_text_to_markdown(line, &mut parsing_stack_open_tags)); }
       md_lines.push(vec![MD_PRE_CODE_END]);
@@ -279,7 +277,7 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
     let closing_tag = ["</", tag_name, ">"].join("");
     let closing_tag_pos = inner_text_remain.find(&closing_tag).unwrap();
     let (in_tag, inner_text_remain) = inner_text_remain.split_at(closing_tag_pos);
-    let (_, inner_text_remain) = inner_text_remain.split_at(closing_tag.len());
+    let inner_text_remain = &inner_text_remain[closing_tag.len()..];
 
     let tag_token = match tag_name
     {
