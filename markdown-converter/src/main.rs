@@ -292,7 +292,7 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
       "code" => TagToken::Code,
       "span" => TagToken::Span,
       "a"    => TagToken::A,
-      &_     => panic!("Unknown tag name `{}' in inner text {}", tag_name, inner_text),
+      _      => panic!("Unknown tag name `{}' in inner text {}", tag_name, inner_text),
     };
 
     push_md(&mut ret, &tag_token, true);
