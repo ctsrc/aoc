@@ -33,6 +33,8 @@ enum TagToken
 
 const MD_EM:             &'static str = "*";
 const MD_CODE:           &'static str = "`";
+const MD_CODE_LT:        &'static str = "<";
+const MD_CODE_GT:        &'static str = ">";
 const MD_A_TEXT_BEGIN:   &'static str = "[";
 const MD_A_TEXT_END:     &'static str = "]";
 const MD_A_URL_BEGIN:    &'static str = "(";
@@ -268,7 +270,7 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
   while let Some(opening_tag_start_pos) = inner_text.find("<")
   {
     let (part, inner_text_remain) = inner_text.split_at(opening_tag_start_pos);
-    if part.len() > 0 { ret.push(part); }
+    if part.len() > 0 { ret.append(&mut unescape(part, parsing_stack_open_tags)); }
 
     let opening_tag_end_pos = inner_text_remain.find(">").unwrap();
     let (opening_tag, inner_text_remain) = inner_text_remain.split_at(opening_tag_end_pos + 1);
@@ -299,9 +301,9 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
     match in_tag.find("<")
     {
       Some(_) =>
-        { ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack_open_tags)); },
+        ret.append(&mut convert_inner_text_to_markdown(in_tag, parsing_stack_open_tags)),
       None =>
-        ret.push(in_tag),
+        ret.append(&mut unescape(in_tag, parsing_stack_open_tags)),
     }
 
     assert_eq!(parsing_stack_open_tags.pop().unwrap(), tag_token);
@@ -319,9 +321,42 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
     inner_text = inner_text_remain;
   }
 
-  if inner_text.len() > 0 { ret.push(inner_text); }
+  if inner_text.len() > 0 { ret.append(&mut unescape(inner_text, parsing_stack_open_tags)); }
 
   ret
+}
+
+fn unescape<'a> (inner_text: &'a str, parsing_stack_open_tags: &ParsingStackOpenTags) -> Vec<&'a str>
+{
+  if parsing_stack_open_tags.contains(&TagToken::PreCode) || parsing_stack_open_tags.contains(&TagToken::Code)
+  {
+    let mut inner_text = inner_text;
+    let mut ret = vec![];
+
+    while let Some(fpos) = inner_text.find("&")
+    {
+      ret.push(&inner_text[..fpos]);
+      inner_text = &inner_text[fpos + 1..];
+      let escape_code_end = inner_text.find(";").unwrap();
+
+      ret.push(match &inner_text[..escape_code_end]
+      {
+        "lt" => MD_CODE_LT,
+        "gt" => MD_CODE_GT,
+        ec => panic!("Unknown escape code `{}'.", ec),
+      });
+
+      inner_text = &inner_text[escape_code_end + 1..];
+    }
+
+    if inner_text.len() > 0 { ret.push(inner_text); }
+
+    ret
+  }
+  else
+  {
+    vec![inner_text]
+  }
 }
 
 fn get_tag_name (text: &str) -> &str
