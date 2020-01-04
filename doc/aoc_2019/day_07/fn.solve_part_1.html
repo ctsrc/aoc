@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="API documentation for the Rust `solve_part_1` fn in crate `aoc_2019`."><meta name="keywords" content="rust, rustlang, rust-lang, solve_part_1"><title>aoc_2019::day_07::solve_part_1 - Rust</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc fn"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../aoc_2019/index.html'><div class='logo-container'><img src='../../rust-logo.png' alt='logo'></div></a><div class="sidebar-elems"><p class='location'><a href='../index.html'>aoc_2019</a>::<wbr><a href='index.html'>day_07</a></p><script>window.sidebarCurrent = {name: 'solve_part_1', ty: 'fn', relpath: ''};</script><script defer src="sidebar-items.js"></script></div></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><h1 class='fqn'><span class='out-of-band'><span id='render-detail'><a id="toggle-all-docs" href="javascript:void(0)" title="collapse all docs">[<span class='inner'>&#x2212;</span>]</a></span><a class='srclink' href='../../src/aoc_2019/step1/day_07.rs.html#133-136' title='goto source code'>[src]</a></span><span class='in-band'>Function <a href='../index.html'>aoc_2019</a>::<wbr><a href='index.html'>day_07</a>::<wbr><a class="fn" href=''>solve_part_1</a></span></h1><pre class='rust fn'>pub fn solve_part_1(input_memory: &amp;<a class="type" href="../../aoc_2019/day_07/type.Memory.html" title="type aoc_2019::day_07::Memory">Memory</a>) -&gt; <a class="type" href="../../aoc_2019/day_07/type.Intcode.html" title="type aoc_2019::day_07::Intcode">Intcode</a></pre><div class='docblock'><h3 id="day-7-amplification-circuit" class="section-header"><a href="#day-7-amplification-circuit">Day 7: Amplification Circuit</a></h3>
+<p><a href="https://adventofcode.com/2019/day/7">https://adventofcode.com/2019/day/7</a></p>
+<p>Based on the navigational maps, you're going to need to send more power to
+your ship's thrusters to reach Santa in time. To do this, you'll need to
+configure a series of <a href="https://en.wikipedia.org/wiki/Amplifier">amplifiers</a> already installed on the ship.</p>
+<p>There are five amplifiers connected in series; each one receives an input
+signal and produces an output signal.  They are connected such that the
+first amplifier's output leads to the second amplifier's input, the second
+amplifier's output leads to the third amplifier's input, and so on.  The
+first amplifier's input value is <code>0</code>, and the last amplifier's output leads
+to your ship's thrusters.</p>
+<pre><code class="language-text">    O-------O  O-------O  O-------O  O-------O  O-------O
+0 -&gt;| Amp A |-&gt;| Amp B |-&gt;| Amp C |-&gt;| Amp D |-&gt;| Amp E |-&gt; (to thrusters)
+    O-------O  O-------O  O-------O  O-------O  O-------O
+</code></pre>
+<p>The Elves have sent you some <em>Amplifier Controller Software</em> (your puzzle
+input), a program that should run on your <a href="https://adventofcode.com/2019/day/5">existing Intcode computer</a>. Each
+amplifier will need to run a copy of the program.</p>
+<p>When a copy of the program starts running on an amplifier, it will first
+use an input instruction to ask the amplifier for its current <em>phase setting</em>
+(an integer from <code>0</code> to <code>4</code>). Each phase setting is used <em>exactly once</em>, but the
+Elves can't remember which amplifier needs which phase setting.</p>
+<p>The program will then call another input instruction to get the amplifier's
+input signal, compute the correct output signal, and supply it back to the
+amplifier with an output instruction. (If the amplifier has not yet
+received an input signal, it waits until one arrives.)</p>
+<p>Your job is to <em>find the largest output signal that can be sent to the
+thrusters</em> by trying every possible combination of phase settings on the
+amplifiers. Make sure that memory is not shared or reused between copies of
+the program.</p>
+<p>For example, suppose you want to try the phase setting sequence <code>3,1,2,4,0</code>,
+which would mean setting amplifier <code>A</code> to phase setting <code>3</code>, amplifier <code>B</code> to
+setting <code>1</code>, <code>C</code> to <code>2</code>, <code>D</code> to <code>4</code>, and <code>E</code> to <code>0</code>. Then, you could determine the output
+signal that gets sent from amplifier <code>E</code> to the thrusters with the following
+steps:</p>
+<ul>
+<li>Start the copy of the amplifier controller software that will run on
+amplifier <code>A</code>. At its first input instruction, provide it the
+amplifier's phase setting, <code>3</code>.  At its second input instruction, provide
+it the input signal, <code>0</code>.  After some calculations, it will use an output
+instruction to indicate the amplifier's output signal.</li>
+<li>Start the software for amplifier <code>B</code>. Provide it the phase setting (<code>1</code>)
+and then whatever output signal was produced from amplifier <code>A</code>. It will
+then produce a new output signal destined for amplifier <code>C</code>.</li>
+<li>Start the software for amplifier <code>C</code>, provide the phase setting (<code>2</code>) and
+the value from amplifier <code>B</code>, then collect its output signal.</li>
+<li>Run amplifier <code>D</code>'s software, provide the phase setting (<code>4</code>) and input
+value, and collect its output signal.</li>
+<li>Run amplifier <code>E</code>'s software, provide the phase setting (<code>0</code>) and input
+value, and collect its output signal.</li>
+</ul>
+<p>The final output signal from amplifier <code>E</code> would be sent to the thrusters.
+However, this phase setting sequence may not have been the best one;
+another sequence might have sent a higher signal to the thrusters.</p>
+<p>Here are some example programs:</p>
+<ul>
+<li>Max thruster signal <em><code>43210</code></em> (from phase setting sequence <code>4,3,2,1,0</code>):
+<pre><code class="language-text">3,15,3,16,1002,16,10,16,1,16,15,15,4,15,99,0,0
+</code></pre>
+</li>
+<li>Max thruster signal <em><code>54321</code></em> (from phase setting sequence <code>0,1,2,3,4</code>):
+<pre><code class="language-text">3,23,3,24,1002,24,10,24,1002,23,-1,23,
+101,5,23,23,1,24,23,23,4,23,99,0,0
+</code></pre>
+</li>
+<li>Max thruster signal <em><code>65210</code></em> (from phase setting sequence <code>1,0,4,3,2</code>):
+<pre><code class="language-text">3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,
+1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
+</code></pre>
+</li>
+</ul>
+<p>Try every combination of phase settings on the amplifiers.  <em>What is the
+highest signal that can be sent to the thrusters?</em></p>
+<h3 id="examples" class="section-header"><a href="#examples">Examples</a></h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered">
+<span class="kw">use</span> <span class="ident">aoc_2019</span>::<span class="ident">day_07</span>::{<span class="ident">input_generator</span>, <span class="ident">run_amplifiers</span>};
+
+<span class="kw">const</span> <span class="ident">EX1PROG</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span> <span class="op">=</span> <span class="string">&quot;3,15,3,16,1002,16,10,16,1,16,15,15,4,15,99,0,0&quot;</span>;
+<span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">run_amplifiers</span>(<span class="kw-2">&amp;</span><span class="ident">input_generator</span>(<span class="ident">EX1PROG</span>), <span class="kw-2">&amp;</span>[<span class="number">4</span>,<span class="number">3</span>,<span class="number">2</span>,<span class="number">1</span>,<span class="number">0</span>]), <span class="number">43210</span>);
+
+<span class="kw">const</span> <span class="ident">EX2PROG</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span> <span class="op">=</span>
+  <span class="string">&quot;3,23,3,24,1002,24,10,24,1002,23,-1,23,\
+   101,5,23,23,1,24,23,23,4,23,99,0,0&quot;</span>;
+<span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">run_amplifiers</span>(<span class="kw-2">&amp;</span><span class="ident">input_generator</span>(<span class="ident">EX2PROG</span>), <span class="kw-2">&amp;</span>[<span class="number">0</span>,<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">4</span>]), <span class="number">54321</span>);
+
+<span class="kw">const</span> <span class="ident">EX3PROG</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;static</span> <span class="ident">str</span> <span class="op">=</span>
+  <span class="string">&quot;3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,\
+   1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0&quot;</span>;
+<span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">run_amplifiers</span>(<span class="kw-2">&amp;</span><span class="ident">input_generator</span>(<span class="ident">EX3PROG</span>), <span class="kw-2">&amp;</span>[<span class="number">1</span>,<span class="number">0</span>,<span class="number">4</span>,<span class="number">3</span>,<span class="number">2</span>]), <span class="number">65210</span>);</pre></div>
+<h3 id="solution" class="section-header"><a href="#solution">Solution</a></h3>
+<p>⚠️ SPOILER ALERT ⚠️</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered">
+<span class="comment">//use aoc_2019::day_07::{INPUT, input_generator, solve_part_1};</span>
+<span class="comment">//assert_eq!(solve_part_1(&amp;mut input_generator(INPUT)), 0);</span></pre></div>
+</div></section><section id="search" class="content hidden"></section><section class="footer"></section><script>window.rootPath = "../../";window.currentCrate = "aoc_2019";</script><script src="../../aliases.js"></script><script src="../../main.js"></script><script defer src="../../search-index.js"></script></body></html>

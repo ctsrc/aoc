@@ -395,6 +395,9 @@
 <span id="395">395</span>
 <span id="396">396</span>
 <span id="397">397</span>
+<span id="398">398</span>
+<span id="399">399</span>
+<span id="400">400</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -421,21 +424,20 @@
 <span class="doccomment">/// [https://adventofcode.com/2019/day/3](https://adventofcode.com/2019/day/3)</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// The gravity assist was successful, and you&#39;re well on your way to the Venus</span>
-<span class="doccomment">/// refuelling station. During the rush back on Earth, the fuel management system</span>
-<span class="doccomment">/// wasn&#39;t completely installed, so that&#39;s next on the priority list.</span>
+<span class="doccomment">/// refuelling station.  During the rush back on Earth, the fuel management</span>
+<span class="doccomment">/// system wasn&#39;t completely installed, so that&#39;s next on the priority list.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// Opening the front panel reveals a jumble of wires. Specifically, *two wires* are</span>
-<span class="doccomment">/// connected to a central port and extend outward on a grid. You trace the path</span>
-<span class="doccomment">/// each wire takes as it leaves the central port, one wire per line of text</span>
-<span class="doccomment">/// (your puzzle input).</span>
+<span class="doccomment">/// Opening the front panel reveals a jumble of wires. Specifically, *two wires*</span>
+<span class="doccomment">/// are connected to a central port and extend outward on a grid.  You trace the</span>
+<span class="doccomment">/// path each wire takes as it leaves the central port, one wire per line of</span>
+<span class="doccomment">/// text (your puzzle input).</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// The wires twist and turn, but the two wires occasionally cross paths.</span>
-<span class="doccomment">/// To fix the circuit, you need to *find the intersection point closest to</span>
-<span class="doccomment">/// the central port*. Because the wires are on a grid, use the</span>
-<span class="doccomment">/// [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry) for this</span>
-<span class="doccomment">/// measurement. While the wires do technically cross right at the central port</span>
-<span class="doccomment">/// where they both start, this point does not count, nor does a wire count as</span>
-<span class="doccomment">/// crossing with itself.</span>
+<span class="doccomment">/// The wires twist and turn, but the two wires occasionally cross paths. To</span>
+<span class="doccomment">/// fix the circuit, you need to *find the intersection point closest to the</span>
+<span class="doccomment">/// central port*. Because the wires are on a grid, use the [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry)</span>
+<span class="doccomment">/// for this measurement. While the wires do technically cross right at the</span>
+<span class="doccomment">/// central port where they both start, this point does not count, nor does a</span>
+<span class="doccomment">/// wire count as crossing with itself.</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// For example, if the first wire&#39;s path is `R8,U5,L5,D3`, then starting from</span>
 <span class="doccomment">/// the central port (`o`), it goes right `8`, up `5`, left `5`, and finally down `3`:</span>
@@ -453,8 +455,8 @@
 <span class="doccomment">/// ...........</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// Then, if the second wire&#39;s path is `U7,R6,D4,L4`, it goes</span>
-<span class="doccomment">/// up `7`, right `6`, down `4`, and left `4`:</span>
+<span class="doccomment">/// Then, if the second wire&#39;s path is `U7,R6,D4,L4`, it goes up `7`, right `6`, down</span>
+<span class="doccomment">/// `4`, and left `4`:</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```text</span>
 <span class="doccomment">/// ...........</span>
@@ -474,18 +476,19 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// Here are a few more examples:</span>
 <span class="doccomment">///</span>
-<span class="doccomment">///   * ```text</span>
+<span class="doccomment">///   - ```text</span>
 <span class="doccomment">///     R75,D30,R83,U83,L12,D49,R71,U7,L72</span>
 <span class="doccomment">///     U62,R66,U55,R34,D71,R55,D58,R83</span>
 <span class="doccomment">///     ```</span>
 <span class="doccomment">///     = distance `159`</span>
-<span class="doccomment">///   * ```text</span>
+<span class="doccomment">///   - ```text</span>
 <span class="doccomment">///     R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51</span>
 <span class="doccomment">///     U98,R91,D20,R16,D67,R40,U7,R15,U6,R7</span>
 <span class="doccomment">///     ```</span>
 <span class="doccomment">///     = distance `135`</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// *What is the Manhattan distance* from the central port to the closest intersection?</span>
+<span class="doccomment">/// *What is the Manhattan distance* from the central port to the closest</span>
+<span class="doccomment">/// intersection?</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Examples</span>
 <span class="doccomment">///</span>
@@ -692,17 +695,18 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// [https://adventofcode.com/2019/day/3#part2](https://adventofcode.com/2019/day/3#part2)</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// It turns out that this circuit is very timing-sensitive; you actually need to</span>
-<span class="doccomment">/// *minimize the signal delay*.</span>
+<span class="doccomment">/// It turns out that this circuit is very timing-sensitive; you actually need</span>
+<span class="doccomment">/// to *minimize the signal delay*.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// To do this, calculate the *number of steps* each wire takes to reach each intersection;</span>
-<span class="doccomment">/// choose the intersection where the *sum of both wires&#39; steps* is lowest. If a wire visits</span>
-<span class="doccomment">/// a position on the grid multiple times, use the steps value from the *first* time it visits</span>
-<span class="doccomment">/// that position when calculating the total value of a specific intersection.</span>
+<span class="doccomment">/// To do this, calculate the *number of steps* each wire takes to reach each</span>
+<span class="doccomment">/// intersection; choose the intersection where the *sum of both wires&#39; steps* is</span>
+<span class="doccomment">/// lowest. If a wire visits a position on the grid multiple times, use the</span>
+<span class="doccomment">/// steps value from the *first* time it visits that position when calculating</span>
+<span class="doccomment">/// the total value of a specific intersection.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// The number of steps a wire takes is the total number of grid squares the wire has entered</span>
-<span class="doccomment">/// to get to that location, including the intersection being considered. Again consider</span>
-<span class="doccomment">/// the example from above:</span>
+<span class="doccomment">/// The number of steps a wire takes is the total number of grid squares the</span>
+<span class="doccomment">/// wire has entered to get to that location, including the intersection being</span>
+<span class="doccomment">/// considered. Again consider the example from above:</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```text</span>
 <span class="doccomment">/// ...........</span>
@@ -717,27 +721,29 @@
 <span class="doccomment">/// ...........</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// In the above example, the intersection closest to the central port is reached after</span>
-<span class="doccomment">/// `8+5+5+2 = 20` steps by the first wire and `7+6+4+3 = 20` steps by the second wire</span>
-<span class="doccomment">/// for a total of `20+20 = 40` steps.</span>
+<span class="doccomment">/// In the above example, the intersection closest to the central port is</span>
+<span class="doccomment">/// reached after `8+5+5+2 = 20` steps by the first wire and `7+6+4+3 = 20` steps</span>
+<span class="doccomment">/// by the second wire for a total of `20+20 = 40` steps.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// However, the top-right intersection is better: the first wire takes only `8+5+2 = 15`</span>
-<span class="doccomment">/// and the second wire takes only `7+6+2 = 15`, a total of `15+15 = 30` steps.</span>
+<span class="doccomment">/// However, the top-right intersection is better: the first wire takes only</span>
+<span class="doccomment">/// `8+5+2 = 15` and the second wire takes only `7+6+2 = 15`, a total of `15+15 = 30`</span>
+<span class="doccomment">/// steps.</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// Here are the best steps for the extra examples from above:</span>
 <span class="doccomment">///</span>
-<span class="doccomment">///   * ```text</span>
+<span class="doccomment">///   - ```text</span>
 <span class="doccomment">///     R75,D30,R83,U83,L12,D49,R71,U7,L72</span>
 <span class="doccomment">///     U62,R66,U55,R34,D71,R55,D58,R83</span>
 <span class="doccomment">///     ```</span>
 <span class="doccomment">///     = `610` steps</span>
-<span class="doccomment">///   * ```text</span>
+<span class="doccomment">///   - ```text</span>
 <span class="doccomment">///     R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51</span>
 <span class="doccomment">///     U98,R91,D20,R16,D67,R40,U7,R15,U6,R7</span>
 <span class="doccomment">///     ```</span>
 <span class="doccomment">///     = `410` steps</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// *What is the fewest combined steps the wires must take to reach an intersection?*</span>
+<span class="doccomment">/// *What is the fewest combined steps the wires must take to reach an</span>
+<span class="doccomment">/// intersection?*</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Examples</span>
 <span class="doccomment">///</span>
