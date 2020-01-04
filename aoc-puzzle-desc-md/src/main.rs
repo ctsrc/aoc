@@ -24,6 +24,7 @@ enum TagToken
 {
   Em,
   IgnoreEm,
+  P,
   Code,
   A,
   PreCode,
@@ -106,15 +107,66 @@ fn main () -> std::io::Result<()>
       let children = split_text_at_outermost_tag_boundaries(line);
       for child in children
       {
-        let cur_repr = if child.starts_with("<code>") && child.find("<br>").is_some()
+        //println!("  - Child: {}", child);
+        let cur_repr = if
+          child.starts_with("<p>") ||
+          child.starts_with("<pre><code>") ||
+          (child.starts_with("<code>") && child.find("<br>").is_some())
         {
           if prev_repr == PartRepr::Oneline
           {
             md_lines.push(md_chunk);
             md_chunk = vec![MD_LI_CONTINUES];
           }
-          // TODO
-          unimplemented!();
+
+          let (trim_start, trim_end) = if child.starts_with("<p>")
+          {
+            assert!(child.ends_with("</p>"));
+            parsing_stack_open_tags.push(TagToken::P);
+            (3, 4)
+          }
+          else if child.starts_with("<pre><code>")
+          {
+            assert!(child.ends_with("</code></pre>"));
+            md_chunk.push(MD_PRE_CODE_BEGIN);
+            md_lines.push(md_chunk);
+            md_chunk = vec![MD_LI_CONTINUES];
+            parsing_stack_open_tags.push(TagToken::PreCode);
+            (11, 13)
+          }
+          else // child.starts_with("<code>") && child.find("<br>").is_some()
+          {
+            assert!(child.ends_with("</code>"));
+            // XXX: We consider <code> with <br> in them as they were PreCode.
+            md_chunk.push(MD_PRE_CODE_BEGIN);
+            md_lines.push(md_chunk);
+            md_chunk = vec![MD_LI_CONTINUES];
+            parsing_stack_open_tags.push(TagToken::PreCode);
+            (6, 7)
+          };
+
+          let mut child = &child[trim_start..child.len() - trim_end];
+          //println!("    Remain: {}", child);
+
+          while let Some(fpos) = child.find("<br>")
+          {
+            let subchild = &child[..fpos];
+            child = &child[fpos + 4..];
+            md_chunk.append(&mut convert_inner_text_to_markdown(subchild, &mut parsing_stack_open_tags));
+            md_lines.push(md_chunk);
+            md_chunk = vec![MD_LI_CONTINUES];
+          }
+
+          md_chunk.append(&mut convert_inner_text_to_markdown(child, &mut parsing_stack_open_tags));
+
+          md_lines.push(md_chunk);
+          md_chunk = match parsing_stack_open_tags.pop()
+          {
+            Some(TagToken::P)       => vec![MD_LI_CONTINUES],
+            Some(TagToken::PreCode) => vec![MD_LI_CONTINUES, MD_PRE_CODE_END],
+            _ => panic!(),
+          };
+
           PartRepr::Multiline
         }
         else
@@ -134,6 +186,7 @@ fn main () -> std::io::Result<()>
 
         prev_repr = cur_repr;
       }
+
       md_lines.push(md_chunk);
     }
     else if line.starts_with("<pre><code>")
@@ -235,10 +288,11 @@ fn convert_inner_text_to_markdown<'a> (inner_text: &'a str, parsing_stack_open_t
           { TagToken::IgnoreEm }
         else
           { TagToken::Em },
+      "p"    => TagToken::P,
       "code" => TagToken::Code,
       "span" => TagToken::Span,
       "a"    => TagToken::A,
-      &_     => panic!("Unknown tag name `{}' in tag {}", tag_name, opening_tag),
+      &_     => panic!("Unknown tag name `{}' in inner text {}", tag_name, inner_text),
     };
 
     push_md(&mut ret, &tag_token, true);
@@ -283,9 +337,10 @@ fn push_md (ret: &mut Vec<&str>, tag_token: &TagToken, opening: bool)
   {
     TagToken::Em       => ret.push(MD_EM),
     TagToken::IgnoreEm => (),
+    TagToken::P        => panic!(), // not relevant in this context
     TagToken::Code     => ret.push(MD_CODE),
     TagToken::A        => ret.push(if opening { MD_A_TEXT_BEGIN } else { MD_A_TEXT_END }),
     TagToken::Span     => (), // we ignore the <span whatever=blah> opening and closing tags.
-    TagToken::PreCode  => (), // <pre><code> and </code></pre> is not relevant in this context
+    TagToken::PreCode  => panic!(), // <pre><code> and </code></pre> is not relevant in this context
   }
 }
