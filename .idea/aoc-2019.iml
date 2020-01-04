@@ -20,8 +20,13 @@
       <sourceFolder url="file://$MODULE_DIR$/aoc-puzzle-desc-md/examples" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/aoc-puzzle-desc-md/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/aoc-puzzle-desc-md/benches" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/markdown-converter/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/markdown-converter/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/markdown-converter/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/markdown-converter/benches" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/aoc-2019/target" />
       <excludeFolder url="file://$MODULE_DIR$/aoc-puzzle-desc-md/target" />
+      <excludeFolder url="file://$MODULE_DIR$/markdown-converter/target" />
       <excludeFolder url="file://$MODULE_DIR$/puzzle-desc-md/target" />
       <excludeFolder url="file://$MODULE_DIR$/solutions/target" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
