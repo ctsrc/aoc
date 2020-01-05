@@ -107,7 +107,6 @@ fn main () -> std::io::Result<()>
       let children = split_text_at_outermost_tag_boundaries(line);
       for child in children
       {
-        //println!("  - Child: {}", child);
         let cur_repr = if
           child.starts_with("<p>") ||
           child.starts_with("<pre><code>") ||
@@ -146,7 +145,6 @@ fn main () -> std::io::Result<()>
           };
 
           let mut child = &child[trim_start..child.len() - trim_end];
-          //println!("    Remain: {}", child);
 
           while let Some(fpos) = child.find("<br>")
           {
