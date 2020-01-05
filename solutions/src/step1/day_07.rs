@@ -106,20 +106,20 @@ pub const INPUT: &str = include_str!("../../../input/2019/day7.txt");
 /// ### Examples
 ///
 /// ```
-/// //use aoc_2019::day_07::{input_generator, run_amplifiers};
+/// use aoc_2019::day_07::{input_generator, run_amplifiers};
 ///
 /// const EX1PROG: &'static str = "3,15,3,16,1002,16,10,16,1,16,15,15,4,15,99,0,0";
-/// //assert_eq!(run_amplifiers(&input_generator(EX1PROG), &[4,3,2,1,0]), 43210);
+/// assert_eq!(run_amplifiers(&input_generator(EX1PROG), &[4,3,2,1,0]), 43210);
 ///
 /// const EX2PROG: &'static str =
 ///   "3,23,3,24,1002,24,10,24,1002,23,-1,23,\
 ///    101,5,23,23,1,24,23,23,4,23,99,0,0";
-/// //assert_eq!(run_amplifiers(&input_generator(EX2PROG), &[0,1,2,3,4]), 54321);
+/// assert_eq!(run_amplifiers(&input_generator(EX2PROG), &[0,1,2,3,4]), 54321);
 ///
 /// const EX3PROG: &'static str =
 ///   "3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,\
 ///    1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0";
-/// //assert_eq!(run_amplifiers(&input_generator(EX3PROG), &[1,0,4,3,2]), 65210);
+/// assert_eq!(run_amplifiers(&input_generator(EX3PROG), &[1,0,4,3,2]), 65210);
 /// ```
 ///
 /// ### Solution
@@ -127,26 +127,25 @@ pub const INPUT: &str = include_str!("../../../input/2019/day7.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// //use aoc_2019::day_07::{INPUT, input_generator, solve_part_1};
-/// //assert_eq!(solve_part_1(&mut input_generator(INPUT)), 0);
+/// use aoc_2019::day_07::{INPUT, input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 338603);
 /// ```
 pub fn solve_part_1 (input_memory: &Memory) -> Intcode
 {
   let mut max_thruster_signal_seen = -1;
-  let phase_settings_permutations_iterator = PermutationsIterator::new([0,1,2]);
+  let phase_settings_permutations_iterator = PermutationsIterator::new([0,1,2,3,4]);
 
-  let mut n = 1;
+  //let mut n = 1;
   for curr_phase_settings in phase_settings_permutations_iterator
   {
-    println!("Permutation #{}: {:?}", n, curr_phase_settings);
-    //let thruster_signal = run_amplifiers(input_memory, &curr_phase_settings);
-    //if thruster_signal > max_thruster_signal_seen
-    //  { max_thruster_signal_seen = thruster_signal; }
-    n += 1;
+    //println!("Permutation #{}: {:?}", n, curr_phase_settings);
+    let thruster_signal = run_amplifiers(input_memory, &curr_phase_settings);
+    if thruster_signal > max_thruster_signal_seen
+      { max_thruster_signal_seen = thruster_signal; }
+    //n += 1;
   }
 
-  //max_thruster_signal_seen
-  unimplemented!()
+  max_thruster_signal_seen
 }
 
 /// Iterate over permutations using non-recursive variant of Heap's algorithm.
@@ -159,7 +158,7 @@ pub struct PermutationsIterator<T: Copy>
   i: usize,
 }
 
-const NUM_ELEMS_IN_A_PERMUTATION: usize = 3;
+const NUM_ELEMS_IN_A_PERMUTATION: usize = 5;
 
 impl<T: Copy> PermutationsIterator<T>
 {
@@ -218,7 +217,6 @@ impl<T: Copy> std::iter::Iterator for PermutationsIterator<T>
   }
 }
 
-/*
 pub fn run_amplifiers (memory: &Memory, phase_settings: &[Intcode; NUM_ELEMS_IN_A_PERMUTATION]) -> Intcode
 {
   let output = run_intcode_program(memory, &[phase_settings[0], 0]).outputs_port_b;
@@ -228,7 +226,6 @@ pub fn run_amplifiers (memory: &Memory, phase_settings: &[Intcode; NUM_ELEMS_IN_
   let output = run_intcode_program(memory, &[phase_settings[4], output[0]]).outputs_port_b;
   output[0]
 }
-*/
 
 pub type Intcode = i32;
 pub type Memory = Vec<Intcode>;
