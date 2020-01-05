@@ -135,14 +135,11 @@ pub fn solve_part_1 (input_memory: &Memory) -> Intcode
   let mut max_thruster_signal_seen = -1;
   let phase_settings_permutations_iterator = PermutationsIterator::new([0,1,2,3,4]);
 
-  //let mut n = 1;
   for curr_phase_settings in phase_settings_permutations_iterator
   {
-    //println!("Permutation #{}: {:?}", n, curr_phase_settings);
     let thruster_signal = run_amplifiers(input_memory, &curr_phase_settings);
     if thruster_signal > max_thruster_signal_seen
       { max_thruster_signal_seen = thruster_signal; }
-    //n += 1;
   }
 
   max_thruster_signal_seen
