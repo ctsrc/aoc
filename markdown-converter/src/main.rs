@@ -162,7 +162,7 @@ fn main () -> std::io::Result<()>
           {
             Some(TagToken::P)       => vec![MD_LI_CONTINUES],
             Some(TagToken::PreCode) => vec![MD_LI_CONTINUES, MD_PRE_CODE_END],
-            _ => panic!(),
+            _ => unreachable!(),
           };
 
           PartRepr::Multiline
@@ -366,10 +366,10 @@ fn push_md (ret: &mut Vec<&str>, tag_token: &TagToken, opening: bool)
   {
     TagToken::Em       => ret.push(MD_EM),
     TagToken::IgnoreEm => (),
-    TagToken::P        => panic!(), // not relevant in this context
+    TagToken::P        => unreachable!(), // not relevant in this context
     TagToken::Code     => ret.push(MD_CODE),
     TagToken::A        => ret.push(if opening { MD_A_TEXT_BEGIN } else { MD_A_TEXT_END }),
     TagToken::Span     => (), // we ignore the <span whatever=blah> opening and closing tags.
-    TagToken::PreCode  => panic!(), // <pre><code> and </code></pre> is not relevant in this context
+    TagToken::PreCode  => unreachable!(), // <pre><code> and </code></pre> is not relevant in this context
   }
 }
