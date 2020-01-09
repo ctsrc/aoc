@@ -1,0 +1,102 @@
+/*
+ * Copyright (c) 2020 Erik Nordstrøm <erik@nordstroem.no>
+ *
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+
+solution_printer!(8, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+
+pub const INPUT: &str = include_str!("../input/2019/day8.txt");
+
+/// ### Day 8: Space Image Format
+///
+/// [https://adventofcode.com/2019/day/8](https://adventofcode.com/2019/day/8)
+///
+/// The Elves' spirits are lifted when they realize you have an opportunity to
+/// reboot one of their Mars rovers, and so they are curious if you would spend
+/// a brief sojourn on Mars. You land your ship near the rover.
+///
+/// When you reach the rover, you discover that it's already in the process of
+/// rebooting! It's just waiting for someone to enter a [BIOS](https://en.wikipedia.org/wiki/BIOS) password. The Elf
+/// responsible for the rover takes a picture of the password (your puzzle
+/// input) and sends it to you via the Digital Sending Network.
+///
+/// Unfortunately, images sent via the Digital Sending Network aren't encoded
+/// with any normal encoding; instead, they're encoded in a special Space Image
+/// Format.  None of the Elves seem to remember why this is the case. They send
+/// you the instructions to decode it.
+///
+/// Images are sent as a series of digits that each represent the color of a
+/// single pixel.  The digits fill each row of the image left-to-right, then
+/// move downward to the next row, filling rows top-to-bottom until every pixel
+/// of the image is filled.
+///
+/// Each image actually consists of a series of identically-sized *layers* that
+/// are filled in this way. So, the first digit corresponds to the top-left
+/// pixel of the first layer, the second digit corresponds to the pixel to the
+/// right of that on the same layer, and so on until the last digit, which
+/// corresponds to the bottom-right pixel of the last layer.
+///
+/// For example, given an image `3` pixels wide and `2` pixels tall, the image data
+/// `123456789012` corresponds to the following image layers:
+///
+/// ```text
+/// Layer 1: 123
+///          456
+///
+/// Layer 2: 789
+///          012
+/// ```
+///
+/// The image you received is *`25` pixels wide and `6` pixels tall*.
+///
+/// To make sure the image wasn't corrupted during transmission, the Elves
+/// would like you to find the layer that contains the *fewest `0` digits*.  On that
+/// layer, what is *the number of `1` digits multiplied by the number of `2` digits?*
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// ```
+pub fn solve_part_1 (input_image_data: &ImageData) -> u32
+{
+  unimplemented!()
+}
+
+type ImageData = ();
+
+pub fn input_generator (image_str: &str) -> ImageData
+{
+  unimplemented!()
+}
+
+/// ### Day 8, Part Two
+///
+/// [https://adventofcode.com/2019/day/8#part2](https://adventofcode.com/2019/day/8#part2)
+///
+/// ### Solution
+///
+/// ⚠️ SPOILER ALERT ⚠️
+///
+/// ```
+/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// ```
+pub fn solve_part_2 (input_image_data: &ImageData) -> u32
+{
+  unimplemented!()
+}
