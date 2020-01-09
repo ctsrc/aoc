@@ -182,7 +182,7 @@ impl<T: Copy> std::iter::Iterator for PermutationsIterator<T>
     {
       if self.c[self.i] < self.i
       {
-        if self.c[self.i] % 2 == 0
+        if self.i % 2 == 0
         {
           self.next_permutation.swap(0, self.i);
         }
