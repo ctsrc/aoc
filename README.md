@@ -5,7 +5,8 @@
 My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
 You'll need the Rust toolchain to build from source – get it from
 the official site at https://rustup.rs. I am currently using
-Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
+Rust stable version 1.40.0 (cargo 1.40.0 bc8e4c8be 2019-11-22 +
+rustc 1.40.0 73528e339 2019-12-16).
 
 | Day | Puzzle name | Part 1 in Rust | Part 2 in Rust | Part 1 in Intcode | Part 2 in Intcode |
 |-----|-------------|----------------|----------------|-------------------|-------------------|
