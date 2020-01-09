@@ -1,4 +1,4 @@
-# codetrotter_aoc_2019_solutions
+# Advent of Code 2019 Solutions
 
 [![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_2019_solutions.svg)](https://crates.io/crates/codetrotter_aoc_2019_solutions)
 
