@@ -131,6 +131,13 @@
 <span id="131">131</span>
 <span id="132">132</span>
 <span id="133">133</span>
+<span id="134">134</span>
+<span id="135">135</span>
+<span id="136">136</span>
+<span id="137">137</span>
+<span id="138">138</span>
+<span id="139">139</span>
+<span id="140">140</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -167,29 +174,36 @@
       }
 
       <span class="kw">let</span> <span class="ident">stdout</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">io</span>::<span class="ident">stdout</span>();
-      <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">handle</span> <span class="op">=</span> <span class="ident">stdout</span>.<span class="ident">lock</span>();
-      <span class="macro">write</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;Day {}, part {}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">day_n</span>, <span class="ident">part</span>)<span class="question-mark">?</span>;
+      <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">stdout</span>.<span class="ident">lock</span>(), <span class="string">&quot;Day {}, part {}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">day_n</span>, <span class="ident">part</span>)<span class="question-mark">?</span>;
 
       <span class="kw">let</span> <span class="ident">t0</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">time</span>::<span class="ident">Instant</span>::<span class="ident">now</span>();
       <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">input</span> <span class="op">=</span> <span class="macro-nonterminal">$</span><span class="macro-nonterminal">input_generator</span>(<span class="macro-nonterminal">$</span><span class="macro-nonterminal">input</span>);
       <span class="kw">let</span> <span class="ident">t1</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">time</span>::<span class="ident">Instant</span>::<span class="ident">now</span>();
-      <span class="kw">let</span> <span class="ident">solution</span>: <span class="ident">String</span> <span class="op">=</span>
+      <span class="kw">let</span> <span class="ident">solution</span>: <span class="ident">String</span> <span class="op">=</span> <span class="kw">match</span> <span class="ident">part</span>
       {
-        <span class="kw">if</span> <span class="ident">part</span> <span class="op">=</span><span class="op">=</span> <span class="kw">crate</span>::<span class="ident">Part</span>::<span class="ident">One</span>
-        {
-          <span class="macro">format</span><span class="macro">!</span>(<span class="string">&quot;{}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">solver_part_1</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input</span>))
-        }
-        <span class="kw">else</span> {
-          <span class="macro">format</span><span class="macro">!</span>(<span class="string">&quot;{}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">solver_part_2</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input</span>))
-        }
+        <span class="kw">crate</span>::<span class="ident">Part</span>::<span class="ident">One</span>  <span class="op">=</span><span class="op">&gt;</span> <span class="macro">format</span><span class="macro">!</span>(<span class="string">&quot;{}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">solver_part_1</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input</span>)),
+        <span class="kw">crate</span>::<span class="ident">Part</span>::<span class="ident">Two</span>  <span class="op">=</span><span class="op">&gt;</span> <span class="macro">format</span><span class="macro">!</span>(<span class="string">&quot;{}&quot;</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">solver_part_2</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input</span>)),
+        <span class="kw">crate</span>::<span class="ident">Part</span>::<span class="ident">Both</span> <span class="op">=</span><span class="op">&gt;</span> <span class="macro">unreachable</span><span class="macro">!</span>(),
       };
       <span class="kw">let</span> <span class="ident">t2</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">time</span>::<span class="ident">Instant</span>::<span class="ident">now</span>();
 
-      <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>)<span class="question-mark">?</span>;
+      <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">handle</span> <span class="op">=</span> <span class="ident">stdout</span>.<span class="ident">lock</span>();
       <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Input generator: {:?}&quot;</span>, <span class="ident">t1</span> <span class="op">-</span> <span class="ident">t0</span>)<span class="question-mark">?</span>;
       <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Solver: {:?}&quot;</span>, <span class="ident">t2</span> <span class="op">-</span> <span class="ident">t1</span>)<span class="question-mark">?</span>;
       <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Solution: {}&quot;</span>, <span class="ident">solution</span>)
     }
+  };
+}
+
+<span class="kw">pub</span> <span class="kw">use</span> <span class="ident">chrono</span>::<span class="ident">prelude</span>::<span class="kw-2">*</span>;
+
+<span class="attribute">#[<span class="ident">macro_export</span>]</span>
+<span class="macro">macro_rules</span><span class="macro">!</span> <span class="ident">debug_log</span> {
+  (<span class="macro-nonterminal">$</span><span class="macro-nonterminal">log_entry</span>: <span class="ident">expr</span>) <span class="op">=</span><span class="op">&gt;</span>
+  {
+    <span class="kw">let</span> <span class="ident">ts</span> <span class="op">=</span> <span class="kw">crate</span>::<span class="ident">Utc</span>::<span class="ident">now</span>();
+    <span class="kw">let</span> <span class="ident">stdout</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">io</span>::<span class="ident">stdout</span>();
+    <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">stdout</span>.<span class="ident">lock</span>(), <span class="string">&quot;{} -- {}&quot;</span>, <span class="ident">ts</span>, <span class="macro-nonterminal">$</span><span class="macro-nonterminal">log_entry</span>)
   };
 }
 
