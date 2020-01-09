@@ -8,6 +8,10 @@ the official site at https://rustup.rs. I am currently using
 Rust stable version 1.40.0 (cargo 1.40.0 bc8e4c8be 2019-11-22 +
 rustc 1.40.0 73528e339 2019-12-16).
 
+See also: [AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Converter](https://github.com/ctsrc/puzzle-desc-md).
+
+## Solved puzzles
+
 | Day | Puzzle name | Part 1 in Rust | Part 2 in Rust | Part 1 in Intcode | Part 2 in Intcode |
 |-----|-------------|----------------|----------------|-------------------|-------------------|
 |   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐️ | Pending | Pending |
