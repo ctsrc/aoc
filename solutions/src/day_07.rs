@@ -443,7 +443,7 @@ pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; 
   let probe_handle = thread::spawn(move ||
   {
     //debug_log!("Probe started");
-    let mut most_recent_probe_value = -1;
+    let mut most_recent_probe_value;
     let mut num_inputs_read_in_probe = 0;
     let mut num_outputs_written_in_probe = 0;
     loop
