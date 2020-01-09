@@ -356,6 +356,31 @@
 <span id="356">356</span>
 <span id="357">357</span>
 <span id="358">358</span>
+<span id="359">359</span>
+<span id="360">360</span>
+<span id="361">361</span>
+<span id="362">362</span>
+<span id="363">363</span>
+<span id="364">364</span>
+<span id="365">365</span>
+<span id="366">366</span>
+<span id="367">367</span>
+<span id="368">368</span>
+<span id="369">369</span>
+<span id="370">370</span>
+<span id="371">371</span>
+<span id="372">372</span>
+<span id="373">373</span>
+<span id="374">374</span>
+<span id="375">375</span>
+<span id="376">376</span>
+<span id="377">377</span>
+<span id="378">378</span>
+<span id="379">379</span>
+<span id="380">380</span>
+<span id="381">381</span>
+<span id="382">382</span>
+<span id="383">383</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -484,7 +509,15 @@
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;3,0,4,0,99&quot;), &amp;[1337]).outputs_port_b, [1337]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1002,4,3,4,33&quot;), &amp;[]).memory, &amp;[1002 as Intcode,4,3,4,99]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1101,100,-1,4,0&quot;), &amp;[]).memory, &amp;[1101 as Intcode,100,-1,4,99]);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
@@ -578,7 +611,7 @@
       <span class="ident">Instruction</span>::<span class="ident">JumpIfFalse</span>   <span class="op">=</span><span class="op">&gt;</span> <span class="kw">if</span> <span class="ident">input_param_values</span>[<span class="number">0</span>] <span class="op">=</span><span class="op">=</span> <span class="number">0</span> { <span class="ident">pc</span> <span class="op">=</span> <span class="ident">input_param_values</span>[<span class="number">1</span>] <span class="kw">as</span> <span class="ident">usize</span>; },
       <span class="ident">Instruction</span>::<span class="ident">LessThan</span>      <span class="op">=</span><span class="op">&gt;</span> <span class="ident">memory</span>[<span class="ident">output_param_value_in_mem</span>.<span class="ident">unwrap</span>() <span class="kw">as</span> <span class="ident">usize</span>] <span class="op">=</span> (<span class="ident">input_param_values</span>[<span class="number">0</span>]  <span class="op">&lt;</span> <span class="ident">input_param_values</span>[<span class="number">1</span>]) <span class="kw">as</span> <span class="ident">Intcode</span>,
       <span class="ident">Instruction</span>::<span class="ident">Equals</span>        <span class="op">=</span><span class="op">&gt;</span> <span class="ident">memory</span>[<span class="ident">output_param_value_in_mem</span>.<span class="ident">unwrap</span>() <span class="kw">as</span> <span class="ident">usize</span>] <span class="op">=</span> (<span class="ident">input_param_values</span>[<span class="number">0</span>] <span class="op">=</span><span class="op">=</span> <span class="ident">input_param_values</span>[<span class="number">1</span>]) <span class="kw">as</span> <span class="ident">Intcode</span>,
-      <span class="ident">Instruction</span>::<span class="ident">Exit</span> <span class="op">=</span><span class="op">&gt;</span> <span class="kw">break</span>,
+      <span class="ident">Instruction</span>::<span class="ident">Exit</span>          <span class="op">=</span><span class="op">&gt;</span> <span class="kw">break</span>,
     }
   }
 
@@ -667,31 +700,48 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
-<span class="doccomment">///</span>
 <span class="doccomment">/// let memory_compare_input_to_8_1 = input_generator(&quot;3,9,8,9,10,9,4,9,99,-1,8&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_1.clone(), &amp;[8]).outputs_port_b, [1]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_1.clone(), &amp;[9]).outputs_port_b, [0]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_compare_input_to_8_2 = input_generator(&quot;3,9,7,9,10,9,4,9,99,-1,8&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_2.clone(), &amp;[7]).outputs_port_b, [1]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_2.clone(), &amp;[8]).outputs_port_b, [0]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_compare_input_to_8_3 = input_generator(&quot;3,3,1108,-1,8,3,4,3,99&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_3.clone(), &amp;[8]).outputs_port_b, [1]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_3.clone(), &amp;[9]).outputs_port_b, [0]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_compare_input_to_8_4 = input_generator(&quot;3,3,1107,-1,8,3,4,3,99&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_4.clone(), &amp;[7]).outputs_port_b, [1]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_compare_input_to_8_4.clone(), &amp;[8]).outputs_port_b, [0]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_jump_compare_to_zero_1 = input_generator(&quot;3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_jump_compare_to_zero_1.clone(), &amp;[0]).outputs_port_b, [0]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_jump_compare_to_zero_1.clone(), &amp;[2]).outputs_port_b, [1]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_jump_compare_to_zero_2 = input_generator(&quot;3,3,1105,-1,9,1101,0,0,12,4,12,99,1&quot;);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_jump_compare_to_zero_2.clone(), &amp;[0]).outputs_port_b, [0]);</span>
 <span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut memory_jump_compare_to_zero_2.clone(), &amp;[2]).outputs_port_b, [1]);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_05::{input_generator, run_intcode_program};</span>
 <span class="doccomment">/// let memory_larger_example = input_generator(&quot;\</span>
 <span class="doccomment">///   3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,\</span>
 <span class="doccomment">///   1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,\</span>

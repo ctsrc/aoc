@@ -271,9 +271,21 @@
 <span id="271">271</span>
 <span id="272">272</span>
 <span id="273">273</span>
+<span id="274">274</span>
+<span id="275">275</span>
+<span id="276">276</span>
+<span id="277">277</span>
+<span id="278">278</span>
+<span id="279">279</span>
+<span id="280">280</span>
+<span id="281">281</span>
+<span id="282">282</span>
+<span id="283">283</span>
+<span id="284">284</span>
+<span id="285">285</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
- * Copyright (c) 2019 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
+ * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -395,10 +407,22 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
-<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,0,0,0,99&quot;)),           &amp;[2,0,0,0,99]);</span>
-<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,3,0,3,99&quot;)),           &amp;[2,3,0,6,99]);</span>
-<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,4,4,5,99,0&quot;)),         &amp;[2,4,4,5,99,9801]);</span>
-<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,1,1,4,99,5,6,0,99&quot;) ), &amp;[30,1,1,4,2,5,6,0,99]);</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,0,0,0,99&quot;)), &amp;[2,0,0,0,99]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,3,0,3,99&quot;)), &amp;[2,3,0,6,99]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;2,4,4,5,99,0&quot;)), &amp;[2,4,4,5,99,9801]);</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_02::{input_generator, run_intcode_program};</span>
+<span class="doccomment">/// assert_eq!(run_intcode_program(&amp;mut input_generator(&quot;1,1,1,4,99,5,6,0,99&quot;)), &amp;[30,1,1,4,2,5,6,0,99]);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ### Solution</span>

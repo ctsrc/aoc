@@ -398,6 +398,14 @@
 <span id="398">398</span>
 <span id="399">399</span>
 <span id="400">400</span>
+<span id="401">401</span>
+<span id="402">402</span>
+<span id="403">403</span>
+<span id="404">404</span>
+<span id="405">405</span>
+<span id="406">406</span>
+<span id="407">407</span>
+<span id="408">408</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -494,21 +502,25 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_03::{input_generator, solve_part_1};</span>
-<span class="doccomment">///</span>
 <span class="doccomment">/// const EX1INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R8,U5,L5,D3\n\</span>
 <span class="doccomment">///    U7,R6,D4,L4&quot;;</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EX1INPUT)), 6);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_03::{input_generator, solve_part_1};</span>
 <span class="doccomment">/// const EX2INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R75,D30,R83,U83,L12,D49,R71,U7,L72\n\</span>
 <span class="doccomment">///    U62,R66,U55,R34,D71,R55,D58,R83&quot;;</span>
+<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EX2INPUT)), 159);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_03::{input_generator, solve_part_1};</span>
 <span class="doccomment">/// const EX3INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\</span>
 <span class="doccomment">///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7&quot;;</span>
-<span class="doccomment">///</span>
-<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EX1INPUT)), 6);</span>
-<span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EX2INPUT)), 159);</span>
 <span class="doccomment">/// assert_eq!(solve_part_1(&amp;mut input_generator(EX3INPUT)), 135);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
@@ -749,21 +761,25 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use aoc_2019::day_03::{input_generator, solve_part_2};</span>
-<span class="doccomment">///</span>
 <span class="doccomment">/// const EX1INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R8,U5,L5,D3\n\</span>
 <span class="doccomment">///    U7,R6,D4,L4&quot;;</span>
+<span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EX1INPUT)), 30);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_03::{input_generator, solve_part_2};</span>
 <span class="doccomment">/// const EX2INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R75,D30,R83,U83,L12,D49,R71,U7,L72\n\</span>
 <span class="doccomment">///    U62,R66,U55,R34,D71,R55,D58,R83&quot;;</span>
+<span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EX2INPUT)), 610);</span>
+<span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// ```</span>
+<span class="doccomment">/// # use aoc_2019::day_03::{input_generator, solve_part_2};</span>
 <span class="doccomment">/// const EX3INPUT: &amp;str =</span>
 <span class="doccomment">///   &quot;R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\</span>
 <span class="doccomment">///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7&quot;;</span>
-<span class="doccomment">///</span>
-<span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EX1INPUT)), 30);</span>
-<span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EX2INPUT)), 610);</span>
 <span class="doccomment">/// assert_eq!(solve_part_2(&amp;mut input_generator(EX3INPUT)), 410);</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">///</span>
