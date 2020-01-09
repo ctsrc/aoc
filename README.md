@@ -13,7 +13,7 @@ Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 |   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ | Pending | Pending |
 |   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | [Solved][D05P2] ⭐️ | Pending | Pending |
 |   6 | [Universal Orbit Map][6]                | [Solved][D06P1] ⭐️ | [Solved][D06P2] ⭐️ | Pending | Pending |
-|   7 | [Amplification Circuit][7]              | [Solved][D07P1] ⭐️ | [Solved][D07P2] ⭐️ |Pending | Pending |
+|   7 | [Amplification Circuit][7]              | [Solved][D07P1] ⭐️ | [Solved][D07P2] ⭐️ | Pending | Pending |
 |   8 | | Pending | Pending | Pending | Pending |
 |   9 | | Pending | Pending | Pending | Pending |
 |  10 | | Pending | Pending | Pending | Pending |
