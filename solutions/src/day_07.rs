@@ -410,7 +410,7 @@ pub fn run_intcode_program (memory: &Memory, inputs_port_a: &InputsPortA) -> Emu
 ///
 /// ```
 /// use aoc_2019::day_07::{INPUT, input_generator, solve_part_2};
-/// //assert_eq!(solve_part_2(&input_generator(INPUT)), 0);
+/// assert_eq!(solve_part_2(&input_generator(INPUT)), 63103596);
 /// ```
 pub fn solve_part_2 (input_memory: &Memory) -> Intcode
 {
@@ -439,10 +439,11 @@ pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; 
   let (amp_e_input_tx, amp_e_input_rx) = (amp_d_output_tx.clone(), amp_d_output_rx);
   let probe_input_rx = amp_e_output_rx;
 
-  println!("Start probe");
+  debug_log!("Start probe");
 
   let probe_handle = thread::spawn(move ||
   {
+    debug_log!("Probe started");
     let mut most_recent_probe_value = -1;
     let mut num_inputs_read_in_probe = 0;
     let mut num_outputs_written_in_probe = 0;
@@ -452,7 +453,7 @@ pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; 
       {
         Ok(value) =>
         {
-          //println!("Probe read {}", value);
+          debug_log!(format_args!("Probe read {}", value));
           most_recent_probe_value = value;
           num_inputs_read_in_probe += 1;
           match probe_output_tx.send(value)
@@ -464,81 +465,78 @@ pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; 
         Err(_) => (),
       }
     }
-    //println!("Probe shutting down");
+    debug_log!("Probe shutting down");
     (most_recent_probe_value, num_inputs_read_in_probe, num_outputs_written_in_probe)
   });
 
-  println!("Start Amp A");
+  debug_log!("Start Amp A");
 
   let memory_a = memory.clone();
   let amp_a_handle = thread::spawn(move ||
     run_intcode_program_b(memory_a, amp_a_input_rx,  amp_a_output_tx));
   amp_a_input_tx.send(phase_settings[0]).unwrap();
 
-  println!("Start Amp B");
+  debug_log!("Start Amp B");
 
   let memory_b = memory.clone();
   let amp_b_handle = thread::spawn(move ||
     run_intcode_program_b(memory_b, amp_b_input_rx, amp_b_output_tx));
   amp_b_input_tx.send(phase_settings[1]).unwrap();
 
-  println!("Start Amp C");
+  debug_log!("Start Amp C");
 
   let memory_c = memory.clone();
   let amp_c_handle = thread::spawn(move ||
     run_intcode_program_b(memory_c, amp_c_input_rx, amp_c_output_tx));
   amp_c_input_tx.send(phase_settings[2]).unwrap();
 
-  println!("Start Amp D");
+  debug_log!("Start Amp D");
 
   let memory_d = memory.clone();
   let amp_d_handle = thread::spawn(move ||
     run_intcode_program_b(memory_d, amp_d_input_rx, amp_d_output_tx));
   amp_d_input_tx.send(phase_settings[3]).unwrap();
 
-  println!("Start Amp E");
+  debug_log!("Start Amp E");
 
   let memory_e = memory.clone();
   let amp_e_handle = thread::spawn(move ||
     run_intcode_program_b(memory_e, amp_e_input_rx, amp_e_output_tx));
   amp_e_input_tx.send(phase_settings[4]).unwrap();
 
-  println!("Send initial signal to Amp A");
+  debug_log!("Send initial signal to Amp A");
   amp_a_input_tx.send(0).unwrap();
 
-  println!("Join threads");
+  debug_log!("Join threads");
 
   let amp_a_finished = amp_a_handle.join().unwrap();
   assert_eq!(amp_a_finished.memory[amp_a_finished.pc - 1], 99);
-  println!("Joined A. Amp A pc: {} ({}), num inputs read: {}, num outputs written: {}",
-    amp_a_finished.pc, amp_a_finished.memory[amp_a_finished.pc - 1], amp_a_finished.num_inputs_read, amp_a_finished.num_outputs_written);
+  debug_log!(format_args!("Joined A. Amp A pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_a_finished.pc, amp_a_finished.memory[amp_a_finished.pc - 1], amp_a_finished.num_inputs_read, amp_a_finished.num_outputs_written));
 
   let amp_b_finished = amp_b_handle.join().unwrap();
   assert_eq!(amp_b_finished.memory[amp_b_finished.pc - 1], 99);
-  println!("Joined B. Amp B pc: {} ({}), num inputs read: {}, num outputs written: {}",
-    amp_b_finished.pc, amp_b_finished.memory[amp_b_finished.pc - 1], amp_b_finished.num_inputs_read, amp_b_finished.num_outputs_written);
+  debug_log!(format_args!("Joined B. Amp B pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_b_finished.pc, amp_b_finished.memory[amp_b_finished.pc - 1], amp_b_finished.num_inputs_read, amp_b_finished.num_outputs_written));
 
   let amp_c_finished = amp_c_handle.join().unwrap();
   assert_eq!(amp_c_finished.memory[amp_c_finished.pc - 1], 99);
-  println!("Joined C. Amp C pc: {} ({}), num inputs read: {}, num outputs written: {}",
-    amp_c_finished.pc, amp_c_finished.memory[amp_c_finished.pc - 1], amp_c_finished.num_inputs_read, amp_c_finished.num_outputs_written);
+  debug_log!(format_args!("Joined C. Amp C pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_c_finished.pc, amp_c_finished.memory[amp_c_finished.pc - 1], amp_c_finished.num_inputs_read, amp_c_finished.num_outputs_written));
 
   let amp_d_finished = amp_d_handle.join().unwrap();
   assert_eq!(amp_d_finished.memory[amp_d_finished.pc - 1], 99);
-  println!("Joined D. Amp D pc: {} ({}), num inputs read: {}, num outputs written: {}",
-    amp_d_finished.pc, amp_d_finished.memory[amp_d_finished.pc - 1], amp_d_finished.num_inputs_read, amp_d_finished.num_outputs_written);
+  debug_log!(format_args!("Joined D. Amp D pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_d_finished.pc, amp_d_finished.memory[amp_d_finished.pc - 1], amp_d_finished.num_inputs_read, amp_d_finished.num_outputs_written));
 
   let amp_e_finished = amp_e_handle.join().unwrap();
   assert_eq!(amp_e_finished.memory[amp_e_finished.pc - 1], 99);
-  println!("Joined E. Amp E pc: {} ({}), num inputs read: {}, num outputs written: {}",
-    amp_e_finished.pc, amp_e_finished.memory[amp_e_finished.pc - 1], amp_e_finished.num_inputs_read, amp_e_finished.num_outputs_written);
-
-  //probe_signal_shutdown_tx.send(true).unwrap();
-  //thread::sleep(Duration::from_secs(1));
+  debug_log!(format_args!("Joined E. Amp E pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_e_finished.pc, amp_e_finished.memory[amp_e_finished.pc - 1], amp_e_finished.num_inputs_read, amp_e_finished.num_outputs_written));
 
   let probe_finished = probe_handle.join().unwrap();
-  println!("Joined probe. Probe final value: {}, num inputs read: {}, num outputs written {}",
-    probe_finished.0, probe_finished.1, probe_finished.2);
+  debug_log!(format_args!("Joined probe. Probe final value: {}, num inputs read: {}, num outputs written {}",
+    probe_finished.0, probe_finished.1, probe_finished.2));
 
   probe_finished.0
 }

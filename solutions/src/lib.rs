@@ -33,29 +33,35 @@ macro_rules! solution_printer {
       }
 
       let stdout = std::io::stdout();
-      let mut handle = stdout.lock();
-      write!(handle, "Day {}, part {}", $day_n, part)?;
+      writeln!(stdout.lock(), "Day {}, part {}", $day_n, part)?;
 
       let t0 = std::time::Instant::now();
       let mut input = $input_generator($input);
       let t1 = std::time::Instant::now();
-      let solution: String =
+      let solution: String = match part
       {
-        if part == crate::Part::One
-        {
-          format!("{}", $solver_part_1(&mut input))
-        }
-        else {
-          format!("{}", $solver_part_2(&mut input))
-        }
+        crate::Part::One  => format!("{}", $solver_part_1(&mut input)),
+        crate::Part::Two  => format!("{}", $solver_part_2(&mut input)),
+        crate::Part::Both => unreachable!(),
       };
       let t2 = std::time::Instant::now();
 
-      writeln!(handle)?;
+      let mut handle = stdout.lock();
       writeln!(handle, "  - Input generator: {:?}", t1 - t0)?;
       writeln!(handle, "  - Solver: {:?}", t2 - t1)?;
       writeln!(handle, "  - Solution: {}", solution)
     }
+  };
+}
+
+pub use chrono::prelude::*;
+
+macro_rules! debug_log {
+  ($log_entry: expr) =>
+  {
+    let ts = crate::Utc::now();
+    let stdout = std::io::stdout();
+    writeln!(stdout.lock(), "{} -- {}", ts, $log_entry)
   };
 }
 

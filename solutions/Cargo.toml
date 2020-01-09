@@ -13,3 +13,4 @@ default-run = "aoc-2019"
 
 [dependencies]
 clap = { version = "2.33.0", default-features = false, features = ["yaml"] }
+chrono = "0.4.10"
