@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -121,10 +121,22 @@ pub const INPUT: &str = include_str!("../../../input/2019/day2.txt");
 ///
 /// ```
 /// use aoc_2019::day_02::{input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")),           &[2,0,0,0,99]);
-/// assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")),           &[2,3,0,6,99]);
-/// assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")),         &[2,4,4,5,99,9801]);
-/// assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99") ), &[30,1,1,4,2,5,6,0,99]);
+/// assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")), &[2,0,0,0,99]);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_02::{input_generator, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")), &[2,3,0,6,99]);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_02::{input_generator, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")), &[2,4,4,5,99,9801]);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_02::{input_generator, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99")), &[30,1,1,4,2,5,6,0,99]);
 /// ```
 ///
 /// ### Solution

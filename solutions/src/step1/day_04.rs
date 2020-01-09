@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -48,7 +48,15 @@ pub const INPUT: &str = include_str!("../../../input/2019/day4.txt");
 /// ```
 /// use aoc_2019::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("111111-111111")), 1);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("223450-223450")), 0);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("123789-123789")), 0);
 /// ```
 ///
@@ -206,7 +214,15 @@ pub fn input_generator (input_range_inclusive_str: &str) -> DigitsNeverDecreasin
 /// ```
 /// use aoc_2019::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("112233-112233")), 1);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("123444-123444")), 0);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("111122-111122")), 1);
 /// ```
 ///

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -61,9 +61,21 @@ pub const INPUT: &str = include_str!("../../../input/2019/day1.txt");
 ///
 /// ```
 /// use aoc_2019::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(    "12")),     2);
-/// assert_eq!(solve_part_1(&mut input_generator(    "14")),     2);
-/// assert_eq!(solve_part_1(&mut input_generator(  "1969")),   654);
+/// assert_eq!(solve_part_1(&mut input_generator("12")), 2);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_01::{input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_generator("14")), 2);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_01::{input_generator, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_generator("1969")), 654);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("100756")), 33583);
 /// ```
 ///
@@ -129,8 +141,16 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 ///
 /// ```
 /// use aoc_2019::day_01::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(    "14")),     2);
-/// assert_eq!(solve_part_2(&mut input_generator(  "1969")),   966);
+/// assert_eq!(solve_part_2(&mut input_generator("14")), 2);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_01::{input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator("1969")), 966);
+/// ```
+///
+/// ```
+/// # use aoc_2019::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("100756")), 50346);
 /// ```
 ///
