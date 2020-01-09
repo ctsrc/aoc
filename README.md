@@ -47,7 +47,7 @@ https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/
 ## Running tests
 
 ```bash
-cargo test -p aoc_2019
+cargo test
 ```
 
 ## Running solutions
