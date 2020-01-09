@@ -92,7 +92,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_03::{input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_1};
 /// const EX1INPUT: &str =
 ///   "R8,U5,L5,D3\n\
 ///    U7,R6,D4,L4";
@@ -100,7 +100,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_1};
 /// const EX2INPUT: &str =
 ///   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
 ///    U62,R66,U55,R34,D71,R55,D58,R83";
@@ -108,7 +108,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_1};
 /// const EX3INPUT: &str =
 ///   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
 ///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
@@ -120,7 +120,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_03::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
 /// ```
 pub fn solve_part_1 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16
@@ -351,7 +351,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_03::{input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_2};
 /// const EX1INPUT: &str =
 ///   "R8,U5,L5,D3\n\
 ///    U7,R6,D4,L4";
@@ -359,7 +359,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_2};
 /// const EX2INPUT: &str =
 ///   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
 ///    U62,R66,U55,R34,D71,R55,D58,R83";
@@ -367,7 +367,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_03::{input_generator, solve_part_2};
 /// const EX3INPUT: &str =
 ///   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
 ///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
@@ -379,7 +379,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a>
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_03::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_03::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 25676);
 /// ```
 pub fn solve_part_2 (input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32

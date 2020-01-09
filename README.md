@@ -1,5 +1,7 @@
 # aoc-2019
 
+[![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_2019_solutions.svg)](https://crates.io/crates/codetrotter_aoc_2019_solutions)
+
 My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
 You'll need the Rust toolchain to build from source – get it from
 the official site at https://rustup.rs. I am currently using
@@ -39,7 +41,7 @@ Rust stable version 1.40.0 (bc8e4c8be 2019-11-22).
 cargo doc --lib --no-deps --release --target-dir ../aoc-2019-docs/ --open
 ```
 
-https://ctsrc.github.io/aoc-2019/doc/aoc_2019/
+https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/
 
 ## Running tests
 
@@ -94,24 +96,24 @@ and day 2 part 2 along with both parts of day 1.
 cargo run -- days 3.1 2.2 1
 ```
 
-[1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/
-[2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/
-[3]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_03/
-[4]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/
-[5]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/
-[6]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_06/
-[7]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_07/
-[D01P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_1.html
-[D01P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_01/fn.solve_part_2.html
-[D02P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/fn.solve_part_1.html
-[D02P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_02/fn.solve_part_2.html
-[D03P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_03/fn.solve_part_1.html
-[D03P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_03/fn.solve_part_2.html
-[D04P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_1.html
-[D04P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_04/fn.solve_part_2.html
-[D05P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/fn.solve_part_1.html
-[D05P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_05/fn.solve_part_2.html
-[D06P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_06/fn.solve_part_1.html
-[D06P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_06/fn.solve_part_2.html
-[D07P1]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_07/fn.solve_part_1.html
-[D07P2]: https://ctsrc.github.io/aoc-2019/doc/aoc_2019/day_07/fn.solve_part_2.html
+[1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/
+[2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/
+[3]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/
+[4]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/
+[5]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/
+[6]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/
+[7]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/
+[D01P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_1.html
+[D01P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_2.html
+[D02P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_1.html
+[D02P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_2.html
+[D03P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_1.html
+[D03P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_2.html
+[D04P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_1.html
+[D04P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_2.html
+[D05P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_1.html
+[D05P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_2.html
+[D06P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_1.html
+[D06P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_2.html
+[D07P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_1.html
+[D07P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_2.html

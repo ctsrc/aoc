@@ -102,7 +102,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_06::{input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_06::{input_generator, solve_part_1};
 ///
 /// const EXINPUT: &str =
 ///   "COM)B\n\
@@ -125,7 +125,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_06::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 333679);
 /// ```
 pub fn solve_part_1<'a, T> (input_orbit_pairs: &mut T) -> u32
@@ -242,7 +242,7 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_06::{input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_06::{input_generator, solve_part_2};
 ///
 /// const EXINPUT: &str =
 ///   "COM)B\n\
@@ -267,7 +267,7 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = OrbitPair>
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_06::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 370);
 /// ```
 pub fn solve_part_2<'a, T> (input_orbit_pairs: &mut T) -> usize

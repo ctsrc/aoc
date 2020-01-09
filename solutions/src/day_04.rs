@@ -46,17 +46,17 @@ pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_04::{input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("111111-111111")), 1);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("223450-223450")), 0);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("123789-123789")), 0);
 /// ```
 ///
@@ -65,7 +65,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_04::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_04::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
 /// ```
 pub fn solve_part_1 (input_range: &DigitsNeverDecreasingRange) -> usize
@@ -212,17 +212,17 @@ pub fn input_generator (input_range_inclusive_str: &str) -> DigitsNeverDecreasin
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_04::{input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("112233-112233")), 1);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_04::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("123444-123444")), 0);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_04::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("111122-111122")), 1);
 /// ```
 ///
@@ -231,7 +231,7 @@ pub fn input_generator (input_range_inclusive_str: &str) -> DigitsNeverDecreasin
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_04::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_04::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
 /// ```
 pub fn solve_part_2 (input_range: &DigitsNeverDecreasingRange) -> usize

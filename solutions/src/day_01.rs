@@ -60,22 +60,22 @@ pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_01::{input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("12")), 2);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_01::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("14")), 2);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_01::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("1969")), 654);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_01::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("100756")), 33583);
 /// ```
 ///
@@ -84,7 +84,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_01::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::day_01::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
 /// ```
 pub fn solve_part_1<T> (input_masses: &mut T) -> FuelRequired
@@ -140,17 +140,17 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 /// ### Examples
 ///
 /// ```
-/// use aoc_2019::day_01::{input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("14")), 2);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_01::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("1969")), 966);
 /// ```
 ///
 /// ```
-/// # use aoc_2019::day_01::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_2019_solutions::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("100756")), 50346);
 /// ```
 ///
@@ -159,7 +159,7 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use aoc_2019::day_01::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
 /// ```
 pub fn solve_part_2<T> (input_masses: &mut T) -> FuelRequired

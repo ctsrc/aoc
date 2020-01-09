@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Erik Nordstrøm <erik@nordstroem.no>
+ * Copyright (c) 2019, 2020 Erik Nordstrøm <erik@nordstroem.no>
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -18,7 +18,7 @@ use clap::load_yaml;
 use clap::crate_version;
 use clap::App;
 
-use aoc_2019::{Part, AOC_SOLUTION_PRINTERS};
+use codetrotter_aoc_2019_solutions::{Part, AOC_SOLUTION_PRINTERS};
 
 fn main () -> std::io::Result<()>
 {
