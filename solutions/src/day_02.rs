@@ -16,7 +16,7 @@
 
 solution_printer!(2, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
-pub const INPUT: &str = include_str!("../../input/2019/day2.txt");
+pub const INPUT: &str = include_str!("../input/2019/day2.txt");
 
 /// ### Day 2: 1202 Program Alarm
 ///

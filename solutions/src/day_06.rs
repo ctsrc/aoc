@@ -18,7 +18,7 @@ use std::collections::HashMap;
 
 solution_printer!(6, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
-pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
+pub const INPUT: &str = include_str!("../input/2019/day6.txt");
 
 /// ### Day 6: Universal Orbit Map
 ///

@@ -20,7 +20,7 @@ use std::thread;
 
 solution_printer!(7, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
-pub const INPUT: &str = include_str!("../../input/2019/day7.txt");
+pub const INPUT: &str = include_str!("../input/2019/day7.txt");
 
 /// ### Day 7: Amplification Circuit
 ///
