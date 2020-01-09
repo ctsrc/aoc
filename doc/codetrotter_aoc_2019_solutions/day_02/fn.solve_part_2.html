@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="API documentation for the Rust `solve_part_2` fn in crate `codetrotter_aoc_2019_solutions`."><meta name="keywords" content="rust, rustlang, rust-lang, solve_part_2"><title>codetrotter_aoc_2019_solutions::day_02::solve_part_2 - Rust</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc fn"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../codetrotter_aoc_2019_solutions/index.html'><div class='logo-container'><img src='../../rust-logo.png' alt='logo'></div></a><div class="sidebar-elems"><p class='location'><a href='../index.html'>codetrotter_aoc_2019_solutions</a>::<wbr><a href='index.html'>day_02</a></p><script>window.sidebarCurrent = {name: 'solve_part_2', ty: 'fn', relpath: ''};</script><script defer src="sidebar-items.js"></script></div></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><h1 class='fqn'><span class='out-of-band'><span id='render-detail'><a id="toggle-all-docs" href="javascript:void(0)" title="collapse all docs">[<span class='inner'>&#x2212;</span>]</a></span><a class='srclink' href='../../src/codetrotter_aoc_2019_solutions/day_02.rs.html#256-285' title='goto source code'>[src]</a></span><span class='in-band'>Function <a href='../index.html'>codetrotter_aoc_2019_solutions</a>::<wbr><a href='index.html'>day_02</a>::<wbr><a class="fn" href=''>solve_part_2</a></span></h1><pre class='rust fn'>pub fn solve_part_2(input_program: &amp;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="type" href="../../codetrotter_aoc_2019_solutions/day_02/type.Intcode.html" title="type codetrotter_aoc_2019_solutions::day_02::Intcode">Intcode</a>&gt;) -&gt; <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u16.html">u16</a></pre><div class='docblock'><h3 id="day-2-part-two" class="section-header"><a href="#day-2-part-two">Day 2, Part Two</a></h3>
+<p><a href="https://adventofcode.com/2019/day/2#part2">https://adventofcode.com/2019/day/2#part2</a></p>
+<p>&quot;Good, the new computer seems to be working correctly!  <em>Keep it nearby</em>
+during this mission - you'll probably use it again. Real Intcode
+computers support many more features than your new one, but we'll let you
+know what they are as you need them.&quot;</p>
+<p>&quot;However, your current priority should be to complete your gravity assist
+around the Moon. For this mission to succeed, we should settle on some
+terminology for the parts you've already built.&quot;</p>
+<p>Intcode programs are given as a list of integers; these values are used
+as the initial state for the computer's <em>memory</em>. When you run an Intcode
+program, make sure to start by initializing memory to the program's
+values. A position in memory is called an <em>address</em> (for example, the first
+value in memory is at &quot;address 0&quot;).</p>
+<p>Opcodes (like <code>1</code>, <code>2</code>, or <code>99</code>) mark the beginning of an <em>instruction</em>.  The
+values used immediately after an opcode, if any, are called the
+instruction's <em>parameters</em>.  For example, in the instruction <code>1,2,3,4</code>, <code>1</code> is
+the opcode; <code>2</code>, <code>3</code>, and <code>4</code> are the parameters. The instruction <code>99</code> contains
+only an opcode and has no parameters.</p>
+<p>The address of the current instruction is called the <em>instruction pointer</em>;
+it starts at <code>0</code>.  After an instruction finishes, the instruction pointer
+increases by <em>the number of values in the instruction</em>; until you add more
+instructions to the computer, this is always <code>4</code> (<code>1</code> opcode + <code>3</code> parameters)
+for the add and multiply instructions. (The halt instruction would
+increase the instruction pointer by <code>1</code>, but it halts the program instead.)</p>
+<p>&quot;With terminology out of the way, we're ready to proceed. To complete the
+gravity assist, you need to <em>determine what pair of inputs produces the
+output <code>19690720</code></em>.&quot;</p>
+<p>The inputs should still be provided to the program by replacing the
+values at addresses <code>1</code> and <code>2</code>, just like before.  In this program, the value
+placed in address <code>1</code> is called the <em>noun</em>, and the value placed in address <code>2</code>
+is called the <em>verb</em>.   Each of the two input values will be between <code>0</code> and <code>99</code>,
+inclusive.</p>
+<p>Once the program has halted, its output is available at address <code>0</code>, also
+just like before. Each time you try a pair of inputs, make sure you first
+<em>reset the computer's memory to the values in the program</em> (your puzzle
+input) - in other words, don't reuse memory from a previous attempt.</p>
+<p>Find the input <em>noun</em> and <em>verb</em> that cause the program to produce the output
+<code>19690720</code>. <em>What is <code>100 * noun + verb</code>?</em> (For example, if <code>noun=12</code> and <code>verb=2</code>,
+the answer would be <code>1202</code>.)</p>
+<h3 id="solution" class="section-header"><a href="#solution">Solution</a></h3>
+<p>⚠️ SPOILER ALERT ⚠️</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered">
+<span class="kw">use</span> <span class="ident">codetrotter_aoc_2019_solutions</span>::<span class="ident">day_02</span>::{<span class="ident">INPUT</span>, <span class="ident">input_generator</span>, <span class="ident">solve_part_2</span>};
+<span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">solve_part_2</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">input_generator</span>(<span class="ident">INPUT</span>)), <span class="number">7195</span>);</pre></div>
+</div></section><section id="search" class="content hidden"></section><section class="footer"></section><script>window.rootPath = "../../";window.currentCrate = "codetrotter_aoc_2019_solutions";</script><script src="../../aliases.js"></script><script src="../../main.js"></script><script defer src="../../search-index.js"></script></body></html>

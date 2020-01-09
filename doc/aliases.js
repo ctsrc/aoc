@@ -1,2 +1,2 @@
 var ALIASES = {};
-ALIASES["aoc_2019"] = {};
+ALIASES["codetrotter_aoc_2019_solutions"] = {};
