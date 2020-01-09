@@ -14,6 +14,10 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+use std::sync::mpsc::{Sender, Receiver};
+use std::sync::mpsc;
+use std::thread;
+
 solution_printer!(7, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
 pub const INPUT: &str = include_str!("../../../input/2019/day7.txt");
@@ -382,19 +386,22 @@ pub fn run_intcode_program (memory: &Memory, inputs_port_a: &InputsPortA) -> Emu
 /// ### Examples
 ///
 /// ```
-/// /*
-/// use aoc_2019::day_07::{input_generator, run_amplifiers};
-///
+/// use aoc_2019::day_07::{input_generator, find_max_thruster_signal_feedback_loop_amps};
 /// const EX4PROG: &'static str =
 ///   "3,26,1001,26,-4,26,3,27,1002,27,2,27,1,27,26,\
 ///    27,4,27,1001,28,-1,28,1005,28,6,99,0,0,5";
-/// assert_eq!(run_amplifiers(&input_generator(EX4PROG), &[9,8,7,6,5]), 139629729);
+/// assert_eq!(find_max_thruster_signal_feedback_loop_amps(&input_generator(EX4PROG)),
+///   (139629729, [9,8,7,6,5]));
+/// ```
 ///
+/// ```
+/// # use aoc_2019::day_07::{input_generator, find_max_thruster_signal_feedback_loop_amps};
 /// const EX5PROG: &'static str =
-///   "3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,\
-///    1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0";
-/// assert_eq!(run_amplifiers(&input_generator(EX5PROG), &[9,7,8,5,6]), 18216);
-/// */
+///   "3,52,1001,52,-5,52,3,53,1,52,56,54,1007,54,5,55,1005,55,26,1001,54,\
+///    -5,54,1105,1,12,1,53,54,53,1008,54,0,55,1001,55,1,55,2,53,55,53,4,\
+///    53,1001,56,-1,56,1005,56,6,99,0,0,0,0,10";
+/// assert_eq!(find_max_thruster_signal_feedback_loop_amps(&input_generator(EX5PROG)),
+///   (18216, [9,7,8,5,6]));
 /// ```
 ///
 /// ### Solution
@@ -407,5 +414,198 @@ pub fn run_intcode_program (memory: &Memory, inputs_port_a: &InputsPortA) -> Emu
 /// ```
 pub fn solve_part_2 (input_memory: &Memory) -> Intcode
 {
-  unimplemented!()
+  find_max_thruster_signal_feedback_loop_amps(input_memory).0
+}
+
+pub fn find_max_thruster_signal_feedback_loop_amps (memory: &Memory) -> (Intcode, PhaseSettings)
+{
+  PermutationsIterator::new([5,6,7,8,9]).map(
+    |phase_settings| (run_amplifier_feedback_loop(memory, &phase_settings), phase_settings)).max().unwrap()
+}
+
+pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; NUM_ELEMS_IN_A_PERMUTATION]) -> Intcode
+{
+  let (amp_a_output_tx, amp_a_output_rx) = mpsc::channel();
+  let (amp_b_output_tx, amp_b_output_rx) = mpsc::channel();
+  let (amp_c_output_tx, amp_c_output_rx) = mpsc::channel();
+  let (amp_d_output_tx, amp_d_output_rx) = mpsc::channel();
+  let (amp_e_output_tx, amp_e_output_rx) = mpsc::channel();
+  let (probe_output_tx, probe_output_rx) = mpsc::channel();
+
+  let (amp_a_input_tx, amp_a_input_rx) = (probe_output_tx.clone(), probe_output_rx);
+  let (amp_b_input_tx, amp_b_input_rx) = (amp_a_output_tx.clone(), amp_a_output_rx);
+  let (amp_c_input_tx, amp_c_input_rx) = (amp_b_output_tx.clone(), amp_b_output_rx);
+  let (amp_d_input_tx, amp_d_input_rx) = (amp_c_output_tx.clone(), amp_c_output_rx);
+  let (amp_e_input_tx, amp_e_input_rx) = (amp_d_output_tx.clone(), amp_d_output_rx);
+  let probe_input_rx = amp_e_output_rx;
+
+  println!("Start probe");
+
+  let probe_handle = thread::spawn(move ||
+  {
+    let mut most_recent_probe_value = -1;
+    let mut num_inputs_read_in_probe = 0;
+    let mut num_outputs_written_in_probe = 0;
+    loop
+    {
+      match probe_input_rx.try_recv()
+      {
+        Ok(value) =>
+        {
+          //println!("Probe read {}", value);
+          most_recent_probe_value = value;
+          num_inputs_read_in_probe += 1;
+          match probe_output_tx.send(value)
+          {
+            Ok(_)  => num_outputs_written_in_probe += 1,
+            Err(_) => break,
+          }
+        },
+        Err(_) => (),
+      }
+    }
+    //println!("Probe shutting down");
+    (most_recent_probe_value, num_inputs_read_in_probe, num_outputs_written_in_probe)
+  });
+
+  println!("Start Amp A");
+
+  let memory_a = memory.clone();
+  let amp_a_handle = thread::spawn(move ||
+    run_intcode_program_b(memory_a, amp_a_input_rx,  amp_a_output_tx));
+  amp_a_input_tx.send(phase_settings[0]).unwrap();
+
+  println!("Start Amp B");
+
+  let memory_b = memory.clone();
+  let amp_b_handle = thread::spawn(move ||
+    run_intcode_program_b(memory_b, amp_b_input_rx, amp_b_output_tx));
+  amp_b_input_tx.send(phase_settings[1]).unwrap();
+
+  println!("Start Amp C");
+
+  let memory_c = memory.clone();
+  let amp_c_handle = thread::spawn(move ||
+    run_intcode_program_b(memory_c, amp_c_input_rx, amp_c_output_tx));
+  amp_c_input_tx.send(phase_settings[2]).unwrap();
+
+  println!("Start Amp D");
+
+  let memory_d = memory.clone();
+  let amp_d_handle = thread::spawn(move ||
+    run_intcode_program_b(memory_d, amp_d_input_rx, amp_d_output_tx));
+  amp_d_input_tx.send(phase_settings[3]).unwrap();
+
+  println!("Start Amp E");
+
+  let memory_e = memory.clone();
+  let amp_e_handle = thread::spawn(move ||
+    run_intcode_program_b(memory_e, amp_e_input_rx, amp_e_output_tx));
+  amp_e_input_tx.send(phase_settings[4]).unwrap();
+
+  println!("Send initial signal to Amp A");
+  amp_a_input_tx.send(0).unwrap();
+
+  println!("Join threads");
+
+  let amp_a_finished = amp_a_handle.join().unwrap();
+  assert_eq!(amp_a_finished.memory[amp_a_finished.pc - 1], 99);
+  println!("Joined A. Amp A pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_a_finished.pc, amp_a_finished.memory[amp_a_finished.pc - 1], amp_a_finished.num_inputs_read, amp_a_finished.num_outputs_written);
+
+  let amp_b_finished = amp_b_handle.join().unwrap();
+  assert_eq!(amp_b_finished.memory[amp_b_finished.pc - 1], 99);
+  println!("Joined B. Amp B pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_b_finished.pc, amp_b_finished.memory[amp_b_finished.pc - 1], amp_b_finished.num_inputs_read, amp_b_finished.num_outputs_written);
+
+  let amp_c_finished = amp_c_handle.join().unwrap();
+  assert_eq!(amp_c_finished.memory[amp_c_finished.pc - 1], 99);
+  println!("Joined C. Amp C pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_c_finished.pc, amp_c_finished.memory[amp_c_finished.pc - 1], amp_c_finished.num_inputs_read, amp_c_finished.num_outputs_written);
+
+  let amp_d_finished = amp_d_handle.join().unwrap();
+  assert_eq!(amp_d_finished.memory[amp_d_finished.pc - 1], 99);
+  println!("Joined D. Amp D pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_d_finished.pc, amp_d_finished.memory[amp_d_finished.pc - 1], amp_d_finished.num_inputs_read, amp_d_finished.num_outputs_written);
+
+  let amp_e_finished = amp_e_handle.join().unwrap();
+  assert_eq!(amp_e_finished.memory[amp_e_finished.pc - 1], 99);
+  println!("Joined E. Amp E pc: {} ({}), num inputs read: {}, num outputs written: {}",
+    amp_e_finished.pc, amp_e_finished.memory[amp_e_finished.pc - 1], amp_e_finished.num_inputs_read, amp_e_finished.num_outputs_written);
+
+  //probe_signal_shutdown_tx.send(true).unwrap();
+  //thread::sleep(Duration::from_secs(1));
+
+  let probe_finished = probe_handle.join().unwrap();
+  println!("Joined probe. Probe final value: {}, num inputs read: {}, num outputs written {}",
+    probe_finished.0, probe_finished.1, probe_finished.2);
+
+  probe_finished.0
+}
+
+pub struct EmulationFinishedB
+{
+  pub memory: Memory,
+  pub pc: usize,
+  pub num_inputs_read: u32,
+  pub num_outputs_written: u32,
+}
+
+pub fn run_intcode_program_b (mut memory: Memory, inputs_port_a_rx: Receiver<Intcode>, outputs_port_b_tx: Sender<Intcode>) -> EmulationFinishedB
+{
+  let mut pc = 0;
+  let mut num_inputs_read = 0;
+  let mut num_outputs_written = 0;
+
+  loop
+  {
+    let opcode = memory[pc];
+
+    let (instruction, input_param_values_in_mem, output_param_value_in_mem) = match opcode % 100
+    {
+       1 => (Instruction::Add,           &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       2 => (Instruction::Multiply,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       3 => (Instruction::ReadFromPortA, &[][..],              Some(memory[pc+1])),
+       4 => (Instruction::WriteToPortB,  &memory[pc+1..=pc+1], None),
+       5 => (Instruction::JumpIfTrue,    &memory[pc+1..=pc+2], None),
+       6 => (Instruction::JumpIfFalse,   &memory[pc+1..=pc+2], None),
+       7 => (Instruction::LessThan,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
+       8 => (Instruction::Equals,        &memory[pc+1..=pc+2], Some(memory[pc+3])),
+      99 => (Instruction::Exit,          &[][..],              None),
+       _ => panic!("Invalid opcode {} at position {}", opcode, pc),
+    };
+
+    let mut input_param_modes = opcode / 100;
+    let mut input_param_values = Vec::from(input_param_values_in_mem);
+    for input_param_value in input_param_values.iter_mut()
+    {
+      if input_param_modes & 1 == 0 // position mode
+        { *input_param_value = memory[*input_param_value as usize]; }
+      input_param_modes /= 10;
+    }
+    assert_eq!(input_param_modes, 0);
+
+    pc += input_param_values.len() + output_param_value_in_mem.is_some() as usize + 1;
+
+    match instruction
+    {
+      Instruction::Add           => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] + input_param_values[1],
+      Instruction::Multiply      => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] * input_param_values[1],
+      Instruction::ReadFromPortA => { memory[output_param_value_in_mem.unwrap() as usize] = inputs_port_a_rx.recv().unwrap(); num_inputs_read += 1; },
+      Instruction::WriteToPortB  => { outputs_port_b_tx.send(input_param_values[0]).unwrap(); num_outputs_written += 1; },
+      Instruction::JumpIfTrue    => if input_param_values[0] != 0 { pc = input_param_values[1] as usize; },
+      Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
+      Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
+      Instruction::Equals        => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0] == input_param_values[1]) as Intcode,
+      Instruction::Exit          => break,
+    }
+  }
+
+  EmulationFinishedB
+  {
+    memory,
+    pc,
+    num_inputs_read,
+    num_outputs_written,
+  }
 }
