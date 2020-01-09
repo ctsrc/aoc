@@ -219,7 +219,7 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, inputs_port_a: &InputsPo
       Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
       Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
       Instruction::Equals        => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0] == input_param_values[1]) as Intcode,
-      Instruction::Exit => break,
+      Instruction::Exit          => break,
     }
   }
 
