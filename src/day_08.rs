@@ -70,18 +70,99 @@ pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 ///
 /// ```
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_1(&input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_1 (input_image_data: &ImageData) -> u32
+pub fn solve_part_1 (input_image_data: &ImageData) -> usize
 {
-  unimplemented!()
+  let mut lowest_amount_of_zeros = usize::max_value();
+  let mut answer = 0;
+
+  for (layer_num, layer) in input_image_data.iter().enumerate()
+  {
+    print!("Layer #{} -- ", layer_num);
+    let mut disregard_layer = false;
+
+    let (mut num_zeros_in_layer, mut num_ones_il, mut num_twos_il) = (0,0,0);
+
+    for &pixel_value in layer.iter()
+    {
+      if pixel_value == 0
+      {
+        num_zeros_in_layer += 1;
+        /*
+        if num_zeros_in_layer >= lowest_amount_of_zeros
+        {
+          println!("disregard. Layer has at least {} zeros", num_zeros_in_layer);
+          disregard_layer = true;
+          break;
+        }
+        */
+      }
+      else if pixel_value == 1
+        { num_ones_il += 1; }
+      else if pixel_value == 2
+        { num_twos_il += 1; }
+    }
+
+    let layer_answer = num_twos_il * num_twos_il;
+    print!("{} zeros. {} ones x {} twos = {}.", num_zeros_in_layer, num_ones_il, num_twos_il, layer_answer);
+
+    if num_zeros_in_layer >= lowest_amount_of_zeros
+    {
+      print!(" Disregard layer.");
+      disregard_layer = true;
+    }
+
+    println!();
+
+    /*
+    if !disregard_layer
+    {
+      lowest_amount_of_zeros = num_zeros_in_layer;
+      answer = num_twos_il * num_twos_il;
+      println!("{} zeros. {} ones x {} twos = {}", num_zeros_in_layer, num_ones_il, num_twos_il, answer);
+    }
+    */
+
+    if !disregard_layer
+    {
+      answer = layer_answer;
+      lowest_amount_of_zeros = num_zeros_in_layer;
+    }
+  }
+
+  answer
 }
 
-type ImageData = ();
+const WIDTH: usize = 25;
+const HEIGHT: usize = 6;
+const PIXELS_PER_LAYER: usize = WIDTH * HEIGHT;
+pub type ImageData = Vec<LayerData>;
+pub type LayerData = [u8; PIXELS_PER_LAYER];
 
 pub fn input_generator (image_str: &str) -> ImageData
 {
-  unimplemented!()
+  let mut image_str = image_str.trim_end();
+
+  let num_layers = image_str.len() / PIXELS_PER_LAYER;
+
+  let mut image_data = ImageData::new();
+
+  loop
+  {
+    let chunk = &image_str[..PIXELS_PER_LAYER];
+    image_str = &image_str[PIXELS_PER_LAYER..];
+
+    let mut layer_pixels = [0; PIXELS_PER_LAYER];
+    let hurr: Vec<_> = chunk.chars().map(|c| c.to_digit(10).unwrap() as u8).collect();
+    layer_pixels.copy_from_slice(&hurr);
+    image_data.push(layer_pixels);
+
+    if image_str.len() == 0
+      { break; }
+  }
+
+  image_data
 }
 
 /// ### Day 8, Part Two
@@ -94,7 +175,7 @@ pub fn input_generator (image_str: &str) -> ImageData
 ///
 /// ```
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_2(&input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
 pub fn solve_part_2 (input_image_data: &ImageData) -> u32
 {
