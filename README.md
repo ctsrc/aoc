@@ -1,4 +1,4 @@
-# aoc-2019
+# codetrotter_aoc_2019_solutions
 
 [![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_2019_solutions.svg)](https://crates.io/crates/codetrotter_aoc_2019_solutions)
 
