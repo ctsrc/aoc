@@ -61,7 +61,7 @@ macro_rules! solution_printer {
   };
 }
 
-pub use chrono::prelude::*;
+use chrono::prelude::*;
 
 #[macro_export]
 macro_rules! debug_log {
