@@ -242,7 +242,13 @@ impl std::fmt::Display for FlattenedImage
     {
       for x in 0..IMAGE_WIDTH
       {
-        write!(f, "{},", self.flattened[y * IMAGE_WIDTH + x])?;
+        match self.flattened[y * IMAGE_WIDTH + x]
+        {
+          0 => write!(f, "  ")?,
+          1 => write!(f, "XX")?,
+          2 => write!(f, "  ")?,
+          _ => unreachable!(),
+        }
       }
       writeln!(f)?;
     }
@@ -255,7 +261,16 @@ impl std::fmt::Debug for FlattenedImage
 {
   fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
   {
-    write!(f, "{}", self)
+    for y in 0..IMAGE_HEIGHT
+    {
+      for x in 0..IMAGE_WIDTH
+      {
+        write!(f, "{},", self.flattened[y * IMAGE_WIDTH + x])?;
+      }
+      writeln!(f)?;
+    }
+
+    Ok(())
   }
 }
 
