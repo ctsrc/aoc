@@ -146,6 +146,7 @@
 <span id="146">146</span>
 <span id="147">147</span>
 <span id="148">148</span>
+<span id="149">149</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -210,7 +211,7 @@
   };
 }
 
-<span class="kw">pub</span> <span class="kw">use</span> <span class="ident">chrono</span>::<span class="ident">prelude</span>::<span class="kw-2">*</span>;
+<span class="kw">use</span> <span class="ident">chrono</span>::<span class="ident">prelude</span>::<span class="kw-2">*</span>;
 
 <span class="attribute">#[<span class="ident">macro_export</span>]</span>
 <span class="macro">macro_rules</span><span class="macro">!</span> <span class="ident">debug_log</span> {
@@ -230,8 +231,8 @@
 <span class="kw">pub</span> <span class="kw">mod</span> <span class="ident">day_06</span>;
 <span class="kw">pub</span> <span class="kw">mod</span> <span class="ident">day_07</span>;
 <span class="kw">pub</span> <span class="kw">mod</span> <span class="ident">day_08</span>;
+<span class="kw">pub</span> <span class="kw">mod</span> <span class="ident">day_09</span>;
 <span class="comment">/*
-pub mod day_09;
 pub mod day_10;
 pub mod day_11;
 pub mod day_12;
@@ -260,6 +261,7 @@ pub mod day_25;
     <span class="ident">day_06</span>::<span class="ident">print_solution</span>,
     <span class="ident">day_07</span>::<span class="ident">print_solution</span>,
     <span class="ident">day_08</span>::<span class="ident">print_solution</span>,
+    <span class="ident">day_09</span>::<span class="ident">print_solution</span>,
   ];
 
 <span class="attribute">#[<span class="ident">derive</span>(<span class="ident">PartialEq</span>)]</span>
