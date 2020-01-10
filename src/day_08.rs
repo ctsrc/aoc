@@ -110,9 +110,9 @@ pub fn solve_part_1 (input_image_data: &ImageData) -> usize
   answer
 }
 
-const WIDTH: usize = 25;
-const HEIGHT: usize = 6;
-const PIXELS_PER_LAYER: usize = WIDTH * HEIGHT;
+pub const IMAGE_WIDTH: usize = 25;
+pub const IMAGE_HEIGHT: usize = 6;
+pub const PIXELS_PER_LAYER: usize = IMAGE_WIDTH * IMAGE_HEIGHT;
 pub type ImageData = Vec<LayerData>;
 pub type LayerData = [u8; PIXELS_PER_LAYER];
 
@@ -197,8 +197,13 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator(INPUT)), panic!("Not yet solved"));
+/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
+/// let flattened = FlattenedImage
+/// {
+///   flattened: [0; PIXELS_PER_LAYER], // TODO
+/// };
+/// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
+/// panic!("Not yet solved");
 /// ```
 pub fn solve_part_2 (input_image_data: &ImageData) -> FlattenedImage
 {
@@ -225,16 +230,38 @@ impl std::fmt::Display for FlattenedImage
 {
   fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
   {
-    for y in 0..HEIGHT
+    for y in 0..IMAGE_HEIGHT
     {
-      for x in 0..WIDTH
+      for x in 0..IMAGE_WIDTH
       {
-        write!(f, "{}", self.flattened[y * WIDTH + x])?;
+        write!(f, "{}", self.flattened[y * IMAGE_WIDTH + x])?;
       }
       writeln!(f)?;
     }
 
     Ok(())
+  }
+}
+
+impl std::fmt::Debug for FlattenedImage
+{
+  fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
+  {
+    write!(f, "{}", self)
+  }
+}
+
+impl PartialEq for FlattenedImage
+{
+  fn eq (&self, other: &Self) -> bool
+  {
+    for (i, &pixel) in self.flattened.iter().enumerate()
+    {
+      if pixel != other.flattened[i]
+        { return false; }
+    }
+
+    true
   }
 }
 
