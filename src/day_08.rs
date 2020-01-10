@@ -145,6 +145,53 @@ pub fn input_generator (image_str: &str) -> ImageData
 ///
 /// [https://adventofcode.com/2019/day/8#part2](https://adventofcode.com/2019/day/8#part2)
 ///
+/// Now you're ready to decode the image. The image is rendered by stacking thel
+/// ayers and aligning the pixels with the same positions in each layer. The
+/// digits indicate the color of the corresponding pixel: `0` is black, `1` is
+/// white, and `2` is transparent.
+///
+/// The layers are rendered with the first layer in front and the last layer in
+/// back. So, if a given position has a transparent pixel in the first and
+/// second layers, a black pixel in the third layer, and a white pixel in the
+/// fourth layer, the final image would have a *black* pixel at that position.
+///
+/// For example, given an image `2` pixels wide and `2` pixels tall, the image data
+/// `0222112222120000` corresponds to the following image layers:
+///
+/// ```text
+/// Layer 1: 02
+///          22
+///
+/// Layer 2: 11
+///          22
+///
+/// Layer 3: 22
+///          12
+///
+/// Layer 4: 00
+///          00
+/// ```
+///
+/// Then, the full image can be found by determining the top visible pixel in
+/// each position:
+///
+///   - The top-left pixel is *black* because the top layer is `0`.
+///   - The top-right pixel is *white* because the top layer is `2` (transparent),
+///     but the second layer is `1`.
+///   - The bottom-left pixel is *white* because the top two layers are `2`, but
+///     the third layer is `1`.
+///   - The bottom-right pixel is *black* because the only visible pixel in that
+///     position is `0` (from layer 4).
+///
+/// So, the final image looks like this:
+///
+/// ```text
+/// 01
+/// 10
+/// ```
+///
+/// *What message is produced after decoding your image?*
+///
 /// ### Solution
 ///
 /// ⚠️ SPOILER ALERT ⚠️
@@ -153,7 +200,55 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_2 (input_image_data: &ImageData) -> u32
+pub fn solve_part_2 (input_image_data: &ImageData) -> FlattenedImage
 {
-  unimplemented!()
+  input_image_data.flatten()
+}
+
+pub struct FlattenedImage
+{
+  pub flattened: LayerData,
+}
+
+impl FlattenedImage
+{
+  fn new () -> Self
+  {
+    Self
+    {
+      flattened: [0; PIXELS_PER_LAYER],
+    }
+  }
+}
+
+impl std::fmt::Display for FlattenedImage
+{
+  fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
+  {
+    for y in 0..HEIGHT
+    {
+      for x in 0..WIDTH
+      {
+        write!(f, "{}", self.flattened[y * WIDTH + x])?;
+      }
+      writeln!(f)?;
+    }
+
+    Ok(())
+  }
+}
+
+trait Flatten
+{
+  fn flatten (&self) -> FlattenedImage;
+}
+
+impl Flatten for ImageData
+{
+  fn flatten (&self) -> FlattenedImage
+  {
+    let flattened = FlattenedImage::new();
+
+    flattened
+  }
 }
