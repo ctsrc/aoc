@@ -49,7 +49,14 @@ macro_rules! solution_printer {
       let mut handle = stdout.lock();
       writeln!(handle, "  - Input generator: {:?}", t1 - t0)?;
       writeln!(handle, "  - Solver: {:?}", t2 - t1)?;
-      writeln!(handle, "  - Solution: {}", solution)
+      let mut solution_lines = solution.lines();
+      let solution_first_line = solution_lines.next().unwrap();
+      writeln!(handle, "  - Solution: {}", solution_first_line)?;
+      while let Some(solution_line) = solution_lines.next()
+      {
+        writeln!(handle, "              {}", solution_line)?;
+      };
+      Ok(())
     }
   };
 }
