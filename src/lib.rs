@@ -81,8 +81,8 @@ pub mod day_05;
 pub mod day_06;
 pub mod day_07;
 pub mod day_08;
-/*
 pub mod day_09;
+/*
 pub mod day_10;
 pub mod day_11;
 pub mod day_12;
@@ -111,6 +111,7 @@ pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] =
     day_06::print_solution,
     day_07::print_solution,
     day_08::print_solution,
+    day_09::print_solution,
   ];
 
 #[derive(PartialEq)]
