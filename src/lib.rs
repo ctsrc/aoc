@@ -102,17 +102,17 @@ pub mod day_25;
 */
 
 pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] =
-  &[
-    day_01::print_solution,
-    day_02::print_solution,
-    day_03::print_solution,
-    day_04::print_solution,
-    day_05::print_solution,
-    day_06::print_solution,
-    day_07::print_solution,
-    day_08::print_solution,
-    day_09::print_solution,
-  ];
+&[
+  day_01::print_solution,
+  day_02::print_solution,
+  day_03::print_solution,
+  day_04::print_solution,
+  day_05::print_solution,
+  day_06::print_solution,
+  day_07::print_solution,
+  day_08::print_solution,
+  day_09::print_solution,
+];
 
 #[derive(PartialEq)]
 pub enum Part
