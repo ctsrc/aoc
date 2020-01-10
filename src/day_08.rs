@@ -198,18 +198,26 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
 /// let flattened = FlattenedImage
 /// {
-///   flattened: // TODO: Replace with final answer after we've found it.
+///   flattened:
 ///   [
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     0,1,1,0,0,1,1,1,1,0,0,1,1,0,0,1,0,0,1,0,0,1,1,0,0, // "  XXXX    XXXXXXXX    XXXX    XX    XX    XXXX    "
+///     1,0,0,1,0,1,0,0,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0,1,0, // "XX    XX  XX        XX    XX  XX    XX  XX    XX  "
+///     1,0,0,0,0,1,1,1,0,0,1,0,0,0,0,1,0,0,1,0,1,0,0,0,0, // "XX        XXXXXX    XX        XX    XX  XX        "
+///     1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,1,0,1,0,1,1,0, // "XX        XX        XX        XX    XX  XX  XXXX  "
+///     1,0,0,1,0,1,0,0,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0,1,0, // "XX    XX  XX        XX    XX  XX    XX  XX    XX  "
+///     0,1,1,0,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,1,1,1,0, // "  XXXX    XX          XXXX      XXXX      XXXXXX  "
 ///   ],
 /// };
+/// // XXX: Originally I was planning on decoding the image into a string,
+/// //      but unless the whole font is embedded in our input and using
+/// //      some kind of masking that we could figure out without too much
+/// //      trouble and get the glyphs for all of the possible characters,
+/// //      we are not able to decode the pictured string for all of the
+/// //      different inputs that the AoC servers is able to give.
+/// //      So, unfortunately we are left for now with just outputting
+/// //      the flattened image and leaving the reading of the value shown
+/// //      in the image to humans running the program.
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
-/// panic!("Not yet solved");
 /// ```
 pub fn solve_part_2 (input_image_data: &ImageData) -> FlattenedImage
 {
