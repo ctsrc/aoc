@@ -200,7 +200,15 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
 /// let flattened = FlattenedImage
 /// {
-///   flattened: [0; PIXELS_PER_LAYER], // TODO
+///   flattened: // TODO: Replace with final answer after we've found it.
+///   [
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///   ],
 /// };
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
 /// panic!("Not yet solved");
