@@ -202,12 +202,12 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// {
 ///   flattened: // TODO: Replace with final answer after we've found it.
 ///   [
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-///     0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+///     2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
 ///   ],
 /// };
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
@@ -229,7 +229,7 @@ impl FlattenedImage
   {
     Self
     {
-      flattened: [0; PIXELS_PER_LAYER],
+      flattened: [2; PIXELS_PER_LAYER],
     }
   }
 }
@@ -282,7 +282,26 @@ impl Flatten for ImageData
 {
   fn flatten (&self) -> FlattenedImage
   {
-    let flattened = FlattenedImage::new();
+    let mut flattened = FlattenedImage::new();
+
+    let mut pixels_remaining: Vec<_> = (0..PIXELS_PER_LAYER).collect();
+
+    for (layer_num, layer) in self.iter().enumerate()
+    {
+      println!("Layer #{}. Remaining: {:?}", layer_num + 1, pixels_remaining);
+      pixels_remaining.retain(|&i|
+      {
+        if layer[i] != 2
+        {
+          flattened.flattened[i] = layer[i];
+          return false;
+        }
+        true
+      });
+
+      if pixels_remaining.len() == 0
+        { break; }
+    }
 
     flattened
   }
