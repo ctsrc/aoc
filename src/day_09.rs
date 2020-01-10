@@ -18,6 +18,8 @@ use std::sync::mpsc::{Sender, Receiver};
 use std::sync::mpsc;
 use std::thread;
 use std::thread::JoinHandle;
+use std::convert::{TryFrom, TryInto};
+use std::collections::HashMap;
 
 solution_printer!(9, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
 
@@ -123,7 +125,7 @@ pub const INPUT: &str = include_str!("../input/2019/day9.txt");
 /// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_1 (input_memory: &Memory) -> Intcode
+pub fn solve_part_1 (program_image: &Memory) -> Intcode
 {
   unimplemented!()
 }
@@ -138,6 +140,7 @@ pub fn input_generator (input: &str) -> Memory
   input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
 }
 
+#[derive(Debug)]
 enum Instruction
 {
   Add,
@@ -148,10 +151,11 @@ enum Instruction
   JumpIfFalse,
   LessThan,
   Equals,
+  AdjustRelativeBase,
   Exit,
 }
 
-pub fn run_single_program_with_predefined_inputs (memory: &Memory, inputs: &InputsPortA) -> OutputsPortB
+pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs: &InputsPortA) -> OutputsPortB
 {
   let (emulator_input_tx,  emulator_input_rx)  = mpsc::channel();
   let (emulator_output_tx, emulator_output_rx) = mpsc::channel();
@@ -184,7 +188,7 @@ pub fn run_single_program_with_predefined_inputs (memory: &Memory, inputs: &Inpu
 
   debug_log!("Start Intcode computer emulator");
   let emulator_handle =
-    run_intcode_computer_emulator_thread(memory.clone(), emulator_input_rx,  emulator_output_tx);
+    run_intcode_computer_emulator_thread(program_image, emulator_input_rx,  emulator_output_tx);
 
   // TODO: Input writer
 
@@ -201,70 +205,189 @@ pub fn run_single_program_with_predefined_inputs (memory: &Memory, inputs: &Inpu
 
 pub struct EmulationFinished
 {
-  pub memory: Memory,
+  pub virtual_memory: VirtualMemory,
   pub pc: usize,
+  pub rb: usize,
   pub num_inputs_read: u64,
   pub num_outputs_written: u64,
 }
 
-pub fn run_intcode_computer_emulator_thread (mut memory: Memory, inputs_port_a_rx: Receiver<Intcode>, outputs_port_b_tx: Sender<Intcode>) -> JoinHandle<EmulationFinished>
+pub struct VirtualMemory
 {
+  real_memory: Memory,
+  program_image_len: usize,
+  virtual_address_mapping: HashMap<usize, usize>,
+}
+
+impl From<Memory> for VirtualMemory
+{
+  fn from (program_image: Memory) -> Self
+  {
+    let program_image_len = program_image.len();
+    Self
+    {
+      real_memory: program_image,
+      program_image_len,
+      virtual_address_mapping: Default::default(),
+    }
+  }
+}
+
+impl VirtualMemory
+{
+  fn read (&self, address: usize) -> Intcode
+  {
+    if address < self.program_image_len
+    {
+      self.real_memory[address]
+    }
+    else
+    {
+      match self.virtual_address_mapping.get(&address)
+      {
+        Some(&real_address) => self.real_memory[real_address],
+        None => 0, // XXX: "Memory beyond the initial program starts with the value 0
+                   //       and can be read or written like any other memory."
+      }
+    }
+  }
+
+  fn write (&mut self, address: usize, value: Intcode)
+  {
+    if address < self.program_image_len
+    {
+      self.real_memory[address] = value;
+    }
+    else
+    {
+      if let Some(&real_address) = self.virtual_address_mapping.get(&address)
+      {
+        self.real_memory[real_address] = value;
+      }
+      else
+      {
+        self.real_memory.push(value);
+        self.virtual_address_mapping.insert(address, self.real_memory.len() - 1);
+      }
+    }
+  }
+}
+
+#[derive(Debug)]
+enum InputParamMode
+{
+  PositionMode,
+  ImmediateMode,
+  RelativeMode,
+}
+
+impl TryFrom<Intcode> for InputParamMode
+{
+  type Error = &'static str;
+
+  fn try_from (value: Intcode) -> Result<Self, Self::Error>
+  {
+    match value
+    {
+      0 => Ok(Self::PositionMode),
+      1 => Ok(Self::ImmediateMode),
+      2 => Ok(Self::RelativeMode),
+      _ => Err("Invalid mode for parameter."),
+    }
+  }
+}
+
+pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port_a_rx: Receiver<Intcode>, outputs_port_b_tx: Sender<Intcode>) -> JoinHandle<EmulationFinished>
+{
+  let mut vmem = VirtualMemory::from(program_image.clone());
+
   thread::spawn(move ||
   {
     debug_log!("Intcode computer emulator started");
 
-    let mut pc = 0;
+    let mut pc = 0; // Program Counter
+    let mut rb = 0; // Relative Base
+
     let mut num_inputs_read = 0;
     let mut num_outputs_written = 0;
 
     loop
     {
-      let opcode = memory[pc];
+      debug_log!(format_args!("Loop. pc: {}, rb: {}", pc, rb));
 
-      let (instruction, input_param_values_in_mem, output_param_value_in_mem) = match opcode % 100
+      let opcode = vmem.read(pc);
+      debug_log!(format_args!("Opcode: {}", opcode));
+
+      let input_param_modes = opcode / 100;
+      let ipm1 = InputParamMode::try_from( input_param_modes       % 10).unwrap(); // Mode of input parameter 1
+      let ipm2 = InputParamMode::try_from((input_param_modes / 10) % 10).unwrap(); // Mode of input parameter 2
+      debug_log!(format_args!("ipm1: {:?}, ipm2: {:?}", ipm1, ipm2));
+
+      let (instruction, (input_param_1, input_param_2), output_to_addr) = match opcode % 100
       {
-         1 => (Instruction::Add,           &memory[pc+1..=pc+2], Some(memory[pc+3])),
-         2 => (Instruction::Multiply,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
-         3 => (Instruction::ReadFromPortA, &[][..],              Some(memory[pc+1])),
-         4 => (Instruction::WriteToPortB,  &memory[pc+1..=pc+1], None),
-         5 => (Instruction::JumpIfTrue,    &memory[pc+1..=pc+2], None),
-         6 => (Instruction::JumpIfFalse,   &memory[pc+1..=pc+2], None),
-         7 => (Instruction::LessThan,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
-         8 => (Instruction::Equals,        &memory[pc+1..=pc+2], Some(memory[pc+3])),
-        99 => (Instruction::Exit,          &[][..],              None),
+         1 => (Instruction::Add,                (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), Some(vmem.read(pc+3))),
+         2 => (Instruction::Multiply,           (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), Some(vmem.read(pc+3))),
+         3 => (Instruction::ReadFromPortA,      (None,                  None),                  Some(vmem.read(pc+1))),
+         4 => (Instruction::WriteToPortB,       (Some(vmem.read(pc+1)), None),                  None),
+         5 => (Instruction::JumpIfTrue,         (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), None),
+         6 => (Instruction::JumpIfFalse,        (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), None),
+         7 => (Instruction::LessThan,           (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), Some(vmem.read(pc+3))),
+         8 => (Instruction::Equals,             (Some(vmem.read(pc+1)), Some(vmem.read(pc+2))), Some(vmem.read(pc+3))),
+         9 => (Instruction::AdjustRelativeBase, (Some(vmem.read(pc+1)), None),                  None),
+        99 => (Instruction::Exit,               (None,                  None),                  None),
          _ => panic!("Invalid opcode {} at position {}", opcode, pc),
       };
+      debug_log!(format_args!("instruction: {:?}, input_param_1: {:?}, input_param_2: {:?}, output_to_addr: {:?}", instruction, input_param_1, input_param_2, output_to_addr));
 
-      let mut input_param_modes = opcode / 100;
-      let mut input_param_values = Vec::from(input_param_values_in_mem);
-      for input_param_value in input_param_values.iter_mut()
+      let num_input_params = Intcode::from(input_param_1.is_some()) + Intcode::from(input_param_2.is_some());
+      assert_eq!(input_param_modes / 10i64.pow(num_input_params.try_into().unwrap()), 0);
+
+      let input_param_1 = match input_param_1
       {
-        if input_param_modes & 1 == 0 // position mode
-          { *input_param_value = memory[*input_param_value as usize]; }
-        input_param_modes /= 10;
-      }
-      assert_eq!(input_param_modes, 0);
+        Some(ipm1_value) => match ipm1
+        {
+          InputParamMode::PositionMode  => Some(vmem.read(usize::try_from(ipm1_value).unwrap())),
+          InputParamMode::ImmediateMode => Some(ipm1_value),
+          InputParamMode::RelativeMode  => Some(vmem.read(usize::try_from(Intcode::try_from(rb).unwrap() + ipm1_value).unwrap())),
+        },
+        None => None,
+      };
 
-      pc += input_param_values.len() + output_param_value_in_mem.is_some() as usize + 1;
+      let input_param_2 = match input_param_2
+      {
+        Some(ipm2_value) => match ipm2
+        {
+          InputParamMode::PositionMode  => Some(vmem.read(usize::try_from(ipm2_value).unwrap())),
+          InputParamMode::ImmediateMode => Some(ipm2_value),
+          InputParamMode::RelativeMode  => Some(vmem.read(usize::try_from(Intcode::try_from(rb).unwrap() + ipm2_value).unwrap())),
+        },
+        None => None,
+      };
+
+      debug_log!(format_args!("input_param_1: {:?}, input_param_2: {:?}", input_param_1, input_param_2));
+
+      pc += usize::try_from(num_input_params).unwrap() + usize::from(output_to_addr.is_some()) + 1;
 
       match instruction
       {
-        Instruction::Add           => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] + input_param_values[1],
-        Instruction::Multiply      => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] * input_param_values[1],
-        Instruction::ReadFromPortA => { memory[output_param_value_in_mem.unwrap() as usize] = inputs_port_a_rx.recv().unwrap(); num_inputs_read += 1; },
-        Instruction::WriteToPortB  => { outputs_port_b_tx.send(input_param_values[0]).unwrap(); num_outputs_written += 1; },
-        Instruction::JumpIfTrue    => if input_param_values[0] != 0 { pc = input_param_values[1] as usize; },
-        Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
-        Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
-        Instruction::Equals        => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0] == input_param_values[1]) as Intcode,
-        Instruction::Exit          => break,
+        Instruction::Add                => vmem.write(usize::try_from(output_to_addr.unwrap()).unwrap(), input_param_1.unwrap() + input_param_2.unwrap()),
+        Instruction::Multiply           => vmem.write(usize::try_from(output_to_addr.unwrap()).unwrap(), input_param_1.unwrap() * input_param_2.unwrap()),
+        Instruction::ReadFromPortA      => { vmem.write(usize::try_from(output_to_addr.unwrap()).unwrap(), inputs_port_a_rx.recv().unwrap()); num_inputs_read += 1; },
+        Instruction::WriteToPortB       => { outputs_port_b_tx.send(input_param_1.unwrap()).unwrap(); num_outputs_written += 1; },
+        Instruction::JumpIfTrue         => if input_param_1.unwrap() != 0 { pc = usize::try_from(input_param_2.unwrap()).unwrap(); },
+        Instruction::JumpIfFalse        => if input_param_1.unwrap() == 0 { pc = usize::try_from(input_param_2.unwrap()).unwrap(); },
+        Instruction::LessThan           => vmem.write(usize::try_from(output_to_addr.unwrap()).unwrap(), Intcode::from(input_param_1.unwrap()  < input_param_2.unwrap())),
+        Instruction::Equals             => vmem.write(usize::try_from(output_to_addr.unwrap()).unwrap(), Intcode::from(input_param_1.unwrap() == input_param_2.unwrap())),
+        Instruction::AdjustRelativeBase => rb = usize::try_from(Intcode::try_from(rb).unwrap() + input_param_1.unwrap()).unwrap(),
+        Instruction::Exit               => break,
       }
     }
 
     EmulationFinished
     {
-      memory,
+      virtual_memory: vmem,
       pc,
+      rb,
       num_inputs_read,
       num_outputs_written,
     }
@@ -283,7 +406,7 @@ pub fn run_intcode_computer_emulator_thread (mut memory: Memory, inputs_port_a_r
 /// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_2 (input_memory: &Memory) -> Intcode
+pub fn solve_part_2 (program_image: &Memory) -> Intcode
 {
   unimplemented!()
 }
