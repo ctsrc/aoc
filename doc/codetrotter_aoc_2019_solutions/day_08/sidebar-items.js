@@ -1,1 +1,1 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 8: Space Image Format"],["solve_part_2","Day 8, Part Two"]],"type":[["ImageData",""],["LayerData",""]]});
+initSidebarItems({"constant":[["IMAGE_HEIGHT",""],["IMAGE_WIDTH",""],["INPUT",""],["PIXELS_PER_LAYER",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 8: Space Image Format"],["solve_part_2","Day 8, Part Two"]],"struct":[["FlattenedImage",""]],"type":[["ImageData",""],["LayerData",""]]});
