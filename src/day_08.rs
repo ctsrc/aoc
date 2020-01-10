@@ -120,8 +120,6 @@ pub fn input_generator (image_str: &str) -> ImageData
 {
   let mut image_str = image_str.trim_end();
 
-  let num_layers = image_str.len() / PIXELS_PER_LAYER;
-
   let mut image_data = ImageData::new();
 
   loop
