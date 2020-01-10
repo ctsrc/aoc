@@ -301,9 +301,8 @@ impl Flatten for ImageData
 
     let mut pixels_remaining: Vec<_> = (0..PIXELS_PER_LAYER).collect();
 
-    for (layer_num, layer) in self.iter().enumerate()
+    for layer in self
     {
-      println!("Layer #{}. Remaining: {:?}", layer_num + 1, pixels_remaining);
       pixels_remaining.retain(|&i|
       {
         if layer[i] != 2
