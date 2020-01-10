@@ -234,7 +234,7 @@ impl std::fmt::Display for FlattenedImage
     {
       for x in 0..IMAGE_WIDTH
       {
-        write!(f, "{}", self.flattened[y * IMAGE_WIDTH + x])?;
+        write!(f, "{},", self.flattened[y * IMAGE_WIDTH + x])?;
       }
       writeln!(f)?;
     }
