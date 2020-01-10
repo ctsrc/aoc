@@ -70,16 +70,15 @@ pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 ///
 /// ```
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
 /// ```
 pub fn solve_part_1 (input_image_data: &ImageData) -> usize
 {
   let mut lowest_amount_of_zeros = usize::max_value();
   let mut answer = 0;
 
-  for (layer_num, layer) in input_image_data.iter().enumerate()
+  for layer in input_image_data
   {
-    print!("Layer #{} -- ", layer_num);
     let mut disregard_layer = false;
 
     let (mut num_zeros_in_layer, mut num_ones_il, mut num_twos_il) = (0,0,0);
@@ -89,14 +88,11 @@ pub fn solve_part_1 (input_image_data: &ImageData) -> usize
       if pixel_value == 0
       {
         num_zeros_in_layer += 1;
-        /*
         if num_zeros_in_layer >= lowest_amount_of_zeros
         {
-          println!("disregard. Layer has at least {} zeros", num_zeros_in_layer);
           disregard_layer = true;
           break;
         }
-        */
       }
       else if pixel_value == 1
         { num_ones_il += 1; }
@@ -104,30 +100,10 @@ pub fn solve_part_1 (input_image_data: &ImageData) -> usize
         { num_twos_il += 1; }
     }
 
-    let layer_answer = num_twos_il * num_twos_il;
-    print!("{} zeros. {} ones x {} twos = {}.", num_zeros_in_layer, num_ones_il, num_twos_il, layer_answer);
-
-    if num_zeros_in_layer >= lowest_amount_of_zeros
-    {
-      print!(" Disregard layer.");
-      disregard_layer = true;
-    }
-
-    println!();
-
-    /*
     if !disregard_layer
     {
       lowest_amount_of_zeros = num_zeros_in_layer;
-      answer = num_twos_il * num_twos_il;
-      println!("{} zeros. {} ones x {} twos = {}", num_zeros_in_layer, num_ones_il, num_twos_il, answer);
-    }
-    */
-
-    if !disregard_layer
-    {
-      answer = layer_answer;
-      lowest_amount_of_zeros = num_zeros_in_layer;
+      answer = num_ones_il * num_twos_il;
     }
   }
 
