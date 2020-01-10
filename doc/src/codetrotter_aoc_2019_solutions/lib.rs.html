@@ -139,6 +139,13 @@
 <span id="139">139</span>
 <span id="140">140</span>
 <span id="141">141</span>
+<span id="142">142</span>
+<span id="143">143</span>
+<span id="144">144</span>
+<span id="145">145</span>
+<span id="146">146</span>
+<span id="147">147</span>
+<span id="148">148</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -191,7 +198,14 @@
       <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">handle</span> <span class="op">=</span> <span class="ident">stdout</span>.<span class="ident">lock</span>();
       <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Input generator: {:?}&quot;</span>, <span class="ident">t1</span> <span class="op">-</span> <span class="ident">t0</span>)<span class="question-mark">?</span>;
       <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Solver: {:?}&quot;</span>, <span class="ident">t2</span> <span class="op">-</span> <span class="ident">t1</span>)<span class="question-mark">?</span>;
-      <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Solution: {}&quot;</span>, <span class="ident">solution</span>)
+      <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">solution_lines</span> <span class="op">=</span> <span class="ident">solution</span>.<span class="ident">lines</span>();
+      <span class="kw">let</span> <span class="ident">solution_first_line</span> <span class="op">=</span> <span class="ident">solution_lines</span>.<span class="ident">next</span>().<span class="ident">unwrap</span>();
+      <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;  - Solution: {}&quot;</span>, <span class="ident">solution_first_line</span>)<span class="question-mark">?</span>;
+      <span class="kw">while</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">solution_line</span>) <span class="op">=</span> <span class="ident">solution_lines</span>.<span class="ident">next</span>()
+      {
+        <span class="macro">writeln</span><span class="macro">!</span>(<span class="ident">handle</span>, <span class="string">&quot;              {}&quot;</span>, <span class="ident">solution_line</span>)<span class="question-mark">?</span>;
+      };
+      <span class="prelude-val">Ok</span>(())
     }
   };
 }
