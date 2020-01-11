@@ -54,6 +54,15 @@ https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/
 cargo test
 ```
 
+## Clippy lints
+
+```bash
+cargo clean ; cargo clippy -- \
+  -A clippy::suspicious_else_formatting \
+  -A clippy::unreadable_literal \
+  -A clippy::unnecessary_mut_passed
+```
+
 ## Running solutions
 
 ### Running solution for highest day number solved
