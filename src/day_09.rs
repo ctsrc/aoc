@@ -268,17 +268,14 @@ impl VirtualMemory
     {
       self.real_memory[address] = value;
     }
+    else if let Some(&real_address) = self.virtual_address_mapping.get(&address)
+    {
+      self.real_memory[real_address] = value;
+    }
     else
     {
-      if let Some(&real_address) = self.virtual_address_mapping.get(&address)
-      {
-        self.real_memory[real_address] = value;
-      }
-      else
-      {
-        self.real_memory.push(value);
-        self.virtual_address_mapping.insert(address, self.real_memory.len() - 1);
-      }
+      self.real_memory.push(value);
+      self.virtual_address_mapping.insert(address, self.real_memory.len() - 1);
     }
   }
 }
