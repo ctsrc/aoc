@@ -177,10 +177,9 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
           //debug_log!(format_args!("Output reader read {}", value));
           outputs.push(value);
         },
-        Err(_) => match output_reader_signal_rx.try_recv()
+        Err(_) => if let Ok(_) = output_reader_signal_rx.try_recv()
         {
-          Ok(_)  => break,
-          Err(_) => (),
+          break;
         }
       }
     }

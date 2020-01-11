@@ -448,20 +448,16 @@ pub fn run_amplifier_feedback_loop (memory: &Memory, phase_settings: &[Intcode; 
     let mut num_outputs_written_in_probe = 0;
     loop
     {
-      match probe_input_rx.try_recv()
+      if let Ok(value) = probe_input_rx.try_recv()
       {
-        Ok(value) =>
+        //debug_log!(format_args!("Probe read {}", value));
+        most_recent_probe_value = value;
+        num_inputs_read_in_probe += 1;
+        match probe_output_tx.send(value)
         {
-          //debug_log!(format_args!("Probe read {}", value));
-          most_recent_probe_value = value;
-          num_inputs_read_in_probe += 1;
-          match probe_output_tx.send(value)
-          {
-            Ok(_)  => num_outputs_written_in_probe += 1,
-            Err(_) => break,
-          }
-        },
-        Err(_) => (),
+          Ok(_)  => num_outputs_written_in_probe += 1,
+          Err(_) => break,
+        }
       }
     }
     //debug_log!("Probe shutting down");
