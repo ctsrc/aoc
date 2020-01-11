@@ -448,6 +448,18 @@
 <span id="448">448</span>
 <span id="449">449</span>
 <span id="450">450</span>
+<span id="451">451</span>
+<span id="452">452</span>
+<span id="453">453</span>
+<span id="454">454</span>
+<span id="455">455</span>
+<span id="456">456</span>
+<span id="457">457</span>
+<span id="458">458</span>
+<span id="459">459</span>
+<span id="460">460</span>
+<span id="461">461</span>
+<span id="462">462</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -469,7 +481,7 @@
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">sync</span>::<span class="ident">mpsc</span>;
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">thread</span>;
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">thread</span>::<span class="ident">JoinHandle</span>;
-<span class="kw">use</span> <span class="ident">std</span>::<span class="ident">convert</span>::{<span class="ident">TryFrom</span>, <span class="ident">TryInto</span>};
+<span class="kw">use</span> <span class="ident">std</span>::<span class="ident">convert</span>::<span class="ident">TryFrom</span>;
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">collections</span>::<span class="ident">HashMap</span>;
 
 <span class="macro">solution_printer</span><span class="macro">!</span>(<span class="number">9</span>, <span class="ident">print_solution</span>, <span class="ident">input_generator</span>, <span class="ident">INPUT</span>, <span class="ident">solve_part_1</span>, <span class="ident">solve_part_2</span>);
@@ -614,10 +626,10 @@
   <span class="kw">let</span> (<span class="ident">emulator_output_tx</span>, <span class="ident">emulator_output_rx</span>) <span class="op">=</span> <span class="ident">mpsc</span>::<span class="ident">channel</span>();
   <span class="kw">let</span> (<span class="ident">output_reader_signal_tx</span>, <span class="ident">output_reader_signal_rx</span>) <span class="op">=</span> <span class="ident">mpsc</span>::<span class="ident">channel</span>();
 
-  <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Start output reader&quot;</span>);
+  <span class="comment">//debug_log!(&quot;Start output reader&quot;);</span>
   <span class="kw">let</span> <span class="ident">output_reader_handle</span> <span class="op">=</span> <span class="ident">thread</span>::<span class="ident">spawn</span>(<span class="kw">move</span> <span class="op">|</span><span class="op">|</span>
   {
-    <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Output reader started&quot;</span>);
+    <span class="comment">//debug_log!(&quot;Output reader started&quot;);</span>
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">outputs</span> <span class="op">=</span> <span class="macro">vec</span><span class="macro">!</span>[];
     <span class="kw">loop</span>
     {
@@ -625,41 +637,40 @@
       {
         <span class="prelude-val">Ok</span>(<span class="ident">value</span>) <span class="op">=</span><span class="op">&gt;</span>
         {
-          <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;Output reader read {}&quot;</span>, <span class="ident">value</span>));
+          <span class="comment">//debug_log!(format_args!(&quot;Output reader read {}&quot;, value));</span>
           <span class="ident">outputs</span>.<span class="ident">push</span>(<span class="ident">value</span>);
         },
-        <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> <span class="kw">match</span> <span class="ident">output_reader_signal_rx</span>.<span class="ident">try_recv</span>()
+        <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="kw">_</span>) <span class="op">=</span> <span class="ident">output_reader_signal_rx</span>.<span class="ident">try_recv</span>()
         {
-          <span class="prelude-val">Ok</span>(<span class="kw">_</span>)  <span class="op">=</span><span class="op">&gt;</span> <span class="kw">break</span>,
-          <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> (),
+          <span class="kw">break</span>;
         }
       }
     }
-    <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Output reader shutting down&quot;</span>);
+    <span class="comment">//debug_log!(&quot;Output reader shutting down&quot;);</span>
     <span class="ident">outputs</span>
   });
 
-  <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Start Intcode computer emulator&quot;</span>);
+  <span class="comment">//debug_log!(&quot;Start Intcode computer emulator&quot;);</span>
   <span class="kw">let</span> <span class="ident">emulator_handle</span> <span class="op">=</span>
     <span class="ident">run_intcode_computer_emulator_thread</span>(<span class="ident">program_image</span>, <span class="ident">emulator_input_rx</span>,  <span class="ident">emulator_output_tx</span>);
 
-  <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Start input writer&quot;</span>);
+  <span class="comment">//debug_log!(&quot;Start input writer&quot;);</span>
   <span class="kw">let</span> <span class="ident">input_writer_handle</span> <span class="op">=</span> <span class="ident">thread</span>::<span class="ident">spawn</span>(<span class="kw">move</span> <span class="op">|</span><span class="op">|</span>
   {
-    <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Input writer started&quot;</span>);
+    <span class="comment">//debug_log!(&quot;Input writer started&quot;);</span>
     <span class="kw">for</span> <span class="kw-2">&amp;</span><span class="ident">input</span> <span class="kw">in</span> <span class="ident">inputs</span>
     {
-      <span class="ident">emulator_input_tx</span>.<span class="ident">send</span>(<span class="ident">input</span>);
-      <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;Input writer wrote {}&quot;</span>, <span class="ident">input</span>));
+      <span class="ident">emulator_input_tx</span>.<span class="ident">send</span>(<span class="ident">input</span>).<span class="ident">unwrap</span>();
+      <span class="comment">//debug_log!(format_args!(&quot;Input writer wrote {}&quot;, input));</span>
     }
-    <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Input writer shutting down&quot;</span>);
+    <span class="comment">//debug_log!(&quot;Input writer shutting down&quot;);</span>
   });
 
-  <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Join threads&quot;</span>);
+  <span class="comment">//debug_log!(&quot;Join threads&quot;);</span>
 
   <span class="ident">input_writer_handle</span>.<span class="ident">join</span>().<span class="ident">unwrap</span>();
   <span class="ident">emulator_handle</span>.<span class="ident">join</span>().<span class="ident">unwrap</span>();
-  <span class="ident">output_reader_signal_tx</span>.<span class="ident">send</span>(<span class="bool-val">true</span>);
+  <span class="ident">output_reader_signal_tx</span>.<span class="ident">send</span>(<span class="bool-val">true</span>).<span class="ident">unwrap</span>();
   <span class="ident">output_reader_handle</span>.<span class="ident">join</span>().<span class="ident">unwrap</span>()
 }
 
@@ -719,17 +730,14 @@
     {
       <span class="self">self</span>.<span class="ident">real_memory</span>[<span class="ident">address</span>] <span class="op">=</span> <span class="ident">value</span>;
     }
+    <span class="kw">else</span> <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="ident">real_address</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">virtual_address_mapping</span>.<span class="ident">get</span>(<span class="kw-2">&amp;</span><span class="ident">address</span>)
+    {
+      <span class="self">self</span>.<span class="ident">real_memory</span>[<span class="ident">real_address</span>] <span class="op">=</span> <span class="ident">value</span>;
+    }
     <span class="kw">else</span>
     {
-      <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="ident">real_address</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">virtual_address_mapping</span>.<span class="ident">get</span>(<span class="kw-2">&amp;</span><span class="ident">address</span>)
-      {
-        <span class="self">self</span>.<span class="ident">real_memory</span>[<span class="ident">real_address</span>] <span class="op">=</span> <span class="ident">value</span>;
-      }
-      <span class="kw">else</span>
-      {
-        <span class="self">self</span>.<span class="ident">real_memory</span>.<span class="ident">push</span>(<span class="ident">value</span>);
-        <span class="self">self</span>.<span class="ident">virtual_address_mapping</span>.<span class="ident">insert</span>(<span class="ident">address</span>, <span class="self">self</span>.<span class="ident">real_memory</span>.<span class="ident">len</span>() <span class="op">-</span> <span class="number">1</span>);
-      }
+      <span class="self">self</span>.<span class="ident">real_memory</span>.<span class="ident">push</span>(<span class="ident">value</span>);
+      <span class="self">self</span>.<span class="ident">virtual_address_mapping</span>.<span class="ident">insert</span>(<span class="ident">address</span>, <span class="self">self</span>.<span class="ident">real_memory</span>.<span class="ident">len</span>() <span class="op">-</span> <span class="number">1</span>);
     }
   }
 }
@@ -764,7 +772,7 @@
 
   <span class="ident">thread</span>::<span class="ident">spawn</span>(<span class="kw">move</span> <span class="op">|</span><span class="op">|</span>
   {
-    <span class="macro">debug_log</span><span class="macro">!</span>(<span class="string">&quot;Intcode computer emulator started&quot;</span>);
+    <span class="comment">//debug_log!(&quot;Intcode computer emulator started&quot;);</span>
 
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">pc</span> <span class="op">=</span> <span class="number">0</span>; <span class="comment">// Program Counter</span>
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">rb</span> <span class="op">=</span> <span class="number">0</span>; <span class="comment">// Relative Base</span>
@@ -775,11 +783,11 @@
 
     <span class="kw">loop</span>
     {
-      <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;Loop #{}. pc: {}, rb: {}&quot;</span>, <span class="ident">num_cpu_cycles_emulated</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">pc</span>, <span class="ident">rb</span>));
+      <span class="comment">//debug_log!(format_args!(&quot;Loop #{}. pc: {}, rb: {}&quot;, num_cpu_cycles_emulated + 1, pc, rb));</span>
       <span class="ident">num_cpu_cycles_emulated</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>;
 
       <span class="kw">let</span> <span class="ident">opcode</span> <span class="op">=</span> <span class="ident">vmem</span>.<span class="ident">read</span>(<span class="ident">pc</span>);
-      <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  Opcode: {}&quot;</span>, <span class="ident">opcode</span>));
+      <span class="comment">//debug_log!(format_args!(&quot;  Opcode: {}&quot;, opcode));</span>
 
       <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">param_modes</span> <span class="op">=</span> <span class="ident">opcode</span> <span class="op">/</span> <span class="number">100</span>;
 
@@ -797,7 +805,7 @@
         <span class="number">99</span> <span class="op">=</span><span class="op">&gt;</span> (<span class="ident">Instruction</span>::<span class="ident">Exit</span>,               (<span class="prelude-val">None</span>,                  <span class="prelude-val">None</span>),                  <span class="prelude-val">None</span>),
          <span class="kw">_</span> <span class="op">=</span><span class="op">&gt;</span> <span class="macro">panic</span><span class="macro">!</span>(<span class="string">&quot;Invalid opcode {} at position {}&quot;</span>, <span class="ident">opcode</span>, <span class="ident">pc</span>),
       };
-      <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  instruction: {:?}, input_param_1: {:?}, input_param_2: {:?}, output_addr_param: {:?}&quot;</span>, <span class="ident">instruction</span>, <span class="ident">input_param_1</span>, <span class="ident">input_param_2</span>, <span class="ident">output_addr_param</span>));
+      <span class="comment">//debug_log!(format_args!(&quot;  instruction: {:?}, input_param_1: {:?}, input_param_2: {:?}, output_addr_param: {:?}&quot;, instruction, input_param_1, input_param_2, output_addr_param));</span>
 
       <span class="kw">let</span> <span class="ident">input_param_1</span> <span class="op">=</span> <span class="kw">match</span> <span class="ident">input_param_1</span>
       {
@@ -806,7 +814,7 @@
         {
           <span class="kw">let</span> <span class="ident">ip1m</span> <span class="op">=</span> <span class="ident">ParamMode</span>::<span class="ident">try_from</span>(<span class="ident">param_modes</span> <span class="op">%</span> <span class="number">10</span>).<span class="ident">unwrap</span>(); <span class="comment">// Mode of input parameter 1</span>
           <span class="ident">param_modes</span> <span class="op">/</span><span class="op">=</span> <span class="number">10</span>;
-          <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  ip1m: {:?}. Param modes remaining: {}&quot;</span>, <span class="ident">ip1m</span>, <span class="ident">param_modes</span>));
+          <span class="comment">//debug_log!(format_args!(&quot;  ip1m: {:?}. Param modes remaining: {}&quot;, ip1m, param_modes));</span>
           <span class="kw">match</span> <span class="ident">ip1m</span>
           {
             <span class="ident">ParamMode</span>::<span class="ident">PositionMode</span>  <span class="op">=</span><span class="op">&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">vmem</span>.<span class="ident">read</span>(<span class="ident">usize</span>::<span class="ident">try_from</span>(<span class="ident">ip1_value</span>).<span class="ident">unwrap</span>())),
@@ -823,7 +831,7 @@
         {
           <span class="kw">let</span> <span class="ident">ip2m</span> <span class="op">=</span> <span class="ident">ParamMode</span>::<span class="ident">try_from</span>(<span class="ident">param_modes</span> <span class="op">%</span> <span class="number">20</span>).<span class="ident">unwrap</span>(); <span class="comment">// Mode of input parameter 2</span>
           <span class="ident">param_modes</span> <span class="op">/</span><span class="op">=</span> <span class="number">10</span>;
-          <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  ip2m: {:?}. Param modes remaining: {}&quot;</span>, <span class="ident">ip2m</span>, <span class="ident">param_modes</span>));
+          <span class="comment">//debug_log!(format_args!(&quot;  ip2m: {:?}. Param modes remaining: {}&quot;, ip2m, param_modes));</span>
           <span class="kw">match</span> <span class="ident">ip2m</span>
           {
             <span class="ident">ParamMode</span>::<span class="ident">PositionMode</span>  <span class="op">=</span><span class="op">&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">vmem</span>.<span class="ident">read</span>(<span class="ident">usize</span>::<span class="ident">try_from</span>(<span class="ident">ip2_value</span>).<span class="ident">unwrap</span>())),
@@ -840,7 +848,7 @@
         {
           <span class="kw">let</span> <span class="ident">oapm</span> <span class="op">=</span> <span class="ident">ParamMode</span>::<span class="ident">try_from</span>(<span class="ident">param_modes</span> <span class="op">%</span> <span class="number">10</span>).<span class="ident">unwrap</span>(); <span class="comment">// Mode of output addr parameter</span>
           <span class="ident">param_modes</span> <span class="op">/</span><span class="op">=</span> <span class="number">10</span>;
-          <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  oapm: {:?}. Param modes remaining: {}&quot;</span>, <span class="ident">oapm</span>, <span class="ident">param_modes</span>));
+          <span class="comment">//debug_log!(format_args!(&quot;  oapm: {:?}. Param modes remaining: {}&quot;, oapm, param_modes));</span>
           <span class="kw">match</span> <span class="ident">oapm</span>
           {
             <span class="ident">ParamMode</span>::<span class="ident">PositionMode</span>  <span class="op">=</span><span class="op">&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">oap_value</span>),
@@ -852,7 +860,7 @@
 
       <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">param_modes</span>, <span class="number">0</span>);
 
-      <span class="macro">debug_log</span><span class="macro">!</span>(<span class="macro">format_args</span><span class="macro">!</span>(<span class="string">&quot;  input_param_1: {:?}, input_param_2: {:?}&quot;</span>, <span class="ident">input_param_1</span>, <span class="ident">input_param_2</span>));
+      <span class="comment">//debug_log!(format_args!(&quot;  input_param_1: {:?}, input_param_2: {:?}&quot;, input_param_1, input_param_2));</span>
 
       <span class="ident">pc</span> <span class="op">+</span><span class="op">=</span> <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">input_param_1</span>.<span class="ident">is_some</span>()) <span class="op">+</span> <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">input_param_2</span>.<span class="ident">is_some</span>()) <span class="op">+</span> <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">output_addr_param</span>.<span class="ident">is_some</span>()) <span class="op">+</span> <span class="number">1</span>;
 
@@ -887,17 +895,33 @@
 <span class="doccomment">///</span>
 <span class="doccomment">/// [https://adventofcode.com/2019/day/9#part2](https://adventofcode.com/2019/day/9#part2)</span>
 <span class="doccomment">///</span>
+<span class="doccomment">/// *You now have a complete Intcode computer.*</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Finally, you can lock on to the Ceres distress signal! You just need to</span>
+<span class="doccomment">/// boost your sensors using the BOOST program.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// The program runs in sensor boost mode by providing the input instruction</span>
+<span class="doccomment">/// the value `2`.  Once run, it will boost the sensors automatically, but it</span>
+<span class="doccomment">/// might take a few seconds to complete the operation on slower hardware.  In</span>
+<span class="doccomment">/// sensor boost mode, the program will output a single value: *the coordinates</span>
+<span class="doccomment">/// of the distress signal*.</span>
+<span class="doccomment">///</span>
+<span class="doccomment">/// Run the BOOST program in sensor boost mode.  *What are the coordinates of the</span>
+<span class="doccomment">/// distress signal?*</span>
+<span class="doccomment">///</span>
 <span class="doccomment">/// ### Solution</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ⚠️ SPOILER ALERT ⚠️</span>
 <span class="doccomment">///</span>
 <span class="doccomment">/// ```</span>
 <span class="doccomment">/// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_2};</span>
-<span class="doccomment">/// assert_eq!(solve_part_2(&amp;input_generator(INPUT)), panic!(&quot;Not yet solved&quot;));</span>
+<span class="doccomment">/// assert_eq!(solve_part_2(&amp;input_generator(INPUT)), 72852);</span>
 <span class="doccomment">/// ```</span>
 <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">solve_part_2</span> (<span class="ident">program_image</span>: <span class="kw-2">&amp;</span><span class="ident">Memory</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">Intcode</span>
 {
-  <span class="macro">unimplemented</span><span class="macro">!</span>()
+  <span class="kw">let</span> <span class="ident">outputs</span> <span class="op">=</span> <span class="ident">run_single_program_with_predefined_inputs</span>(<span class="ident">program_image</span>, <span class="kw-2">&amp;</span>[<span class="number">2</span>]);
+  <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">outputs</span>.<span class="ident">len</span>(), <span class="number">1</span>);
+  <span class="ident">outputs</span>[<span class="number">0</span>]
 }
 </pre></div>
 </section><section id="search" class="content hidden"></section><section class="footer"></section><script>window.rootPath = "../../";window.currentCrate = "codetrotter_aoc_2019_solutions";</script><script src="../../aliases.js"></script><script src="../../main.js"></script><script src="../../source-script.js"></script><script src="../../source-files.js"></script><script defer src="../../search-index.js"></script></body></html>

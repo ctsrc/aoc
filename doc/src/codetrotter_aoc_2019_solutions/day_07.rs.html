@@ -572,10 +572,6 @@
 <span id="572">572</span>
 <span id="573">573</span>
 <span id="574">574</span>
-<span id="575">575</span>
-<span id="576">576</span>
-<span id="577">577</span>
-<span id="578">578</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -1027,20 +1023,16 @@
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">num_outputs_written_in_probe</span> <span class="op">=</span> <span class="number">0</span>;
     <span class="kw">loop</span>
     {
-      <span class="kw">match</span> <span class="ident">probe_input_rx</span>.<span class="ident">try_recv</span>()
+      <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="ident">value</span>) <span class="op">=</span> <span class="ident">probe_input_rx</span>.<span class="ident">try_recv</span>()
       {
-        <span class="prelude-val">Ok</span>(<span class="ident">value</span>) <span class="op">=</span><span class="op">&gt;</span>
+        <span class="comment">//debug_log!(format_args!(&quot;Probe read {}&quot;, value));</span>
+        <span class="ident">most_recent_probe_value</span> <span class="op">=</span> <span class="ident">value</span>;
+        <span class="ident">num_inputs_read_in_probe</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>;
+        <span class="kw">match</span> <span class="ident">probe_output_tx</span>.<span class="ident">send</span>(<span class="ident">value</span>)
         {
-          <span class="comment">//debug_log!(format_args!(&quot;Probe read {}&quot;, value));</span>
-          <span class="ident">most_recent_probe_value</span> <span class="op">=</span> <span class="ident">value</span>;
-          <span class="ident">num_inputs_read_in_probe</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>;
-          <span class="kw">match</span> <span class="ident">probe_output_tx</span>.<span class="ident">send</span>(<span class="ident">value</span>)
-          {
-            <span class="prelude-val">Ok</span>(<span class="kw">_</span>)  <span class="op">=</span><span class="op">&gt;</span> <span class="ident">num_outputs_written_in_probe</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>,
-            <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> <span class="kw">break</span>,
-          }
-        },
-        <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> (),
+          <span class="prelude-val">Ok</span>(<span class="kw">_</span>)  <span class="op">=</span><span class="op">&gt;</span> <span class="ident">num_outputs_written_in_probe</span> <span class="op">+</span><span class="op">=</span> <span class="number">1</span>,
+          <span class="prelude-val">Err</span>(<span class="kw">_</span>) <span class="op">=</span><span class="op">&gt;</span> <span class="kw">break</span>,
+        }
       }
     }
     <span class="comment">//debug_log!(&quot;Probe shutting down&quot;);</span>

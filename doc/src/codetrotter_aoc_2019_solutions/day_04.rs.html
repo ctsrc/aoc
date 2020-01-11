@@ -261,6 +261,8 @@
 <span id="261">261</span>
 <span id="262">262</span>
 <span id="263">263</span>
+<span id="264">264</span>
+<span id="265">265</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">/*
  * Copyright (c) 2019, 2020 Erik Nordstrøm &lt;erik@nordstroem.no&gt;
@@ -430,8 +432,10 @@
     <span class="ident">digits</span>[<span class="ident">index_last_digit</span>] <span class="op">=</span> <span class="ident">ret</span>;
     <span class="kw">return</span> <span class="ident">ret</span>;
   }
+
   <span class="ident">digits</span>[<span class="ident">index_last_digit</span>] <span class="op">=</span> <span class="number">9</span>;
-  <span class="kw">return</span> <span class="number">9</span>;
+
+  <span class="number">9</span>
 }
 
 <span class="kw">fn</span> <span class="ident">any_digits_repeat</span> (<span class="ident">digits</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>; <span class="number">6</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="ident">bool</span>
