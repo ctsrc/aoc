@@ -18,7 +18,7 @@ use std::sync::mpsc::{Sender, Receiver};
 use std::sync::mpsc;
 use std::thread;
 use std::thread::JoinHandle;
-use std::convert::{TryFrom, TryInto};
+use std::convert::TryFrom;
 use std::collections::HashMap;
 
 solution_printer!(9, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
