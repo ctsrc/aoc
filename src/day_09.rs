@@ -163,10 +163,10 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
   let (emulator_output_tx, emulator_output_rx) = mpsc::channel();
   let (output_reader_signal_tx, output_reader_signal_rx) = mpsc::channel();
 
-  debug_log!("Start output reader");
+  //debug_log!("Start output reader");
   let output_reader_handle = thread::spawn(move ||
   {
-    debug_log!("Output reader started");
+    //debug_log!("Output reader started");
     let mut outputs = vec![];
     loop
     {
@@ -174,7 +174,7 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
       {
         Ok(value) =>
         {
-          debug_log!(format_args!("Output reader read {}", value));
+          //debug_log!(format_args!("Output reader read {}", value));
           outputs.push(value);
         },
         Err(_) => match output_reader_signal_rx.try_recv()
@@ -184,27 +184,27 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
         }
       }
     }
-    debug_log!("Output reader shutting down");
+    //debug_log!("Output reader shutting down");
     outputs
   });
 
-  debug_log!("Start Intcode computer emulator");
+  //debug_log!("Start Intcode computer emulator");
   let emulator_handle =
     run_intcode_computer_emulator_thread(program_image, emulator_input_rx,  emulator_output_tx);
 
-  debug_log!("Start input writer");
+  //debug_log!("Start input writer");
   let input_writer_handle = thread::spawn(move ||
   {
-    debug_log!("Input writer started");
+    //debug_log!("Input writer started");
     for &input in inputs
     {
       emulator_input_tx.send(input);
-      debug_log!(format_args!("Input writer wrote {}", input));
+      //debug_log!(format_args!("Input writer wrote {}", input));
     }
-    debug_log!("Input writer shutting down");
+    //debug_log!("Input writer shutting down");
   });
 
-  debug_log!("Join threads");
+  //debug_log!("Join threads");
 
   input_writer_handle.join().unwrap();
   emulator_handle.join().unwrap();
@@ -313,7 +313,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
 
   thread::spawn(move ||
   {
-    debug_log!("Intcode computer emulator started");
+    //debug_log!("Intcode computer emulator started");
 
     let mut pc = 0; // Program Counter
     let mut rb = 0; // Relative Base
@@ -324,11 +324,11 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
 
     loop
     {
-      debug_log!(format_args!("Loop #{}. pc: {}, rb: {}", num_cpu_cycles_emulated + 1, pc, rb));
+      //debug_log!(format_args!("Loop #{}. pc: {}, rb: {}", num_cpu_cycles_emulated + 1, pc, rb));
       num_cpu_cycles_emulated += 1;
 
       let opcode = vmem.read(pc);
-      debug_log!(format_args!("  Opcode: {}", opcode));
+      //debug_log!(format_args!("  Opcode: {}", opcode));
 
       let mut param_modes = opcode / 100;
 
@@ -346,7 +346,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
         99 => (Instruction::Exit,               (None,                  None),                  None),
          _ => panic!("Invalid opcode {} at position {}", opcode, pc),
       };
-      debug_log!(format_args!("  instruction: {:?}, input_param_1: {:?}, input_param_2: {:?}, output_addr_param: {:?}", instruction, input_param_1, input_param_2, output_addr_param));
+      //debug_log!(format_args!("  instruction: {:?}, input_param_1: {:?}, input_param_2: {:?}, output_addr_param: {:?}", instruction, input_param_1, input_param_2, output_addr_param));
 
       let input_param_1 = match input_param_1
       {
@@ -355,7 +355,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
         {
           let ip1m = ParamMode::try_from(param_modes % 10).unwrap(); // Mode of input parameter 1
           param_modes /= 10;
-          debug_log!(format_args!("  ip1m: {:?}. Param modes remaining: {}", ip1m, param_modes));
+          //debug_log!(format_args!("  ip1m: {:?}. Param modes remaining: {}", ip1m, param_modes));
           match ip1m
           {
             ParamMode::PositionMode  => Some(vmem.read(usize::try_from(ip1_value).unwrap())),
@@ -372,7 +372,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
         {
           let ip2m = ParamMode::try_from(param_modes % 20).unwrap(); // Mode of input parameter 2
           param_modes /= 10;
-          debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
+          //debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
           match ip2m
           {
             ParamMode::PositionMode  => Some(vmem.read(usize::try_from(ip2_value).unwrap())),
@@ -389,7 +389,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
         {
           let oapm = ParamMode::try_from(param_modes % 10).unwrap(); // Mode of output addr parameter
           param_modes /= 10;
-          debug_log!(format_args!("  oapm: {:?}. Param modes remaining: {}", oapm, param_modes));
+          //debug_log!(format_args!("  oapm: {:?}. Param modes remaining: {}", oapm, param_modes));
           match oapm
           {
             ParamMode::PositionMode  => Some(oap_value),
@@ -401,7 +401,7 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
 
       assert_eq!(param_modes, 0);
 
-      debug_log!(format_args!("  input_param_1: {:?}, input_param_2: {:?}", input_param_1, input_param_2));
+      //debug_log!(format_args!("  input_param_1: {:?}, input_param_2: {:?}", input_param_1, input_param_2));
 
       pc += usize::from(input_param_1.is_some()) + usize::from(input_param_2.is_some()) + usize::from(output_addr_param.is_some()) + 1;
 
@@ -436,15 +436,31 @@ pub fn run_intcode_computer_emulator_thread (program_image: &Memory, inputs_port
 ///
 /// [https://adventofcode.com/2019/day/9#part2](https://adventofcode.com/2019/day/9#part2)
 ///
+/// *You now have a complete Intcode computer.*
+///
+/// Finally, you can lock on to the Ceres distress signal! You just need to
+/// boost your sensors using the BOOST program.
+///
+/// The program runs in sensor boost mode by providing the input instruction
+/// the value `2`.  Once run, it will boost the sensors automatically, but it
+/// might take a few seconds to complete the operation on slower hardware.  In
+/// sensor boost mode, the program will output a single value: *the coordinates
+/// of the distress signal*.
+///
+/// Run the BOOST program in sensor boost mode.  *What are the coordinates of the
+/// distress signal?*
+///
 /// ### Solution
 ///
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
 /// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_2(&input_generator(INPUT)), 72852);
 /// ```
 pub fn solve_part_2 (program_image: &Memory) -> Intcode
 {
-  unimplemented!()
+  let outputs = run_single_program_with_predefined_inputs(program_image, &[2]);
+  assert_eq!(outputs.len(), 1);
+  outputs[0]
 }
