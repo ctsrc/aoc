@@ -166,8 +166,10 @@ fn increment_to_next_non_decreasing_digits_value (digits: &mut [u8]) -> u8
     digits[index_last_digit] = ret;
     return ret;
   }
+
   digits[index_last_digit] = 9;
-  return 9;
+
+  9
 }
 
 fn any_digits_repeat (digits: &[u8; 6]) -> bool

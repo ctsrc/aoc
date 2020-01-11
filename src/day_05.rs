@@ -149,7 +149,7 @@ pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
 {
   let inputs_port_a = [1];
   let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
-  return *(emulation_finished.outputs_port_b.iter().last().unwrap())
+  *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }
 
 pub type Intcode = i32;
@@ -379,5 +379,5 @@ pub fn solve_part_2 (input_memory: &mut Memory) -> Intcode
 {
   let inputs_port_a = [5];
   let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
-  return *(emulation_finished.outputs_port_b.iter().last().unwrap())
+  *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }
