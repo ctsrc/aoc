@@ -22,7 +22,7 @@ See also: [AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Conve
 |   6 | [Universal Orbit Map][6]                | [Solved][D06P1] ⭐️ | [Solved][D06P2] ⭐️ | Pending | Pending |
 |   7 | [Amplification Circuit][7]              | [Solved][D07P1] ⭐️ | [Solved][D07P2] ⭐️ | Pending | Pending |
 |   8 | [Space Image Format][8]                 | [Solved][D08P1] ⭐️ | [Solved][D08P2] ⭐️ | Pending | Pending |
-|   9 | [Sensor Boost][9]                       | [Solved][D09P1] ⭐️ | Pending | Pending | Pending |
+|   9 | [Sensor Boost][9]                       | [Solved][D09P1] ⭐️ | [Solved][D09P2] ⭐️ | Pending | Pending |
 |  10 | | Pending | Pending | Pending | Pending |
 |  11 | | Pending | Pending | Pending | Pending |
 |  12 | | Pending | Pending | Pending | Pending |
@@ -127,3 +127,4 @@ cargo run -- days 3.1 2.2 1
 [D08P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_1.html
 [D08P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_2.html
 [D09P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_1.html
+[D09P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_2.html
