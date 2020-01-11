@@ -198,7 +198,7 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
     //debug_log!("Input writer started");
     for &input in inputs
     {
-      emulator_input_tx.send(input);
+      emulator_input_tx.send(input).unwrap();
       //debug_log!(format_args!("Input writer wrote {}", input));
     }
     //debug_log!("Input writer shutting down");
@@ -208,7 +208,7 @@ pub fn run_single_program_with_predefined_inputs (program_image: &Memory, inputs
 
   input_writer_handle.join().unwrap();
   emulator_handle.join().unwrap();
-  output_reader_signal_tx.send(true);
+  output_reader_signal_tx.send(true).unwrap();
   output_reader_handle.join().unwrap()
 }
 
