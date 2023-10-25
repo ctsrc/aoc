@@ -12,7 +12,9 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="36b76acf-1639-45be-b875-4fb248fffbcf" name="Changes" comment="" />
+    <list default="true" id="1ca8da44-e470-4955-a5be-09d368a59c55" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -25,7 +27,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MacroExpansionManager">
-    <option name="directoryName" value="ta1rnj5i" />
+    <option name="directoryName" value="68zwg2h7" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -34,7 +36,7 @@
   "customColor": "",
   "associatedIndex": 7
 }]]></component>
-  <component name="ProjectId" id="2XEmX4Kl4EQqMsNtVyxoXcqU5Hp" />
+  <component name="ProjectId" id="2XEpWg32AO8LH1NoOm5RcV6PLCp" />
   <component name="ProjectViewState">
     <option name="autoscrollFromSource" value="true" />
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -48,10 +50,6 @@
     "WebServerToolWindowFactoryState": "false",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
     "vue.rearranger.settings.migration": "true"
@@ -82,12 +80,12 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="36b76acf-1639-45be-b875-4fb248fffbcf" name="Changes" comment="" />
-      <created>1698202649823</created>
+      <changelist id="1ca8da44-e470-4955-a5be-09d368a59c55" name="Changes" comment="" />
+      <created>1698204127356</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1698202649823</updated>
-      <workItem from="1698202651692" duration="994000" />
+      <updated>1698204127356</updated>
+      <workItem from="1698204129157" duration="17000" />
     </task>
     <servers />
   </component>
