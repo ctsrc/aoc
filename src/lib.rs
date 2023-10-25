@@ -56,8 +56,6 @@ macro_rules! solution_printer {
     };
 }
 
-use chrono::prelude::*;
-
 #[macro_export]
 macro_rules! debug_log {
     ($log_entry: expr) => {
