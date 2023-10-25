@@ -14,7 +14,14 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-solution_printer!(8, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+solution_printer!(
+    8,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
 
 pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 
@@ -72,42 +79,36 @@ pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 /// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
 /// ```
-pub fn solve_part_1 (input_image_data: &ImageData) -> usize
-{
-  let mut lowest_amount_of_zeros = usize::max_value();
-  let mut answer = 0;
+pub fn solve_part_1(input_image_data: &ImageData) -> usize {
+    let mut lowest_amount_of_zeros = usize::max_value();
+    let mut answer = 0;
 
-  for layer in input_image_data
-  {
-    let mut disregard_layer = false;
+    for layer in input_image_data {
+        let mut disregard_layer = false;
 
-    let (mut num_zeros_in_layer, mut num_ones_il, mut num_twos_il) = (0,0,0);
+        let (mut num_zeros_in_layer, mut num_ones_il, mut num_twos_il) = (0, 0, 0);
 
-    for &pixel_value in layer.iter()
-    {
-      if pixel_value == 0
-      {
-        num_zeros_in_layer += 1;
-        if num_zeros_in_layer >= lowest_amount_of_zeros
-        {
-          disregard_layer = true;
-          break;
+        for &pixel_value in layer.iter() {
+            if pixel_value == 0 {
+                num_zeros_in_layer += 1;
+                if num_zeros_in_layer >= lowest_amount_of_zeros {
+                    disregard_layer = true;
+                    break;
+                }
+            } else if pixel_value == 1 {
+                num_ones_il += 1;
+            } else if pixel_value == 2 {
+                num_twos_il += 1;
+            }
         }
-      }
-      else if pixel_value == 1
-        { num_ones_il += 1; }
-      else if pixel_value == 2
-        { num_twos_il += 1; }
+
+        if !disregard_layer {
+            lowest_amount_of_zeros = num_zeros_in_layer;
+            answer = num_ones_il * num_twos_il;
+        }
     }
 
-    if !disregard_layer
-    {
-      lowest_amount_of_zeros = num_zeros_in_layer;
-      answer = num_ones_il * num_twos_il;
-    }
-  }
-
-  answer
+    answer
 }
 
 pub const IMAGE_WIDTH: usize = 25;
@@ -116,27 +117,29 @@ pub const PIXELS_PER_LAYER: usize = IMAGE_WIDTH * IMAGE_HEIGHT;
 pub type ImageData = Vec<LayerData>;
 pub type LayerData = [u8; PIXELS_PER_LAYER];
 
-pub fn input_generator (image_str: &str) -> ImageData
-{
-  let mut image_str = image_str.trim_end();
+pub fn input_generator(image_str: &str) -> ImageData {
+    let mut image_str = image_str.trim_end();
 
-  let mut image_data = ImageData::new();
+    let mut image_data = ImageData::new();
 
-  loop
-  {
-    let chunk = &image_str[..PIXELS_PER_LAYER];
-    image_str = &image_str[PIXELS_PER_LAYER..];
+    loop {
+        let chunk = &image_str[..PIXELS_PER_LAYER];
+        image_str = &image_str[PIXELS_PER_LAYER..];
 
-    let mut layer_pixels = [0; PIXELS_PER_LAYER];
-    let hurr: Vec<_> = chunk.chars().map(|c| c.to_digit(10).unwrap() as u8).collect();
-    layer_pixels.copy_from_slice(&hurr);
-    image_data.push(layer_pixels);
+        let mut layer_pixels = [0; PIXELS_PER_LAYER];
+        let hurr: Vec<_> = chunk
+            .chars()
+            .map(|c| c.to_digit(10).unwrap() as u8)
+            .collect();
+        layer_pixels.copy_from_slice(&hurr);
+        image_data.push(layer_pixels);
 
-    if image_str.len() == 0
-      { break; }
-  }
+        if image_str.len() == 0 {
+            break;
+        }
+    }
 
-  image_data
+    image_data
 }
 
 /// ### Day 8, Part Two
@@ -219,110 +222,89 @@ pub fn input_generator (image_str: &str) -> ImageData
 /// //      in the image to humans running the program.
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
 /// ```
-pub fn solve_part_2 (input_image_data: &ImageData) -> FlattenedImage
-{
-  input_image_data.flatten()
+pub fn solve_part_2(input_image_data: &ImageData) -> FlattenedImage {
+    input_image_data.flatten()
 }
 
-pub struct FlattenedImage
-{
-  pub flattened: LayerData,
+pub struct FlattenedImage {
+    pub flattened: LayerData,
 }
 
-impl FlattenedImage
-{
-  fn new () -> Self
-  {
-    Self
-    {
-      flattened: [2; PIXELS_PER_LAYER],
-    }
-  }
-}
-
-impl std::fmt::Display for FlattenedImage
-{
-  fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
-  {
-    for y in 0..IMAGE_HEIGHT
-    {
-      for x in 0..IMAGE_WIDTH
-      {
-        match self.flattened[y * IMAGE_WIDTH + x]
-        {
-          0 => write!(f, "  ")?,
-          1 => write!(f, "XX")?,
-          2 => write!(f, "  ")?,
-          _ => unreachable!(),
+impl FlattenedImage {
+    fn new() -> Self {
+        Self {
+            flattened: [2; PIXELS_PER_LAYER],
         }
-      }
-      writeln!(f)?;
     }
-
-    Ok(())
-  }
 }
 
-impl std::fmt::Debug for FlattenedImage
-{
-  fn fmt (&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
-  {
-    for y in 0..IMAGE_HEIGHT
-    {
-      for x in 0..IMAGE_WIDTH
-      {
-        write!(f, "{},", self.flattened[y * IMAGE_WIDTH + x])?;
-      }
-      writeln!(f)?;
-    }
-
-    Ok(())
-  }
-}
-
-impl PartialEq for FlattenedImage
-{
-  fn eq (&self, other: &Self) -> bool
-  {
-    for (i, &pixel) in self.flattened.iter().enumerate()
-    {
-      if pixel != other.flattened[i]
-        { return false; }
-    }
-
-    true
-  }
-}
-
-trait Flatten
-{
-  fn flatten (&self) -> FlattenedImage;
-}
-
-impl Flatten for ImageData
-{
-  fn flatten (&self) -> FlattenedImage
-  {
-    let mut flattened = FlattenedImage::new();
-
-    let mut pixels_remaining: Vec<_> = (0..PIXELS_PER_LAYER).collect();
-
-    for layer in self
-    {
-      pixels_remaining.retain(|&i|
-      {
-        if layer[i] != 2
-        {
-          flattened.flattened[i] = layer[i];
-          return false;
+impl std::fmt::Display for FlattenedImage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        for y in 0..IMAGE_HEIGHT {
+            for x in 0..IMAGE_WIDTH {
+                match self.flattened[y * IMAGE_WIDTH + x] {
+                    0 => write!(f, "  ")?,
+                    1 => write!(f, "XX")?,
+                    2 => write!(f, "  ")?,
+                    _ => unreachable!(),
+                }
+            }
+            writeln!(f)?;
         }
+
+        Ok(())
+    }
+}
+
+impl std::fmt::Debug for FlattenedImage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        for y in 0..IMAGE_HEIGHT {
+            for x in 0..IMAGE_WIDTH {
+                write!(f, "{},", self.flattened[y * IMAGE_WIDTH + x])?;
+            }
+            writeln!(f)?;
+        }
+
+        Ok(())
+    }
+}
+
+impl PartialEq for FlattenedImage {
+    fn eq(&self, other: &Self) -> bool {
+        for (i, &pixel) in self.flattened.iter().enumerate() {
+            if pixel != other.flattened[i] {
+                return false;
+            }
+        }
+
         true
-      });
-
-      if pixels_remaining.len() == 0
-        { break; }
     }
+}
 
-    flattened
-  }
+trait Flatten {
+    fn flatten(&self) -> FlattenedImage;
+}
+
+impl Flatten for ImageData {
+    fn flatten(&self) -> FlattenedImage {
+        let mut flattened = FlattenedImage::new();
+
+        let mut pixels_remaining: Vec<_> = (0..PIXELS_PER_LAYER).collect();
+
+        for layer in self {
+            pixels_remaining.retain(|&i| {
+                if layer[i] != 2 {
+                    flattened.flattened[i] = layer[i];
+                    return false;
+                }
+                true
+            });
+
+            if pixels_remaining.len() == 0 {
+                break;
+            }
+        }
+
+        flattened
+    }
 }

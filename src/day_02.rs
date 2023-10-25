@@ -14,7 +14,14 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-solution_printer!(2, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+solution_printer!(
+    2,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
 
 pub const INPUT: &str = include_str!("../input/2019/day2.txt");
 
@@ -147,51 +154,46 @@ pub const INPUT: &str = include_str!("../input/2019/day2.txt");
 /// use codetrotter_aoc_2019_solutions::day_02::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
 /// ```
-pub fn solve_part_1 (input_program: &Vec<Intcode>) -> Intcode
-{
-  let mut program = input_program.clone();
-  program[1] = 12;
-  program[2] = 2;
-  run_intcode_program(&mut program)[0]
+pub fn solve_part_1(input_program: &Vec<Intcode>) -> Intcode {
+    let mut program = input_program.clone();
+    program[1] = 12;
+    program[2] = 2;
+    run_intcode_program(&mut program)[0]
 }
 
 pub type Intcode = usize;
 
-pub fn input_generator (input: &str) -> Vec<Intcode>
-{
-  input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
+pub fn input_generator(input: &str) -> Vec<Intcode> {
+    input
+        .trim_end_matches('\n')
+        .split(',')
+        .map(|intcode_str| intcode_str.parse::<Intcode>().unwrap())
+        .collect()
 }
 
-pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
-{
-  let mut pc = 0;
+pub fn run_intcode_program(program: &mut Vec<Intcode>) -> &Vec<Intcode> {
+    let mut pc = 0;
 
-  loop
-  {
-    let opcode = program[pc];
+    loop {
+        let opcode = program[pc];
 
-    if opcode == 1 || opcode == 2
-    {
-      let target_pos = program[pc + 3];
+        if opcode == 1 || opcode == 2 {
+            let target_pos = program[pc + 3];
 
-      program[target_pos] =
-        if opcode == 1
-          { program[program[pc + 1]] + program[program[pc + 2]] }
-        else
-          { program[program[pc + 1]] * program[program[pc + 2]] };
+            program[target_pos] = if opcode == 1 {
+                program[program[pc + 1]] + program[program[pc + 2]]
+            } else {
+                program[program[pc + 1]] * program[program[pc + 2]]
+            };
+        } else if opcode == 99 {
+            break;
+        } else {
+            panic!("Invalid opcode {} at position {}", opcode, pc);
+        }
+
+        pc += 4;
     }
-    else if opcode == 99
-    {
-      break;
-    }
-    else
-    {
-      panic!("Invalid opcode {} at position {}", opcode, pc);
-    }
-
-    pc += 4;
-  }
-  program
+    program
 }
 
 /// ### Day 2, Part Two
@@ -253,33 +255,29 @@ pub fn run_intcode_program (program: &mut Vec<Intcode>) -> &Vec<Intcode>
 /// use codetrotter_aoc_2019_solutions::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
 /// ```
-pub fn solve_part_2 (input_program: &Vec<Intcode>) -> u16
-{
-  let mut noun = 0;
-  let mut verb = 0;
+pub fn solve_part_2(input_program: &Vec<Intcode>) -> u16 {
+    let mut noun = 0;
+    let mut verb = 0;
 
-  'outer: while noun <= 99
-  {
-    verb = 0;
+    'outer: while noun <= 99 {
+        verb = 0;
 
-    while verb <= 99
-    {
-      let mut program = input_program.clone();
-      program[1] = noun;
-      program[2] = verb;
+        while verb <= 99 {
+            let mut program = input_program.clone();
+            program[1] = noun;
+            program[2] = verb;
 
-      let program_output = run_intcode_program(&mut program)[0];
+            let program_output = run_intcode_program(&mut program)[0];
 
-      if program_output == 19690720
-      {
-        break 'outer;
-      }
+            if program_output == 19690720 {
+                break 'outer;
+            }
 
-      verb += 1;
+            verb += 1;
+        }
+
+        noun += 1;
     }
 
-    noun += 1;
-  }
-
-  (100 * noun + verb) as u16
+    (100 * noun + verb) as u16
 }

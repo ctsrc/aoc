@@ -14,7 +14,14 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-solution_printer!(5, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+solution_printer!(
+    5,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
 
 pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 
@@ -145,11 +152,10 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 /// use codetrotter_aoc_2019_solutions::day_05::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 5182797);
 /// ```
-pub fn solve_part_1 (input_memory: &mut Memory) -> Intcode
-{
-  let inputs_port_a = [1];
-  let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
-  *(emulation_finished.outputs_port_b.iter().last().unwrap())
+pub fn solve_part_1(input_memory: &mut Memory) -> Intcode {
+    let inputs_port_a = [1];
+    let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
+    *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }
 
 pub type Intcode = i32;
@@ -157,85 +163,126 @@ pub type Memory = Vec<Intcode>;
 pub type InputsPortA = [Intcode];
 pub type OutputsPortB = Vec<Intcode>;
 
-pub fn input_generator (input: &str) -> Memory
-{
-  input.trim_end_matches('\n').split(',').map(|intcode_str| intcode_str.parse::<Intcode>().unwrap()).collect()
+pub fn input_generator(input: &str) -> Memory {
+    input
+        .trim_end_matches('\n')
+        .split(',')
+        .map(|intcode_str| intcode_str.parse::<Intcode>().unwrap())
+        .collect()
 }
 
-pub struct EmulationFinished<'a>
-{
-  pub memory:         &'a Memory,
-  pub outputs_port_b: OutputsPortB,
+pub struct EmulationFinished<'a> {
+    pub memory: &'a Memory,
+    pub outputs_port_b: OutputsPortB,
 }
 
-enum Instruction
-{
-  Add,
-  Multiply,
-  ReadFromPortA,
-  WriteToPortB,
-  JumpIfTrue,
-  JumpIfFalse,
-  LessThan,
-  Equals,
-  Exit,
+enum Instruction {
+    Add,
+    Multiply,
+    ReadFromPortA,
+    WriteToPortB,
+    JumpIfTrue,
+    JumpIfFalse,
+    LessThan,
+    Equals,
+    Exit,
 }
 
-pub fn run_intcode_program<'a> (memory: &'a mut Memory, inputs_port_a: &InputsPortA) -> EmulationFinished<'a>
-{
-  let mut pc = 0;
-  let mut outputs_port_b: OutputsPortB = vec![];
-  let mut inputs_port_a_iter = inputs_port_a.iter();
+pub fn run_intcode_program<'a>(
+    memory: &'a mut Memory,
+    inputs_port_a: &InputsPortA,
+) -> EmulationFinished<'a> {
+    let mut pc = 0;
+    let mut outputs_port_b: OutputsPortB = vec![];
+    let mut inputs_port_a_iter = inputs_port_a.iter();
 
-  loop
-  {
-    let opcode = memory[pc];
+    loop {
+        let opcode = memory[pc];
 
-    let (instruction, input_param_values_in_mem, output_param_value_in_mem) = match opcode % 100
-    {
-       1 => (Instruction::Add,           &memory[pc+1..=pc+2], Some(memory[pc+3])),
-       2 => (Instruction::Multiply,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
-       3 => (Instruction::ReadFromPortA, &[][..],              Some(memory[pc+1])),
-       4 => (Instruction::WriteToPortB,  &memory[pc+1..=pc+1], None),
-       5 => (Instruction::JumpIfTrue,    &memory[pc+1..=pc+2], None),
-       6 => (Instruction::JumpIfFalse,   &memory[pc+1..=pc+2], None),
-       7 => (Instruction::LessThan,      &memory[pc+1..=pc+2], Some(memory[pc+3])),
-       8 => (Instruction::Equals,        &memory[pc+1..=pc+2], Some(memory[pc+3])),
-      99 => (Instruction::Exit,          &[][..],              None),
-       _ => panic!("Invalid opcode {} at position {}", opcode, pc),
-    };
+        let (instruction, input_param_values_in_mem, output_param_value_in_mem) = match opcode % 100
+        {
+            1 => (
+                Instruction::Add,
+                &memory[pc + 1..=pc + 2],
+                Some(memory[pc + 3]),
+            ),
+            2 => (
+                Instruction::Multiply,
+                &memory[pc + 1..=pc + 2],
+                Some(memory[pc + 3]),
+            ),
+            3 => (Instruction::ReadFromPortA, &[][..], Some(memory[pc + 1])),
+            4 => (Instruction::WriteToPortB, &memory[pc + 1..=pc + 1], None),
+            5 => (Instruction::JumpIfTrue, &memory[pc + 1..=pc + 2], None),
+            6 => (Instruction::JumpIfFalse, &memory[pc + 1..=pc + 2], None),
+            7 => (
+                Instruction::LessThan,
+                &memory[pc + 1..=pc + 2],
+                Some(memory[pc + 3]),
+            ),
+            8 => (
+                Instruction::Equals,
+                &memory[pc + 1..=pc + 2],
+                Some(memory[pc + 3]),
+            ),
+            99 => (Instruction::Exit, &[][..], None),
+            _ => panic!("Invalid opcode {} at position {}", opcode, pc),
+        };
 
-    let mut input_param_modes = opcode / 100;
-    let mut input_param_values = Vec::from(input_param_values_in_mem);
-    for input_param_value in input_param_values.iter_mut()
-    {
-      if input_param_modes & 1 == 0 // position mode
-        { *input_param_value = memory[*input_param_value as usize]; }
-      input_param_modes /= 10;
+        let mut input_param_modes = opcode / 100;
+        let mut input_param_values = Vec::from(input_param_values_in_mem);
+        for input_param_value in input_param_values.iter_mut() {
+            if input_param_modes & 1 == 0
+            // position mode
+            {
+                *input_param_value = memory[*input_param_value as usize];
+            }
+            input_param_modes /= 10;
+        }
+        assert_eq!(input_param_modes, 0);
+
+        pc += input_param_values.len() + output_param_value_in_mem.is_some() as usize + 1;
+
+        match instruction {
+            Instruction::Add => {
+                memory[output_param_value_in_mem.unwrap() as usize] =
+                    input_param_values[0] + input_param_values[1]
+            }
+            Instruction::Multiply => {
+                memory[output_param_value_in_mem.unwrap() as usize] =
+                    input_param_values[0] * input_param_values[1]
+            }
+            Instruction::ReadFromPortA => {
+                memory[output_param_value_in_mem.unwrap() as usize] =
+                    *inputs_port_a_iter.next().unwrap()
+            }
+            Instruction::WriteToPortB => outputs_port_b.push(input_param_values[0]),
+            Instruction::JumpIfTrue => {
+                if input_param_values[0] != 0 {
+                    pc = input_param_values[1] as usize;
+                }
+            }
+            Instruction::JumpIfFalse => {
+                if input_param_values[0] == 0 {
+                    pc = input_param_values[1] as usize;
+                }
+            }
+            Instruction::LessThan => {
+                memory[output_param_value_in_mem.unwrap() as usize] =
+                    (input_param_values[0] < input_param_values[1]) as Intcode
+            }
+            Instruction::Equals => {
+                memory[output_param_value_in_mem.unwrap() as usize] =
+                    (input_param_values[0] == input_param_values[1]) as Intcode
+            }
+            Instruction::Exit => break,
+        }
     }
-    assert_eq!(input_param_modes, 0);
 
-    pc += input_param_values.len() + output_param_value_in_mem.is_some() as usize + 1;
-
-    match instruction
-    {
-      Instruction::Add           => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] + input_param_values[1],
-      Instruction::Multiply      => memory[output_param_value_in_mem.unwrap() as usize] = input_param_values[0] * input_param_values[1],
-      Instruction::ReadFromPortA => memory[output_param_value_in_mem.unwrap() as usize] = *inputs_port_a_iter.next().unwrap(),
-      Instruction::WriteToPortB  => outputs_port_b.push(input_param_values[0]),
-      Instruction::JumpIfTrue    => if input_param_values[0] != 0 { pc = input_param_values[1] as usize; },
-      Instruction::JumpIfFalse   => if input_param_values[0] == 0 { pc = input_param_values[1] as usize; },
-      Instruction::LessThan      => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0]  < input_param_values[1]) as Intcode,
-      Instruction::Equals        => memory[output_param_value_in_mem.unwrap() as usize] = (input_param_values[0] == input_param_values[1]) as Intcode,
-      Instruction::Exit          => break,
+    EmulationFinished {
+        memory,
+        outputs_port_b,
     }
-  }
-
-  EmulationFinished
-  {
-    memory,
-    outputs_port_b,
-  }
 }
 
 /// ### Day 5, Part Two
@@ -375,9 +422,8 @@ pub fn run_intcode_program<'a> (memory: &'a mut Memory, inputs_port_a: &InputsPo
 /// use codetrotter_aoc_2019_solutions::day_05::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 12077198);
 /// ```
-pub fn solve_part_2 (input_memory: &mut Memory) -> Intcode
-{
-  let inputs_port_a = [5];
-  let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
-  *(emulation_finished.outputs_port_b.iter().last().unwrap())
+pub fn solve_part_2(input_memory: &mut Memory) -> Intcode {
+    let inputs_port_a = [5];
+    let emulation_finished = run_intcode_program(input_memory, &inputs_port_a);
+    *(emulation_finished.outputs_port_b.iter().last().unwrap())
 }

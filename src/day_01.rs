@@ -14,7 +14,14 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-solution_printer!(1, print_solution, input_generator, INPUT, solve_part_1, solve_part_2);
+solution_printer!(
+    1,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
 
 pub const INPUT: &str = include_str!("../input/2019/day1.txt");
 
@@ -87,18 +94,20 @@ pub const INPUT: &str = include_str!("../input/2019/day1.txt");
 /// use codetrotter_aoc_2019_solutions::day_01::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
 /// ```
-pub fn solve_part_1<T> (input_masses: &mut T) -> FuelRequired
-  where T: Iterator<Item = Mass>
+pub fn solve_part_1<T>(input_masses: &mut T) -> FuelRequired
+where
+    T: Iterator<Item = Mass>,
 {
-  input_masses.map(|mass| (mass / 3) - 2).sum()
+    input_masses.map(|mass| (mass / 3) - 2).sum()
 }
 
 pub type Mass = i64;
 pub type FuelRequired = i64;
 
-pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
-{
-  input.lines().map(|mass_str| mass_str.parse::<Mass>().unwrap())
+pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
+    input
+        .lines()
+        .map(|mass_str| mass_str.parse::<Mass>().unwrap())
 }
 
 /// ### Day 1, Part Two
@@ -162,23 +171,24 @@ pub fn input_generator (input: &'static str) -> impl Iterator<Item = Mass>
 /// use codetrotter_aoc_2019_solutions::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
 /// ```
-pub fn solve_part_2<T> (input_masses: &mut T) -> FuelRequired
-  where T: Iterator<Item = Mass>
+pub fn solve_part_2<T>(input_masses: &mut T) -> FuelRequired
+where
+    T: Iterator<Item = Mass>,
 {
-  input_masses.map(|mass|
-  {
-    let mut total_fuel_needed_for_mass = 0;
+    input_masses
+        .map(|mass| {
+            let mut total_fuel_needed_for_mass = 0;
 
-    let fuel_needed_for_mass = (mass / 3) - 2;
-    total_fuel_needed_for_mass += fuel_needed_for_mass;
+            let fuel_needed_for_mass = (mass / 3) - 2;
+            total_fuel_needed_for_mass += fuel_needed_for_mass;
 
-    let mut fuel_needed_for_fuel = (fuel_needed_for_mass / 3) - 2;
-    while fuel_needed_for_fuel > 0
-    {
-      total_fuel_needed_for_mass += fuel_needed_for_fuel;
-      fuel_needed_for_fuel = (fuel_needed_for_fuel / 3) - 2;
-    }
+            let mut fuel_needed_for_fuel = (fuel_needed_for_mass / 3) - 2;
+            while fuel_needed_for_fuel > 0 {
+                total_fuel_needed_for_mass += fuel_needed_for_fuel;
+                fuel_needed_for_fuel = (fuel_needed_for_fuel / 3) - 2;
+            }
 
-    total_fuel_needed_for_mass
-  }).sum()
+            total_fuel_needed_for_mass
+        })
+        .sum()
 }
