@@ -76,9 +76,7 @@ pub const INPUT: &str = include_str!("../input/2019/day4.txt");
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
 /// ```
 pub fn solve_part_1(input_range: &DigitsNeverDecreasingRange) -> usize {
-    input_range
-        .filter(any_digits_repeat)
-        .count()
+    input_range.filter(any_digits_repeat).count()
 }
 
 #[derive(Copy, Clone)]
@@ -245,9 +243,7 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
 /// ```
 pub fn solve_part_2(input_range: &DigitsNeverDecreasingRange) -> usize {
-    input_range
-        .filter(any_digits_repeat_exactly_twice)
-        .count()
+    input_range.filter(any_digits_repeat_exactly_twice).count()
 }
 
 fn any_digits_repeat_exactly_twice(digits: &[u8; 6]) -> bool {

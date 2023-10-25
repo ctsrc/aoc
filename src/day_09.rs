@@ -373,9 +373,7 @@ pub fn run_intcode_computer_emulator_thread(
                     param_modes /= 10;
                     //debug_log!(format_args!("  ip1m: {:?}. Param modes remaining: {}", ip1m, param_modes));
                     match ip1m {
-                        ParamMode::Position => {
-                            Some(vmem.read(usize::try_from(ip1_value).unwrap()))
-                        }
+                        ParamMode::Position => Some(vmem.read(usize::try_from(ip1_value).unwrap())),
                         ParamMode::Immediate => Some(ip1_value),
                         ParamMode::Relative => Some(vmem.read(
                             usize::try_from(Intcode::try_from(rb).unwrap() + ip1_value).unwrap(),
@@ -391,9 +389,7 @@ pub fn run_intcode_computer_emulator_thread(
                     param_modes /= 10;
                     //debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
                     match ip2m {
-                        ParamMode::Position => {
-                            Some(vmem.read(usize::try_from(ip2_value).unwrap()))
-                        }
+                        ParamMode::Position => Some(vmem.read(usize::try_from(ip2_value).unwrap())),
                         ParamMode::Immediate => Some(ip2_value),
                         ParamMode::Relative => Some(vmem.read(
                             usize::try_from(Intcode::try_from(rb).unwrap() + ip2_value).unwrap(),
