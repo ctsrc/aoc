@@ -176,7 +176,7 @@ where
 {
     let mut orbits = Orbits::new();
     for (orbited, orbiter) in orbit_pairs {
-        let orbiters = orbits.entry(orbited).or_insert(Default::default());
+        let orbiters = orbits.entry(orbited).or_default();
         orbiters.push(orbiter);
     }
     orbits
