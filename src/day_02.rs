@@ -262,10 +262,11 @@ pub fn solve_part_2(input_program: &mut [Intcode]) -> u16 {
         verb = 0;
 
         while verb <= 99 {
-            input_program[1] = noun;
-            input_program[2] = verb;
+            let mut program: Vec<_> = input_program.into();
+            program[1] = noun;
+            program[2] = verb;
 
-            let program_output = run_intcode_program(input_program)[0];
+            let program_output = run_intcode_program(&mut program)[0];
 
             if program_output == 19690720 {
                 break 'outer;
