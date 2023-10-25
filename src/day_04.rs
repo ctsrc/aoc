@@ -77,7 +77,7 @@ pub const INPUT: &str = include_str!("../input/2019/day4.txt");
 /// ```
 pub fn solve_part_1(input_range: &DigitsNeverDecreasingRange) -> usize {
     input_range
-        .filter(|digits| any_digits_repeat(digits))
+        .filter(any_digits_repeat)
         .count()
 }
 
@@ -90,8 +90,8 @@ pub struct DigitsNeverDecreasingRange {
 
 fn satisfy_digits_not_decreasing<F1, F2>(digits: &mut [u8; 6], f1: F1, f2: F2)
 where
-    F1: Fn(&mut [u8; 6], usize) -> (),
-    F2: Fn(&mut u8, u8) -> (),
+    F1: Fn(&mut [u8; 6], usize),
+    F2: Fn(&mut u8, u8),
 {
     let mut prev_digit = digits[0];
     for (i, &mut digit) in digits.iter_mut().enumerate().skip(1) {
@@ -134,7 +134,7 @@ impl DigitsNeverDecreasingRange {
     }
 }
 
-fn get_digits_of_n<'a>(n: u32) -> Vec<u8> {
+fn get_digits_of_n(n: u32) -> Vec<u8> {
     (0..6)
         .rev()
         .map(|i| ((n / 10_u32.pow(i)) % 10) as u8)
@@ -246,7 +246,7 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// ```
 pub fn solve_part_2(input_range: &DigitsNeverDecreasingRange) -> usize {
     input_range
-        .filter(|digits| any_digits_repeat_exactly_twice(digits))
+        .filter(any_digits_repeat_exactly_twice)
         .count()
 }
 

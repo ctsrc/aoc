@@ -154,11 +154,10 @@ pub const INPUT: &str = include_str!("../input/2019/day2.txt");
 /// use codetrotter_aoc_2019_solutions::day_02::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
 /// ```
-pub fn solve_part_1(input_program: &Vec<Intcode>) -> Intcode {
-    let mut program = input_program.clone();
-    program[1] = 12;
-    program[2] = 2;
-    run_intcode_program(&mut program)[0]
+pub fn solve_part_1(input_program: &mut [Intcode]) -> Intcode {
+    input_program[1] = 12;
+    input_program[2] = 2;
+    run_intcode_program(input_program)[0]
 }
 
 pub type Intcode = usize;
@@ -171,7 +170,7 @@ pub fn input_generator(input: &str) -> Vec<Intcode> {
         .collect()
 }
 
-pub fn run_intcode_program(program: &mut Vec<Intcode>) -> &Vec<Intcode> {
+pub fn run_intcode_program(program: &mut [Intcode]) -> &[Intcode] {
     let mut pc = 0;
 
     loop {
@@ -255,7 +254,7 @@ pub fn run_intcode_program(program: &mut Vec<Intcode>) -> &Vec<Intcode> {
 /// use codetrotter_aoc_2019_solutions::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
 /// ```
-pub fn solve_part_2(input_program: &Vec<Intcode>) -> u16 {
+pub fn solve_part_2(input_program: &mut [Intcode]) -> u16 {
     let mut noun = 0;
     let mut verb = 0;
 
@@ -263,11 +262,10 @@ pub fn solve_part_2(input_program: &Vec<Intcode>) -> u16 {
         verb = 0;
 
         while verb <= 99 {
-            let mut program = input_program.clone();
-            program[1] = noun;
-            program[2] = verb;
+            input_program[1] = noun;
+            input_program[2] = verb;
 
-            let program_output = run_intcode_program(&mut program)[0];
+            let program_output = run_intcode_program(input_program)[0];
 
             if program_output == 19690720 {
                 break 'outer;

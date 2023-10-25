@@ -59,7 +59,7 @@ macro_rules! solution_printer {
 #[macro_export]
 macro_rules! debug_log {
     ($log_entry: expr) => {
-        let ts = crate::Utc::now();
+        let ts = Utc::now();
         let stdout = std::io::stdout();
         writeln!(stdout.lock(), "{} -- {}", ts, $log_entry)
     };

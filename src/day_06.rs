@@ -184,7 +184,7 @@ where
 
 pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair> {
     input.lines().map(|orbit_pair_str| {
-        let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(")").unwrap());
+        let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(')').unwrap());
         let orbiter = &remain[1..];
         (orbited, orbiter)
     })
@@ -300,32 +300,30 @@ where
         you_orbits_from_com.push(you_orbit);
         you_orbit = *orbiting.get(you_orbit).unwrap();
     }
-    drop(you_orbit);
 
     let mut santa_orbits_from_com = vec![];
     while santa_orbits != "COM" {
         santa_orbits_from_com.push(santa_orbits);
         santa_orbits = *orbiting.get(santa_orbits).unwrap();
     }
-    drop(santa_orbits);
 
     let mut distance_between_you_and_santa = 0;
 
-    let mut you_orbits_from_com: &[&str] = &*you_orbits_from_com;
+    let mut you_orbits_from_com: &[&str] = &you_orbits_from_com;
     if you_orbits_from_com.len() > santa_orbits_from_com.len() {
         let num_orbits_from_com_diff = you_orbits_from_com.len() - santa_orbits_from_com.len();
         you_orbits_from_com = &you_orbits_from_com[num_orbits_from_com_diff..];
         distance_between_you_and_santa += num_orbits_from_com_diff;
     }
 
-    let mut santa_orbits_from_com: &[&str] = &*santa_orbits_from_com;
+    let mut santa_orbits_from_com: &[&str] = &santa_orbits_from_com;
     if santa_orbits_from_com.len() > santa_orbits_from_com.len() {
         let num_orbits_from_com_diff = santa_orbits_from_com.len() - you_orbits_from_com.len();
         santa_orbits_from_com = &santa_orbits_from_com[num_orbits_from_com_diff..];
         distance_between_you_and_santa += num_orbits_from_com_diff;
     }
 
-    if you_orbits_from_com.len() > 0 {
+    if !you_orbits_from_com.is_empty() {
         while you_orbits_from_com[0] != santa_orbits_from_com[0] {
             you_orbits_from_com = &you_orbits_from_com[1..];
             santa_orbits_from_com = &santa_orbits_from_com[1..];

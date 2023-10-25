@@ -184,7 +184,7 @@ pub fn run_single_program_with_predefined_inputs(
                     outputs.push(value);
                 }
                 Err(_) => {
-                    if let Ok(_) = output_reader_signal_rx.try_recv() {
+                    if output_reader_signal_rx.try_recv().is_ok() {
                         break;
                     }
                 }
@@ -270,9 +270,9 @@ impl VirtualMemory {
 
 #[derive(Debug)]
 enum ParamMode {
-    PositionMode,
-    ImmediateMode,
-    RelativeMode,
+    Position,
+    Immediate,
+    Relative,
 }
 
 impl TryFrom<Intcode> for ParamMode {
@@ -280,9 +280,9 @@ impl TryFrom<Intcode> for ParamMode {
 
     fn try_from(value: Intcode) -> Result<Self, Self::Error> {
         match value {
-            0 => Ok(Self::PositionMode),
-            1 => Ok(Self::ImmediateMode),
-            2 => Ok(Self::RelativeMode),
+            0 => Ok(Self::Position),
+            1 => Ok(Self::Immediate),
+            2 => Ok(Self::Relative),
             _ => Err("Invalid mode for parameter."),
         }
     }
@@ -373,11 +373,11 @@ pub fn run_intcode_computer_emulator_thread(
                     param_modes /= 10;
                     //debug_log!(format_args!("  ip1m: {:?}. Param modes remaining: {}", ip1m, param_modes));
                     match ip1m {
-                        ParamMode::PositionMode => {
+                        ParamMode::Position => {
                             Some(vmem.read(usize::try_from(ip1_value).unwrap()))
                         }
-                        ParamMode::ImmediateMode => Some(ip1_value),
-                        ParamMode::RelativeMode => Some(vmem.read(
+                        ParamMode::Immediate => Some(ip1_value),
+                        ParamMode::Relative => Some(vmem.read(
                             usize::try_from(Intcode::try_from(rb).unwrap() + ip1_value).unwrap(),
                         )),
                     }
@@ -391,11 +391,11 @@ pub fn run_intcode_computer_emulator_thread(
                     param_modes /= 10;
                     //debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
                     match ip2m {
-                        ParamMode::PositionMode => {
+                        ParamMode::Position => {
                             Some(vmem.read(usize::try_from(ip2_value).unwrap()))
                         }
-                        ParamMode::ImmediateMode => Some(ip2_value),
-                        ParamMode::RelativeMode => Some(vmem.read(
+                        ParamMode::Immediate => Some(ip2_value),
+                        ParamMode::Relative => Some(vmem.read(
                             usize::try_from(Intcode::try_from(rb).unwrap() + ip2_value).unwrap(),
                         )),
                     }
@@ -409,11 +409,11 @@ pub fn run_intcode_computer_emulator_thread(
                     param_modes /= 10;
                     //debug_log!(format_args!("  oapm: {:?}. Param modes remaining: {}", oapm, param_modes));
                     match oapm {
-                        ParamMode::PositionMode => Some(oap_value),
-                        ParamMode::ImmediateMode => {
+                        ParamMode::Position => Some(oap_value),
+                        ParamMode::Immediate => {
                             panic!("Illegal mode for output address parameter: Immediate mode!")
                         }
-                        ParamMode::RelativeMode => Some(Intcode::try_from(rb).unwrap() + oap_value),
+                        ParamMode::Relative => Some(Intcode::try_from(rb).unwrap() + oap_value),
                     }
                 }
             };

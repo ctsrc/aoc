@@ -134,7 +134,7 @@ pub fn input_generator(image_str: &str) -> ImageData {
         layer_pixels.copy_from_slice(&hurr);
         image_data.push(layer_pixels);
 
-        if image_str.len() == 0 {
+        if image_str.is_empty() {
             break;
         }
     }
@@ -300,7 +300,7 @@ impl Flatten for ImageData {
                 true
             });
 
-            if pixels_remaining.len() == 0 {
+            if pixels_remaining.is_empty() {
                 break;
             }
         }
