@@ -131,7 +131,7 @@ pub const INPUT: &str = include_str!("../input/2019/day3.txt");
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
 /// ```
 pub fn solve_part_1(input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16 {
-    let mut min_manhattan_distance = std::u16::MAX;
+    let mut min_manhattan_distance = u16::MAX;
 
     for (horizontal_segment, vertical_segment) in
         WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)
@@ -435,7 +435,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a> {
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 25676);
 /// ```
 pub fn solve_part_2(input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32 {
-    let mut min_walking_distance = std::u32::MAX;
+    let mut min_walking_distance = u32::MAX;
 
     for (horizontal_segment, vertical_segment) in
         WireSegmentIntersectionFinder::new(&input_wire_pair.0, &input_wire_pair.1)

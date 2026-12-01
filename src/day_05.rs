@@ -55,7 +55,7 @@ pub const INPUT: &str = include_str!("../input/2019/day5.txt");
 /// Right now, your ship computer already understands parameter mode `0`,
 /// *position mode*, which causes the parameter to be interpreted as a *position*
 /// - if the parameter is `50`, its value is *the value stored at address `50` in
-/// memory*. Until now, all parameters have been in position mode.
+///   memory*. Until now, all parameters have been in position mode.
 ///
 /// Now, your ship computer will also need to handle parameters in mode `1`,
 /// *immediate mode*. In immediate mode, a parameter is interpreted as a *value*

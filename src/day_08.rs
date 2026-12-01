@@ -80,7 +80,7 @@ pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 /// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
 /// ```
 pub fn solve_part_1(input_image_data: &ImageData) -> usize {
-    let mut lowest_amount_of_zeros = usize::max_value();
+    let mut lowest_amount_of_zeros = usize::MAX;
     let mut answer = 0;
 
     for layer in input_image_data {
