@@ -142,6 +142,32 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
     input.lines().map(|id_str| id_str.parse::<Id>().unwrap())
 }
 
+/// ### Part Two
+///
+/// That worked perfectly! The Elves quickly locate
+/// all the contraptions, apparatuses, and gizmos they need.
+///
+/// While they're loaded onto the train, you go to help the Elves
+/// looking for the remaining three types of things they need:
+/// *thingamabobs, thingamajigs, and screws*. One of the Elves vaguely recalls
+/// her grandfather complaining about how he had to walk all the way
+/// across the shed every time he needed a thingamajig, thingamabob, *or* a screw,
+/// since there were always so few containers of each.
+///
+/// This time, you'll need to identify the *three least common* IDs in the list.
+/// In the example list above, the three least common IDs are `45`, `78`, and `55`;
+/// these multiply together to produce *`193050`*.
+///
+/// Analyze your list of IDs again.
+/// *What do you get if you multiply together the three IDs which appear least often?*
+///
+/// ### Examples
+///
+/// ```
+/// use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_generator("45\n78\n55")), 193050);
+/// ```
+///
 /// ### Solution
 ///
 /// ⚠️ SPOILER ALERT ⚠️
@@ -150,9 +176,15 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
 /// use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_2<T>(_input_ids: &mut T) -> IdMul
+pub fn solve_part_2<T>(input_ids: &mut T) -> IdMul
 where
     T: Iterator<Item = Id>,
 {
-    unimplemented!()
+    let mut counts: HashMap<Id, usize> = HashMap::new();
+    for input_id in input_ids {
+        counts.entry(input_id).and_modify(|v| *v += 1).or_insert(1);
+    }
+    let mut counts: Vec<_> = counts.iter().collect();
+    counts.sort_by(|a, b| a.1.cmp(b.1));
+    counts.into_iter().take(3).fold(1, |acc, x| acc * x.0)
 }
