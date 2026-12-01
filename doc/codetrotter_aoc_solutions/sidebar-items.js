@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["AOC_SOLUTION_PRINTERS"],"enum":["Part"],"macro":[["debug_log",1]],"mod":["aoc_2019","aoc_2026"]};

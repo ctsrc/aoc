@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INPUT"],"fn":["input_generator","orbiting_from_orbit_pairs","orbits_from_orbit_pairs","print_solution","solve_part_1","solve_part_2"],"type":["OrbitPair","Orbiting","Orbits"]};

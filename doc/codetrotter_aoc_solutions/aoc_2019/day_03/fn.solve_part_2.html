@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Day 3, Part Two"><title>solve_part_2 in codetrotter_aoc_solutions::aoc_2019::day_03 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="codetrotter_aoc_solutions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0 (b940084d7 2026-09-28)" data-channel="1.99.0" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">solve_part_2</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../codetrotter_aoc_solutions/index.html">codetrotter_<wbr>aoc_<wbr>solutions</a><span class="version">0.9.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">solve_<wbr>part_<wbr>2</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#day-3-part-two" title="Day 3, Part Two">Day 3, Part Two</a></li><li><a href="#examples" title="Examples">Examples</a></li><li><a href="#solution" title="Solution">Solution</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In codetrotter_<wbr>aoc_<wbr>solutions::<wbr>aoc_<wbr>2019::<wbr>day_<wbr>03</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">codetrotter_aoc_solutions</a>::<wbr><a href="../index.html">aoc_2019</a>::<wbr><a href="index.html">day_03</a></div><h1>Function <span class="fn">solve_<wbr>part_<wbr>2</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/codetrotter_aoc_solutions/aoc_2019/day_03.rs.html#437-467">Source</a> </span></div><pre class="rust item-decl"><code>pub fn solve_part_2(
+    input_wire_pair: &amp;(<a class="struct" href="https://doc.rust-lang.org/1.99.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="struct" href="struct.WireSegment.html" title="struct codetrotter_aoc_solutions::aoc_2019::day_03::WireSegment">WireSegment</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.99.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="struct" href="struct.WireSegment.html" title="struct codetrotter_aoc_solutions::aoc_2019::day_03::WireSegment">WireSegment</a>&gt;),
+) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.99.0/std/primitive.u32.html">u32</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h4 id="day-3-part-two"><a class="doc-anchor" href="#day-3-part-two">§</a>Day 3, Part Two</h4>
+<p><a href="https://adventofcode.com/2019/day/3#part2">https://adventofcode.com/2019/day/3#part2</a></p>
+<p>It turns out that this circuit is very timing-sensitive; you actually need
+to <em>minimize the signal delay</em>.</p>
+<p>To do this, calculate the <em>number of steps</em> each wire takes to reach each
+intersection; choose the intersection where the <em>sum of both wires’ steps</em> is
+lowest. If a wire visits a position on the grid multiple times, use the
+steps value from the <em>first</em> time it visits that position when calculating
+the total value of a specific intersection.</p>
+<p>The number of steps a wire takes is the total number of grid squares the
+wire has entered to get to that location, including the intersection being
+considered. Again consider the example from above:</p>
+<div class="example-wrap"><pre class="language-text"><code>...........
+.+-----+...
+.|.....|...
+.|..+--X-+.
+.|..|..|.|.
+.|.-X--+.|.
+.|..|....|.
+.|.......|.
+.o-------+.
+...........</code></pre></div>
+<p>In the above example, the intersection closest to the central port is
+reached after <code>8+5+5+2 = 20</code> steps by the first wire and <code>7+6+4+3 = 20</code> steps
+by the second wire for a total of <code>20+20 = 40</code> steps.</p>
+<p>However, the top-right intersection is better: the first wire takes only
+<code>8+5+2 = 15</code> and the second wire takes only <code>7+6+2 = 15</code>, a total of <code>15+15 = 30</code>
+steps.</p>
+<p>Here are the best steps for the extra examples from above:</p>
+<ul>
+<li><div class="example-wrap"><pre class="language-text"><code>R75,D30,R83,U83,L12,D49,R71,U7,L72
+U62,R66,U55,R34,D71,R55,D58,R83</code></pre></div>= <code>610</code> steps</li>
+<li><div class="example-wrap"><pre class="language-text"><code>R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51
+U98,R91,D20,R16,D67,R40,U7,R15,U6,R7</code></pre></div>= <code>410</code> steps</li>
+</ul>
+<p><em>What is the fewest combined steps the wires must take to reach an
+intersection?</em></p>
+<h4 id="examples"><a class="doc-anchor" href="#examples">§</a>Examples</h4>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_2};
+<span class="kw">const </span>EX1INPUT: <span class="kw-2">&amp;</span>str =
+  <span class="string">"R8,U5,L5,D3\n\
+   U7,R6,D4,L4"</span>;
+<span class="macro">assert_eq!</span>(solve_part_2(<span class="kw-2">&amp;mut </span>input_generator(EX1INPUT)), <span class="number">30</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>EX2INPUT: <span class="kw-2">&amp;</span>str =
+  <span class="string">"R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
+   U62,R66,U55,R34,D71,R55,D58,R83"</span>;
+<span class="macro">assert_eq!</span>(solve_part_2(<span class="kw-2">&amp;mut </span>input_generator(EX2INPUT)), <span class="number">610</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>EX3INPUT: <span class="kw-2">&amp;</span>str =
+  <span class="string">"R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
+   U98,R91,D20,R16,D67,R40,U7,R15,U6,R7"</span>;
+<span class="macro">assert_eq!</span>(solve_part_2(<span class="kw-2">&amp;mut </span>input_generator(EX3INPUT)), <span class="number">410</span>);</code></pre></div><h4 id="solution"><a class="doc-anchor" href="#solution">§</a>Solution</h4>
+<p>⚠️ SPOILER ALERT ⚠️</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>codetrotter_aoc_solutions::aoc_2019::day_03::{INPUT, input_generator, solve_part_2};
+<span class="macro">assert_eq!</span>(solve_part_2(<span class="kw-2">&amp;mut </span>input_generator(INPUT)), <span class="number">25676</span>);</code></pre></div></div></details></section></div></main></body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Day 9: Sensor Boost"><title>solve_part_1 in codetrotter_aoc_solutions::aoc_2019::day_09 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="codetrotter_aoc_solutions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0 (b940084d7 2026-09-28)" data-channel="1.99.0" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">solve_part_1</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../codetrotter_aoc_solutions/index.html">codetrotter_<wbr>aoc_<wbr>solutions</a><span class="version">0.9.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">solve_<wbr>part_<wbr>1</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#day-9-sensor-boost" title="Day 9: Sensor Boost">Day 9: Sensor Boost</a></li><li><a href="#examples" title="Examples">Examples</a></li><li><a href="#solution" title="Solution">Solution</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In codetrotter_<wbr>aoc_<wbr>solutions::<wbr>aoc_<wbr>2019::<wbr>day_<wbr>09</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">codetrotter_aoc_solutions</a>::<wbr><a href="../index.html">aoc_2019</a>::<wbr><a href="index.html">day_09</a></div><h1>Function <span class="fn">solve_<wbr>part_<wbr>1</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/codetrotter_aoc_solutions/aoc_2019/day_09.rs.html#135-139">Source</a> </span></div><pre class="rust item-decl"><code>pub fn solve_part_1(program_image: &amp;<a class="type" href="type.Memory.html" title="type codetrotter_aoc_solutions::aoc_2019::day_09::Memory">Memory</a>) -&gt; <a class="type" href="type.Intcode.html" title="type codetrotter_aoc_solutions::aoc_2019::day_09::Intcode">Intcode</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h4 id="day-9-sensor-boost"><a class="doc-anchor" href="#day-9-sensor-boost">§</a>Day 9: Sensor Boost</h4>
+<p><a href="https://adventofcode.com/2019/day/9">https://adventofcode.com/2019/day/9</a></p>
+<p>You’ve just said goodbye to the rebooted rover and left Mars when you
+receive a faint distress signal coming from the asteroid belt.  It must be
+the Ceres monitoring station!</p>
+<p>In order to lock on to the signal, you’ll need to boost your sensors. The
+Elves send up the latest <em>BOOST</em> program - Basic Operation Of System Test.</p>
+<p>While BOOST (your puzzle input) is capable of boosting your sensors, for
+tenuous safety reasons, it refuses to do so until the computer it runs on
+passes some checks to demonstrate it is a <em>complete Intcode computer</em>.</p>
+<p><a href="https://adventofcode.com/2019/day/5">Your existing Intcode computer</a> is missing one key feature: it needs support
+for parameters in <em>relative mode</em>.</p>
+<p>Parameters in mode <code>2</code>, <em>relative mode</em>, behave very similarly to parameters in
+<em>position mode</em>: the parameter is interpreted as a position.  Like position
+mode, parameters in relative mode can be read from or written to.</p>
+<p>The important difference is that relative mode parameters don’t count from
+address <code>0</code>.  Instead, they count from a value called the <em>relative base</em>. The
+<em>relative base</em> starts at <code>0</code>.</p>
+<p>The address a relative mode parameter refers to is itself <em>plus</em> the current
+<em>relative base</em>. When the relative base is <code>0</code>, relative mode parameters and
+position mode parameters with the same value refer to the same address.</p>
+<p>For example, given a relative base of <code>50</code>, a relative mode parameter of <code>-7</code>
+refers to memory address <code>50 + -7 = 43</code>.</p>
+<p>The relative base is modified with the <em>relative base offset</em> instruction:</p>
+<ul>
+<li>Opcode <code>9</code> <em>adjusts the relative base</em> by the value of its only parameter.
+The relative base increases (or decreases, if the value is negative)
+by the value of the parameter.</li>
+</ul>
+<p>For example, if the relative base is <code>2000</code>, then after the instruction
+<code>109,19</code>, the relative base would be <code>2019</code>. If the next instruction were
+<code>204,-34</code>, then the value at address <code>1985</code> would be output.</p>
+<p>Your Intcode computer will also need a few other capabilities:</p>
+<ul>
+<li>The computer’s available memory should be much larger than the initial
+program. Memory beyond the initial program starts with the value <code>0</code> and
+can be read or written like any other memory. (It is invalid to try to
+access memory at a negative address, though.)</li>
+<li>The computer should have support for large numbers. Some instructions
+near the beginning of the BOOST program will verify this capability.</li>
+</ul>
+<p>Here are some example programs that use these features:</p>
+<ul>
+<li><code>109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99</code> takes no
+input and produces a <a href="https://en.wikipedia.org/wiki/Quine_(computing)">copy of itself</a> as output.</li>
+<li><code>1102,34915192,34915192,7,4,7,99,0</code> should output a 16-digit number.</li>
+<li><code>104,1125899906842624,99</code> should output the large number in the middle.</li>
+</ul>
+<p>The BOOST program will ask for a single input; run it in test mode by
+providing it the value <code>1</code>. It will perform a series of checks on each
+opcode, output any opcodes (and the associated parameter modes) that seem
+to be functioning incorrectly, and finally output a BOOST keycode.</p>
+<p>Once your Intcode computer is fully functional, the BOOST program should
+report no malfunctioning opcodes when run in test mode; it should only
+output a single value, the BOOST keycode. <em>What BOOST keycode does it
+produce?</em></p>
+<h4 id="examples"><a class="doc-anchor" href="#examples">§</a>Examples</h4>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
+<span class="kw">const </span>EX1PROG: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str = <span class="string">"109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99"</span>;
+<span class="macro">assert_eq!</span>(run_single_program_with_predefined_inputs(<span class="kw-2">&amp;</span>input_generator(EX1PROG), <span class="kw-2">&amp;</span>[]),
+  <span class="macro">vec!</span>[<span class="number">109</span>,<span class="number">1</span>,<span class="number">204</span>,-<span class="number">1</span>,<span class="number">1001</span>,<span class="number">100</span>,<span class="number">1</span>,<span class="number">100</span>,<span class="number">1008</span>,<span class="number">100</span>,<span class="number">16</span>,<span class="number">101</span>,<span class="number">1006</span>,<span class="number">101</span>,<span class="number">0</span>,<span class="number">99</span>]);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>EX2PROG: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str = <span class="string">"1102,34915192,34915192,7,4,7,99,0"</span>;
+<span class="kw">let </span>number_str = run_single_program_with_predefined_inputs(<span class="kw-2">&amp;</span>input_generator(EX2PROG), <span class="kw-2">&amp;</span>[])[<span class="number">0</span>].to_string();
+<span class="macro">assert_eq!</span>(number_str.len(), <span class="number">16</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>EX3PROG: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str = <span class="string">"104,1125899906842624,99"</span>;
+<span class="macro">assert_eq!</span>(run_single_program_with_predefined_inputs(<span class="kw-2">&amp;</span>input_generator(EX3PROG), <span class="kw-2">&amp;</span>[]),
+  <span class="macro">vec!</span>[<span class="number">1125899906842624</span>]);</code></pre></div><h4 id="solution"><a class="doc-anchor" href="#solution">§</a>Solution</h4>
+<p>⚠️ SPOILER ALERT ⚠️</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_1};
+<span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(INPUT)), <span class="number">3533056970</span>);</code></pre></div></div></details></section></div></main></body></html>

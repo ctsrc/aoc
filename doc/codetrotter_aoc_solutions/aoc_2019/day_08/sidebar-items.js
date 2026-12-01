@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["IMAGE_HEIGHT","IMAGE_WIDTH","INPUT","PIXELS_PER_LAYER"],"fn":["input_generator","print_solution","solve_part_1","solve_part_2"],"struct":["FlattenedImage"],"type":["ImageData","LayerData"]};

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Day 2, Part Two"><title>solve_part_2 in codetrotter_aoc_solutions::aoc_2019::day_02 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="codetrotter_aoc_solutions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0 (b940084d7 2026-09-28)" data-channel="1.99.0" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">solve_part_2</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../codetrotter_aoc_solutions/index.html">codetrotter_<wbr>aoc_<wbr>solutions</a><span class="version">0.9.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">solve_<wbr>part_<wbr>2</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#day-2-part-two" title="Day 2, Part Two">Day 2, Part Two</a></li><li><a href="#solution" title="Solution">Solution</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In codetrotter_<wbr>aoc_<wbr>solutions::<wbr>aoc_<wbr>2019::<wbr>day_<wbr>02</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">codetrotter_aoc_solutions</a>::<wbr><a href="../index.html">aoc_2019</a>::<wbr><a href="index.html">day_02</a></div><h1>Function <span class="fn">solve_<wbr>part_<wbr>2</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/codetrotter_aoc_solutions/aoc_2019/day_02.rs.html#257-282">Source</a> </span></div><pre class="rust item-decl"><code>pub fn solve_part_2(input_program: &amp;mut [<a class="type" href="type.Intcode.html" title="type codetrotter_aoc_solutions::aoc_2019::day_02::Intcode">Intcode</a>]) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.99.0/std/primitive.u16.html">u16</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h4 id="day-2-part-two"><a class="doc-anchor" href="#day-2-part-two">§</a>Day 2, Part Two</h4>
+<p><a href="https://adventofcode.com/2019/day/2#part2">https://adventofcode.com/2019/day/2#part2</a></p>
+<p>“Good, the new computer seems to be working correctly!  <em>Keep it nearby</em>
+during this mission - you’ll probably use it again. Real Intcode
+computers support many more features than your new one, but we’ll let you
+know what they are as you need them.”</p>
+<p>“However, your current priority should be to complete your gravity assist
+around the Moon. For this mission to succeed, we should settle on some
+terminology for the parts you’ve already built.”</p>
+<p>Intcode programs are given as a list of integers; these values are used
+as the initial state for the computer’s <em>memory</em>. When you run an Intcode
+program, make sure to start by initializing memory to the program’s
+values. A position in memory is called an <em>address</em> (for example, the first
+value in memory is at “address 0”).</p>
+<p>Opcodes (like <code>1</code>, <code>2</code>, or <code>99</code>) mark the beginning of an <em>instruction</em>.  The
+values used immediately after an opcode, if any, are called the
+instruction’s <em>parameters</em>.  For example, in the instruction <code>1,2,3,4</code>, <code>1</code> is
+the opcode; <code>2</code>, <code>3</code>, and <code>4</code> are the parameters. The instruction <code>99</code> contains
+only an opcode and has no parameters.</p>
+<p>The address of the current instruction is called the <em>instruction pointer</em>;
+it starts at <code>0</code>.  After an instruction finishes, the instruction pointer
+increases by <em>the number of values in the instruction</em>; until you add more
+instructions to the computer, this is always <code>4</code> (<code>1</code> opcode + <code>3</code> parameters)
+for the add and multiply instructions. (The halt instruction would
+increase the instruction pointer by <code>1</code>, but it halts the program instead.)</p>
+<p>“With terminology out of the way, we’re ready to proceed. To complete the
+gravity assist, you need to <em>determine what pair of inputs produces the
+output <code>19690720</code></em>.”</p>
+<p>The inputs should still be provided to the program by replacing the
+values at addresses <code>1</code> and <code>2</code>, just like before.  In this program, the value
+placed in address <code>1</code> is called the <em>noun</em>, and the value placed in address <code>2</code>
+is called the <em>verb</em>.   Each of the two input values will be between <code>0</code> and <code>99</code>,
+inclusive.</p>
+<p>Once the program has halted, its output is available at address <code>0</code>, also
+just like before. Each time you try a pair of inputs, make sure you first
+<em>reset the computer’s memory to the values in the program</em> (your puzzle
+input) - in other words, don’t reuse memory from a previous attempt.</p>
+<p>Find the input <em>noun</em> and <em>verb</em> that cause the program to produce the output
+<code>19690720</code>. <em>What is <code>100 * noun + verb</code>?</em> (For example, if <code>noun=12</code> and <code>verb=2</code>,
+the answer would be <code>1202</code>.)</p>
+<h4 id="solution"><a class="doc-anchor" href="#solution">§</a>Solution</h4>
+<p>⚠️ SPOILER ALERT ⚠️</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_2};
+<span class="macro">assert_eq!</span>(solve_part_2(<span class="kw-2">&amp;mut </span>input_generator(INPUT)), <span class="number">7195</span>);</code></pre></div></div></details></section></div></main></body></html>
