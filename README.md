@@ -1,28 +1,36 @@
-# Advent of Code 2019 Solutions
+# Advent of Code Solutions
 
 [![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_2019_solutions.svg)](https://crates.io/crates/codetrotter_aoc_2019_solutions)
 
-My solutions for [Advent of Code 2019](https://adventofcode.com/2019/).
+My solutions for [Advent of Code](https://adventofcode.com/).
 You'll need the Rust toolchain to build from source – get it from
 the official site at https://rustup.rs. I am currently using
-Rust stable version 1.40.0 (cargo 1.40.0 bc8e4c8be 2019-11-22 +
-rustc 1.40.0 73528e339 2019-12-16).
+Rust stable version 1.99.0 (cargo 1.99.0 (5f94df478 2026-08-27) +
+rustc 1.99.0 (b940084d7 2026-09-28)).
 
-See also: [AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Converter](https://github.com/ctsrc/puzzle-desc-md).
+See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converter](https://github.com/ctsrc/puzzle-desc-md).
 
 ## Solved puzzles
 
-| Day | Puzzle name | Part 1 in Rust | Part 2 in Rust | Part 1 in Intcode | Part 2 in Intcode |
-|-----|-------------|----------------|----------------|-------------------|-------------------|
-|   1 | [The Tyranny of the Rocket Equation][1] | [Solved][D01P1] ⭐️ | [Solved][D01P2] ⭐️ | Pending | Pending |
-|   2 | [1202 Program Alarm][2]                 | [Solved][D02P1] ⭐️ | [Solved][D02P2] ⭐️ | Pending | Pending |
-|   3 | [Crossed Wires][3]                      | [Solved][D03P1] ⭐️ | [Solved][D03P2] ⭐️ | Pending | Pending |
-|   4 | [Secure Container][4]                   | [Solved][D04P1] ⭐️ | [Solved][D04P2] ⭐️ | Pending | Pending |
-|   5 | [Sunny with a Chance of Asteroids][5]   | [Solved][D05P1] ⭐️ | [Solved][D05P2] ⭐️ | Pending | Pending |
-|   6 | [Universal Orbit Map][6]                | [Solved][D06P1] ⭐️ | [Solved][D06P2] ⭐️ | Pending | Pending |
-|   7 | [Amplification Circuit][7]              | [Solved][D07P1] ⭐️ | [Solved][D07P2] ⭐️ | Pending | Pending |
-|   8 | [Space Image Format][8]                 | [Solved][D08P1] ⭐️ | [Solved][D08P2] ⭐️ | Pending | Pending |
-|   9 | [Sensor Boost][9]                       | [Solved][D09P1] ⭐️ | [Solved][D09P2] ⭐️ | Pending | Pending |
+### 2026
+
+| Day | Puzzle name           | Part 1 in Rust | Part 2 in Rust |
+|-----|-----------------------|----------------|----------------|
+|   1 | [Dusty Shed][2026D01] | Pending        | Pending        |
+
+### 2019
+
+| Day | Puzzle name                                   | Part 1 in Rust         | Part 2 in Rust         | Part 1 in Intcode | Part 2 in Intcode |
+|-----|-----------------------------------------------|------------------------|------------------------|-------------------|-------------------|
+|   1 | [The Tyranny of the Rocket Equation][2019D01] | [Solved][2019D01P1] ⭐️ | [Solved][2019D01P2] ⭐️ | Pending           | Pending           |
+|   2 | [1202 Program Alarm][2019D02]                 | [Solved][2019D02P1] ⭐️ | [Solved][2019D02P2] ⭐️ | Pending           | Pending           |
+|   3 | [Crossed Wires][2019D03]                      | [Solved][2019D03P1] ⭐️ | [Solved][2019D03P2] ⭐️ | Pending           | Pending           |
+|   4 | [Secure Container][2019D04]                   | [Solved][2019D04P1] ⭐️ | [Solved][2019D04P2] ⭐️ | Pending           | Pending           |
+|   5 | [Sunny with a Chance of Asteroids][2019D05]   | [Solved][2019D05P1] ⭐️ | [Solved][2019D05P2] ⭐️ | Pending           | Pending           |
+|   6 | [Universal Orbit Map][2019D06]                | [Solved][2019D06P1] ⭐️ | [Solved][2019D06P2] ⭐️ | Pending           | Pending           |
+|   7 | [Amplification Circuit][2019D07]              | [Solved][2019D07P1] ⭐️ | [Solved][2019D07P2] ⭐️ | Pending           | Pending           |
+|   8 | [Space Image Format][2019D08]                 | [Solved][2019D08P1] ⭐️ | [Solved][2019D08P2] ⭐️ | Pending           | Pending           |
+|   9 | [Sensor Boost][2019D09]                       | [Solved][2019D09P1] ⭐️ | [Solved][2019D09P2] ⭐️ | Pending           | Pending           |
 |  10 | | Pending | Pending | Pending | Pending |
 |  11 | | Pending | Pending | Pending | Pending |
 |  12 | | Pending | Pending | Pending | Pending |
@@ -43,7 +51,7 @@ See also: [AoC'19 Puzzle Description HTML `<article>` Fragment to Markdown Conve
 ## Docs
 
 ```bash
-cargo doc --lib --no-deps --release --target-dir ../aoc-2019-docs/ --open
+cargo doc --lib --no-deps --release --target-dir ../aoc-docs/ --open
 ```
 
 https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/
@@ -107,30 +115,30 @@ and day 2 part 2 along with both parts of day 1.
 cargo run -- days 3.1 2.2 1
 ```
 
-[1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/
-[2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/
-[3]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/
-[4]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/
-[5]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/
-[6]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/
-[7]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/
-[8]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/
-[9]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/
-[D01P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_1.html
-[D01P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_2.html
-[D02P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_1.html
-[D02P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_2.html
-[D03P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_1.html
-[D03P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_2.html
-[D04P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_1.html
-[D04P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_2.html
-[D05P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_1.html
-[D05P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_2.html
-[D06P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_1.html
-[D06P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_2.html
-[D07P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_1.html
-[D07P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_2.html
-[D08P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_1.html
-[D08P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_2.html
-[D09P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_1.html
-[D09P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_2.html
+[2019D01]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/
+[2019D02]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/
+[2019D03]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/
+[2019D04]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/
+[2019D05]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/
+[2019D06]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/
+[2019D07]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/
+[2019D08]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/
+[2019D09]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/
+[2019D01P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_1.html
+[2019D01P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_01/fn.solve_part_2.html
+[2019D02P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_1.html
+[2019D02P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_02/fn.solve_part_2.html
+[2019D03P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_1.html
+[2019D03P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_03/fn.solve_part_2.html
+[2019D04P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_1.html
+[2019D04P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_04/fn.solve_part_2.html
+[2019D05P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_1.html
+[2019D05P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_05/fn.solve_part_2.html
+[2019D06P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_1.html
+[2019D06P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_06/fn.solve_part_2.html
+[2019D07P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_1.html
+[2019D07P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_07/fn.solve_part_2.html
+[2019D08P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_1.html
+[2019D08P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_08/fn.solve_part_2.html
+[2019D09P1]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_1.html
+[2019D09P2]: https://ctsrc.github.io/aoc-2019/doc/codetrotter_aoc_2019_solutions/day_09/fn.solve_part_2.html
