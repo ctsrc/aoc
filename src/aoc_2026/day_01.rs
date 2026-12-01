@@ -13,6 +13,7 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
+use std::collections::HashMap;
 
 solution_printer!(
     1,
@@ -118,13 +119,20 @@ pub const INPUT: &str = include_str!("../../input/2026/day1.txt");
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 136963232);
 /// ```
-pub fn solve_part_1<T>(_input_ids: &mut T) -> IdMul
+pub fn solve_part_1<T>(input_ids: &mut T) -> IdMul
 where
     T: Iterator<Item = Id>,
 {
-    unimplemented!()
+    let mut counts: HashMap<Id, usize> = HashMap::new();
+    for input_id in input_ids {
+        counts.entry(input_id).and_modify(|v| *v += 1).or_insert(1);
+    }
+    let mut counts: Vec<_> = counts.iter().collect();
+    counts.sort_by(|a, b| a.1.cmp(b.1));
+    //eprintln!("{:?}", counts);
+    counts.into_iter().rev().take(3).fold(1, |acc, x| acc * x.0)
 }
 
 pub type Id = i64;

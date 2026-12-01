@@ -14,9 +14,9 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 
 ### 2026
 
-| Day | Puzzle name           | Part 1 in Rust | Part 2 in Rust |
-|-----|-----------------------|----------------|----------------|
-|   1 | [Dusty Shed][2026D01] | Pending        | Pending        |
+| Day | Puzzle name           | Part 1 in Rust         | Part 2 in Rust |
+|-----|-----------------------|------------------------|----------------|
+|   1 | [Dusty Shed][2026D01] | [Solved][2026D01P1] ⭐ | Pending        |
 
 ### 2019
 
@@ -116,6 +116,8 @@ cargo run -- days 3.1 2.2 1
 ```
 
 [2026D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/
+
+[2026D01P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/fn.solve_part_1.html
 
 [2019D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/
 [2019D02]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_02/
