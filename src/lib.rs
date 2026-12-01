@@ -65,44 +65,18 @@ macro_rules! debug_log {
     };
 }
 
-pub mod day_01;
-pub mod day_02;
-pub mod day_03;
-pub mod day_04;
-pub mod day_05;
-pub mod day_06;
-pub mod day_07;
-pub mod day_08;
-pub mod day_09;
-/*
-pub mod day_10;
-pub mod day_11;
-pub mod day_12;
-pub mod day_13;
-pub mod day_14;
-pub mod day_15;
-pub mod day_16;
-pub mod day_17;
-pub mod day_18;
-pub mod day_19;
-pub mod day_20;
-pub mod day_21;
-pub mod day_22;
-pub mod day_23;
-pub mod day_24;
-pub mod day_25;
-*/
+pub mod aoc_2019;
 
 pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] = &[
-    day_01::print_solution,
-    day_02::print_solution,
-    day_03::print_solution,
-    day_04::print_solution,
-    day_05::print_solution,
-    day_06::print_solution,
-    day_07::print_solution,
-    day_08::print_solution,
-    day_09::print_solution,
+    aoc_2019::day_01::print_solution,
+    aoc_2019::day_02::print_solution,
+    aoc_2019::day_03::print_solution,
+    aoc_2019::day_04::print_solution,
+    aoc_2019::day_05::print_solution,
+    aoc_2019::day_06::print_solution,
+    aoc_2019::day_07::print_solution,
+    aoc_2019::day_08::print_solution,
+    aoc_2019::day_09::print_solution,
 ];
 
 #[derive(PartialEq)]

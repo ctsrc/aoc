@@ -30,7 +30,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../input/2019/day9.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
 
 /// ### Day 9: Sensor Boost
 ///
@@ -104,21 +104,21 @@ pub const INPUT: &str = include_str!("../input/2019/day9.txt");
 /// ### Examples
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// use codetrotter_aoc_2019_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
 /// const EX1PROG: &'static str = "109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99";
 /// assert_eq!(run_single_program_with_predefined_inputs(&input_generator(EX1PROG), &[]),
 ///   vec![109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_2019_solutions::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_2019_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
 /// const EX2PROG: &'static str = "1102,34915192,34915192,7,4,7,99,0";
 /// let number_str = run_single_program_with_predefined_inputs(&input_generator(EX2PROG), &[])[0].to_string();
 /// assert_eq!(number_str.len(), 16);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_2019_solutions::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_2019_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
 /// const EX3PROG: &'static str = "104,1125899906842624,99";
 /// assert_eq!(run_single_program_with_predefined_inputs(&input_generator(EX3PROG), &[]),
 ///   vec![1125899906842624]);
@@ -129,7 +129,7 @@ pub const INPUT: &str = include_str!("../input/2019/day9.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3533056970);
 /// ```
 pub fn solve_part_1(program_image: &Memory) -> Intcode {
@@ -503,7 +503,7 @@ pub fn run_intcode_computer_emulator_thread(
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_09::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_2019_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), 72852);
 /// ```
 pub fn solve_part_2(program_image: &Memory) -> Intcode {

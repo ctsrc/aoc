@@ -23,7 +23,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../input/2019/day8.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day8.txt");
 
 /// ### Day 8: Space Image Format
 ///
@@ -76,7 +76,7 @@ pub const INPUT: &str = include_str!("../input/2019/day8.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_2019_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
 /// ```
 pub fn solve_part_1(input_image_data: &ImageData) -> usize {
@@ -198,7 +198,7 @@ pub fn input_generator(image_str: &str) -> ImageData {
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
+/// use codetrotter_aoc_2019_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
 /// let flattened = FlattenedImage
 /// {
 ///   flattened:
