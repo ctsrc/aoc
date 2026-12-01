@@ -127,7 +127,10 @@ where
 {
     let mut counts: HashMap<Id, usize> = HashMap::new();
     for input_id in input_ids {
-        counts.entry(input_id).and_modify(|v| *v += 1).or_insert(1);
+        counts
+            .entry(input_id)
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
     }
     let mut counts: Vec<_> = counts.iter().collect();
     counts.sort_by(|a, b| a.1.cmp(b.1));
@@ -182,7 +185,10 @@ where
 {
     let mut counts: HashMap<Id, usize> = HashMap::new();
     for input_id in input_ids {
-        counts.entry(input_id).and_modify(|v| *v += 1).or_insert(1);
+        counts
+            .entry(input_id)
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
     }
     let mut counts: Vec<_> = counts.iter().collect();
     counts.sort_by(|a, b| a.1.cmp(b.1));
