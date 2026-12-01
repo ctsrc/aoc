@@ -14,11 +14,11 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-//! ## Advent of Code 2019 Solutions
+//! ## Advent of Code Solutions
 //!
-//! My solutions for [Advent of Code 2019](https://adventofcode.com/2019/) in Rust.
+//! My solutions for [Advent of Code](https://adventofcode.com/) in Rust.
 //!
-//! Source on GitHub: [https://github.com/ctsrc/aoc-2019](https://github.com/ctsrc/aoc-2019)
+//! Source on GitHub: <https://github.com/ctsrc/aoc>
 
 macro_rules! solution_printer {
     ($day_n: expr_2021, $printer_name: ident, $input_generator: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) => {
@@ -66,8 +66,10 @@ macro_rules! debug_log {
 }
 
 pub mod aoc_2019;
+pub mod aoc_2026;
 
 pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] = &[
+    // 2019
     aoc_2019::day_01::print_solution,
     aoc_2019::day_02::print_solution,
     aoc_2019::day_03::print_solution,
@@ -77,6 +79,8 @@ pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] = &[
     aoc_2019::day_07::print_solution,
     aoc_2019::day_08::print_solution,
     aoc_2019::day_09::print_solution,
+    // 2026
+    aoc_2026::day_01::print_solution,
 ];
 
 #[derive(PartialEq)]

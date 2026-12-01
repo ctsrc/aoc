@@ -115,6 +115,8 @@ and day 2 part 2 along with both parts of day 1.
 cargo run -- days 3.1 2.2 1
 ```
 
+[2026D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/
+
 [2019D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/
 [2019D02]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_02/
 [2019D03]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_03/
@@ -124,6 +126,7 @@ cargo run -- days 3.1 2.2 1
 [2019D07]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_07/
 [2019D08]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_08/
 [2019D09]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_09/
+
 [2019D01P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/fn.solve_part_1.html
 [2019D01P2]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/fn.solve_part_2.html
 [2019D02P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_02/fn.solve_part_1.html
