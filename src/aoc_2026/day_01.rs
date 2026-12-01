@@ -174,7 +174,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 482478000);
 /// ```
 pub fn solve_part_2<T>(input_ids: &mut T) -> IdMul
 where
