@@ -1,6 +1,6 @@
 # Advent of Code Solutions
 
-[![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_2019_solutions.svg)](https://crates.io/crates/codetrotter_aoc_2019_solutions)
+[![Crates.io](https://img.shields.io/crates/v/codetrotter_aoc_solutions.svg)](https://crates.io/crates/codetrotter_aoc_solutions)
 
 My solutions for [Advent of Code](https://adventofcode.com/).
 You'll need the Rust toolchain to build from source – get it from
