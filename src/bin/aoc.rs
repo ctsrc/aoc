@@ -21,7 +21,7 @@ use clap::App;
 use codetrotter_aoc_2019_solutions::{Part, AOC_SOLUTION_PRINTERS};
 
 fn main() -> std::io::Result<()> {
-    let yaml = load_yaml!("aoc-2019-cli.yaml");
+    let yaml = load_yaml!("aoc-cli.yaml");
     let args = App::from_yaml(yaml).version(crate_version!()).get_matches();
 
     if let Some(days_sub) = args.subcommand_matches("days") {
