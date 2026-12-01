@@ -18,7 +18,7 @@ use clap::crate_version;
 use clap::load_yaml;
 use clap::App;
 
-use codetrotter_aoc_2019_solutions::{Part, AOC_SOLUTION_PRINTERS};
+use codetrotter_aoc_solutions::{Part, AOC_SOLUTION_PRINTERS};
 
 fn main() -> std::io::Result<()> {
     let yaml = load_yaml!("aoc-cli.yaml");

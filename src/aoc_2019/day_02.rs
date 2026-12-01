@@ -127,22 +127,22 @@ pub const INPUT: &str = include_str!("../../input/2019/day2.txt");
 /// ### Examples
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
+/// use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
 /// assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")), &[2,0,0,0,99]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
 /// assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")), &[2,3,0,6,99]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
 /// assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")), &[2,4,4,5,99,9801]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
 /// assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99")), &[30,1,1,4,2,5,6,0,99]);
 /// ```
 ///
@@ -151,7 +151,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day2.txt");
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_1};
+/// use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
 /// ```
 pub fn solve_part_1(input_program: &mut [Intcode]) -> Intcode {
@@ -251,7 +251,7 @@ pub fn run_intcode_program(program: &mut [Intcode]) -> &[Intcode] {
 /// ⚠️ SPOILER ALERT ⚠️
 ///
 /// ```
-/// use codetrotter_aoc_2019_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_2};
+/// use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
 /// ```
 pub fn solve_part_2(input_program: &mut [Intcode]) -> u16 {

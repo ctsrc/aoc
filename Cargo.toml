@@ -1,10 +1,10 @@
 [package]
-name = "codetrotter_aoc_2019_solutions"
+name = "codetrotter_aoc_solutions"
 publish = true
 description = "Advent of Code Solutions"
 license = "ISC"
 readme = "README.md"
-repository = "https://github.com/ctsrc/aoc-2019"
+repository = "https://github.com/ctsrc/aoc"
 version = "0.9.0"
 authors = ["Erik Nordstrøm <erik@nordstroem.no>"]
 keywords = ["aoc", "advent-of-code", "intcode", "programming-puzzles"]
