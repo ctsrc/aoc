@@ -21,7 +21,7 @@
 //! Source on GitHub: [https://github.com/ctsrc/aoc-2019](https://github.com/ctsrc/aoc-2019)
 
 macro_rules! solution_printer {
-    ($day_n: expr, $printer_name: ident, $input_generator: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) => {
+    ($day_n: expr_2021, $printer_name: ident, $input_generator: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) => {
         use std::io::Write;
         pub fn $printer_name(part: crate::Part) -> std::io::Result<()> {
             if part == crate::Part::Both {
@@ -58,7 +58,7 @@ macro_rules! solution_printer {
 
 #[macro_export]
 macro_rules! debug_log {
-    ($log_entry: expr) => {
+    ($log_entry: expr_2021) => {
         let ts = Utc::now();
         let stdout = std::io::stdout();
         writeln!(stdout.lock(), "{} -- {}", ts, $log_entry)
