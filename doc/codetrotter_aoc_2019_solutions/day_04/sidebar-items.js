@@ -1,1 +1,0 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 4: Secure Container"],["solve_part_2","Day 4, Part Two"]],"struct":[["DigitsNeverDecreasingRange",""]]});

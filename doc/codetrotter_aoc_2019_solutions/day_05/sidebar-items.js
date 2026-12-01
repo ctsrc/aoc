@@ -1,1 +1,0 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["run_intcode_program",""],["solve_part_1","Day 5: Sunny with a Chance of Asteroids"],["solve_part_2","Day 5, Part Two"]],"struct":[["EmulationFinished",""]],"type":[["InputsPortA",""],["Intcode",""],["Memory",""],["OutputsPortB",""]]});

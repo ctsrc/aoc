@@ -1,1 +1,0 @@
-initSidebarItems({"constant":[["AOC_SOLUTION_PRINTERS",""]],"enum":[["Part",""]],"macro":[["debug_log",""]],"mod":[["day_01",""],["day_02",""],["day_03",""],["day_04",""],["day_05",""],["day_06",""],["day_07",""],["day_08",""],["day_09",""]]});

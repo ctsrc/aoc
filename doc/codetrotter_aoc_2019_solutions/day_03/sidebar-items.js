@@ -1,1 +1,0 @@
-initSidebarItems({"constant":[["INPUT",""]],"enum":[["Direction",""],["Orientation",""]],"fn":[["input_generator",""],["print_solution",""],["solve_part_1","Day 3: Crossed Wires"],["solve_part_2","Day 3, Part Two"]],"struct":[["WireSegment",""]]});

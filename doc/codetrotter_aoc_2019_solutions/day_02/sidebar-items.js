@@ -1,1 +1,0 @@
-initSidebarItems({"constant":[["INPUT",""]],"fn":[["input_generator",""],["print_solution",""],["run_intcode_program",""],["solve_part_1","Day 2: 1202 Program Alarm"],["solve_part_2","Day 2, Part Two"]],"type":[["Intcode",""]]});
