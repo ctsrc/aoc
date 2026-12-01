@@ -195,7 +195,7 @@ impl<T: Copy> std::iter::Iterator for PermutationsIterator<T> {
 
         while self.i < NUM_ELEMS_IN_A_PERMUTATION {
             if self.c[self.i] < self.i {
-                if self.i % 2 == 0 {
+                if self.i.is_multiple_of(2) {
                     self.next_permutation.swap(0, self.i);
                 } else {
                     self.next_permutation.swap(self.c[self.i], self.i);

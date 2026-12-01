@@ -182,7 +182,7 @@ where
     orbits
 }
 
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair> {
+pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'static>> {
     input.lines().map(|orbit_pair_str| {
         let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(')').unwrap());
         let orbiter = &remain[1..];

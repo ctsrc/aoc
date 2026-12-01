@@ -35,7 +35,7 @@ fn main() -> std::io::Result<()> {
             };
 
             if day <= AOC_SOLUTION_PRINTERS.len() {
-                AOC_SOLUTION_PRINTERS[(day - 1) as usize](part)?;
+                AOC_SOLUTION_PRINTERS[day - 1](part)?;
             } else {
                 panic!("Day {} - Not implemented!", day);
             }
