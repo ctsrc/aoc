@@ -14,11 +14,11 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+use clap::App;
 use clap::crate_version;
 use clap::load_yaml;
-use clap::App;
 
-use codetrotter_aoc_solutions::{Part, AOC_SOLUTION_PRINTERS};
+use codetrotter_aoc_solutions::{AOC_SOLUTION_PRINTERS, Part};
 
 fn main() -> std::io::Result<()> {
     let yaml = load_yaml!("aoc-cli.yaml");
