@@ -72,7 +72,7 @@ dependencies = [
 
 [[package]]
 name = "codetrotter_aoc_solutions"
-version = "0.11.2"
+version = "0.11.3"
 dependencies = [
  "chrono",
  "clap",
