@@ -385,7 +385,7 @@ pub fn run_intcode_computer_emulator_thread(
             let input_param_2 = match input_param_2 {
                 None => None,
                 Some(ip2_value) => {
-                    let ip2m = ParamMode::try_from(param_modes % 20).unwrap(); // Mode of input parameter 2
+                    let ip2m = ParamMode::try_from(param_modes % 10).unwrap(); // Mode of input parameter 2
                     param_modes /= 10;
                     //debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
                     match ip2m {
