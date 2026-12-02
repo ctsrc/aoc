@@ -285,8 +285,61 @@ where
             .and_modify(|count| *count += 1)
             .or_insert(1);
     }
-    let counts: Vec<_> = counts.iter().collect();
-    eprintln!("{:?}", counts);
 
-    unimplemented!()
+    let red_count = *counts.entry(Color::Red).or_default();
+    let red_distance = red_count * 6; // 6 steps for each repetition of same color
+
+    // The rest of this is so silly and ugly, lol. I'm sorry, ok? 😅..
+
+    let violet_count = *counts.entry(Color::Violet).or_default();
+    let violet_distance;
+    if violet_count > 0 {
+        // If preceded by red, the distance to the first violet is 5.
+        // After that it's 6 steps for each repetition of same color.
+        if red_count > 0 {
+            violet_distance = 5 + (violet_count - 1) * 6;
+        }
+        // otherwise, violet is the first color. But the distance
+        // from starting position which is always red is still the same.
+        else {
+            violet_distance = 5 + (violet_count - 1) * 6; // Yes, I know it's the same line as above. Bear with me.
+        }
+    } else {
+        violet_distance = 0;
+    }
+
+    let blue_count = *counts.entry(Color::Blue).or_default();
+    // It gets worse. hahaha. I know this looks bad, ok? 🤪
+    // Let me make something better later. At least some kind of actual table or something.
+    let blue_distance;
+    if blue_count > 0 {
+        // If preceded by violet, the distance to the first blue is 5.
+        if violet_count > 0 {
+            blue_distance = 5 + (blue_count - 1) * 6;
+        } else {
+            // Preceded by red. Distance from red to blue is 4.
+            blue_distance = 4 + (blue_count - 1) * 6;
+        }
+    } else {
+        blue_distance = 0;
+    }
+
+    // And it goes on and on like that with more and more hardcoded ugliness.
+    // Look I already said I'm sorry :P
+
+    let green_count = counts.entry(Color::Green).or_default();
+    let green_distance = 0; // todo
+    let yellow_count = counts.entry(Color::Yellow).or_default();
+    let yellow_distance = 0; // todo
+    let orange_count = counts.entry(Color::Orange).or_default();
+    let orange_distance = 0; // todo
+
+    let sum_distance = red_distance
+        + violet_distance
+        + blue_distance
+        + green_distance
+        + yellow_distance
+        + orange_distance;
+
+    sum_distance.try_into().unwrap()
 }
