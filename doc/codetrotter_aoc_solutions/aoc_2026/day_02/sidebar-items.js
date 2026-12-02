@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INPUT"],"enum":["Color"],"fn":["input_generator","print_solution","solve_part_1","solve_part_2"],"type":["Distance"]};
