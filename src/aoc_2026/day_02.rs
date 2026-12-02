@@ -13,6 +13,7 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
+use std::collections::HashMap;
 
 solution_printer!(
     2,
@@ -165,7 +166,7 @@ where
 }
 
 pub type Distance = i64;
-#[derive(Debug, Eq, PartialEq)]
+#[derive(Debug, Eq, PartialEq, Hash)]
 pub enum Color {
     Red,
     Orange,
@@ -270,9 +271,22 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_2<T>(_target_waypoints: &mut T) -> Distance
+pub fn solve_part_2<T>(target_waypoints: &mut T) -> Distance
 where
     T: Iterator<Item = Color>,
 {
+    // The greatest distance is ordering "rvbgyo" as we see hinted in a couple of the examples.
+
+    // Count number of occurrences of each waypoint color.
+    let mut counts: HashMap<Color, usize> = HashMap::new();
+    for target_waypoint in target_waypoints {
+        counts
+            .entry(target_waypoint)
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
+    }
+    let counts: Vec<_> = counts.iter().collect();
+    eprintln!("{:?}", counts);
+
     unimplemented!()
 }
