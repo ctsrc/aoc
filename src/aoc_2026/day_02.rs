@@ -119,16 +119,53 @@ pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3225);
 /// ```
-pub fn solve_part_1<T>(_waypoints: &mut T) -> Distance
+pub fn solve_part_1<T>(target_waypoints: &mut T) -> Distance
 where
     T: Iterator<Item = Color>,
 {
-    unimplemented!()
+    let waypoints = [
+        // Starts off with red first
+        Color::Red,
+        Color::Orange,
+        Color::Yellow,
+        Color::Green,
+        Color::Blue,
+        Color::Violet,
+    ]
+    .iter()
+    .cycle();
+
+    let mut waypoints_it = waypoints.into_iter();
+    let mut curr_waypoint = waypoints_it.next().unwrap();
+    let mut dist = 0;
+
+    for target_waypoint in target_waypoints {
+        // Skip current waypoint if we are already standing on top of the one we are looking for,
+        // prior to having moved any steps.
+        if target_waypoint == *curr_waypoint {
+            curr_waypoint = waypoints_it.next().unwrap();
+            dist += 1;
+        }
+
+        // Find the distance to said next waypoint
+        loop {
+            //eprintln!("{} {:?} {:?}", dist, target_waypoint, curr_waypoint);
+            if target_waypoint == *curr_waypoint {
+                break;
+            }
+
+            curr_waypoint = waypoints_it.next().unwrap();
+            dist += 1;
+        }
+    }
+
+    dist
 }
 
 pub type Distance = i64;
+#[derive(Debug, Eq, PartialEq)]
 pub enum Color {
     Red,
     Orange,
@@ -153,6 +190,7 @@ impl Color {
 
 pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
     input
+        .trim()
         .chars()
         .map(|color_char| Color::from_char(color_char).unwrap())
 }
@@ -174,7 +212,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
 /// ```
-pub fn solve_part_2<T>(_waypoints: &mut T) -> Distance
+pub fn solve_part_2<T>(_target_waypoints: &mut T) -> Distance
 where
     T: Iterator<Item = Color>,
 {

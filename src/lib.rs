@@ -81,6 +81,7 @@ pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] = &[
     aoc_2019::day_09::print_solution,
     // 2026
     aoc_2026::day_01::print_solution,
+    aoc_2026::day_02::print_solution,
 ];
 
 #[derive(PartialEq)]
