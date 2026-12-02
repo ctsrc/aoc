@@ -482,24 +482,18 @@ pub fn run_amplifier_feedback_loop(
     let (amp_e_input_tx, amp_e_input_rx) = (amp_d_output_tx.clone(), amp_d_output_rx);
     let probe_input_rx = amp_e_output_rx;
 
-    //debug_log!("Start probe");
     let probe_handle = thread::spawn(move || {
-        //debug_log!("Probe started");
-        let mut most_recent_probe_value;
+        let mut most_recent_probe_value = 0;
         let mut num_inputs_read_in_probe = 0;
         let mut num_outputs_written_in_probe = 0;
-        loop {
-            if let Ok(value) = probe_input_rx.try_recv() {
-                //debug_log!(format_args!("Probe read {}", value));
-                most_recent_probe_value = value;
-                num_inputs_read_in_probe += 1;
-                match probe_output_tx.send(value) {
-                    Ok(_) => num_outputs_written_in_probe += 1,
-                    Err(_) => break,
-                }
+        while let Ok(value) = probe_input_rx.recv() {
+            most_recent_probe_value = value;
+            num_inputs_read_in_probe += 1;
+            match probe_output_tx.send(value) {
+                Ok(_) => num_outputs_written_in_probe += 1,
+                Err(_) => break,
             }
         }
-        //debug_log!("Probe shutting down");
         (
             most_recent_probe_value,
             num_inputs_read_in_probe,
