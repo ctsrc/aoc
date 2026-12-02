@@ -289,116 +289,109 @@ where
     }
 
     let red_count = *counts.entry(Color::Red).or_default();
-    let red_distance = red_count * 6; // 6 steps for each repetition of same color
-
-    // The rest of this is so silly and ugly, lol. I'm sorry, ok? 😅..
+    // 6 steps from starting red to target red, and then 6 steps for each repetition of same color.
+    // let red_distance = 6 + (red_count - 1) * 6; // or more simply as on next line
+    let red_distance = red_count * 6;
 
     let violet_count = *counts.entry(Color::Violet).or_default();
-    let violet_distance;
-    if violet_count > 0 {
-        // If preceded by red, the distance to the first violet is 5.
-        // After that it's 6 steps for each repetition of same color.
-        if red_count > 0 {
-            violet_distance = 5 + (violet_count - 1) * 6;
-        }
-        // otherwise, violet is the first color. But the distance
-        // from starting position which is always red is still the same.
-        else {
-            violet_distance = 5 + (violet_count - 1) * 6; // Yes, I know it's the same line as above. Bear with me.
-        }
-    } else {
-        violet_distance = 0;
-    }
-
     let blue_count = *counts.entry(Color::Blue).or_default();
-    // It gets worse. hahaha. I know this looks bad, ok? 🤪
-    // Let me make something better later. At least some kind of actual table or something.
-    let blue_distance;
-    if blue_count > 0 {
-        // If preceded by violet, the distance to the first blue is 5.
-        if violet_count > 0 {
-            blue_distance = 5 + (blue_count - 1) * 6;
-        } else {
-            // Preceded by red. Distance from red to blue is 4.
-            blue_distance = 4 + (blue_count - 1) * 6;
-        }
-    } else {
-        blue_distance = 0;
-    }
-
-    // And it goes on and on like that with more and more hardcoded ugliness.
-    // Look I already said I'm sorry :P
-
     let green_count = *counts.entry(Color::Green).or_default();
-    let green_distance;
-    if green_count > 0 {
-        // If preceded by blue, the distance to the first green is 5.
-        if blue_count > 0 {
-            green_distance = 5 + (green_count - 1) * 6;
-        }
-        // If preceded by violet, the distance to the first green is 4.
-        else if violet_count > 0 {
-            green_distance = 4 + (green_count - 1) * 6;
-        } else {
-            // Preceded by red. Distance from red to green is 3.
-            green_distance = 3 + (green_count - 1) * 6;
-        }
-    } else {
-        green_distance = 0;
-    }
     let yellow_count = *counts.entry(Color::Yellow).or_default();
-    let yellow_distance;
-    if yellow_count > 0 {
-        // If preceded by green, the distance to the first yellow is 5.
-        if green_count > 0 {
-            yellow_distance = 5 + (yellow_count - 1) * 6;
-        }
-        // If preceded by blue, the distance to the first yellow is 4.
-        else if blue_count > 0 {
-            yellow_distance = 4 + (yellow_count - 1) * 6;
-        }
-        // If preceded by violet, the distance to the first yellow is 3.
-        else if violet_count > 0 {
-            yellow_distance = 3 + (yellow_count - 1) * 6;
-        } else {
-            // Preceded by red. Distance from red to yellow is 2.
-            yellow_distance = 2 + (yellow_count - 1) * 6;
-        }
-    } else {
-        yellow_distance = 0;
-    }
     let orange_count = *counts.entry(Color::Orange).or_default();
-    let orange_distance;
-    if orange_count > 0 {
-        // If preceded by yellow, the distance to the first orange is 5.
-        if yellow_count > 0 {
-            orange_distance = 5 + (orange_count - 1) * 6;
-        }
-        // If preceded by green, the distance to the first orange is 4.
-        else if green_count > 0 {
-            orange_distance = 4 + (orange_count - 1) * 6;
-        }
-        // If preceded by blue, the distance to the first orange is 3.
-        else if blue_count > 0 {
-            orange_distance = 3 + (orange_count - 1) * 6;
-        }
-        // If preceded by violet, the distance to the first orange is 2.
-        else if violet_count > 0 {
-            orange_distance = 2 + (orange_count - 1) * 6;
-        } else {
-            // Preceded by red. Distance from red to orange is 1.
-            orange_distance = 1 + (orange_count - 1) * 6;
-        }
+
+    // 6 steps for each repetition of same color
+    let violet_intra_distance = if violet_count > 0 {
+        (violet_count - 1) * 6
     } else {
-        orange_distance = 0;
+        0
+    };
+    let blue_intra_distance = if blue_count > 0 {
+        (blue_count - 1) * 6
+    } else {
+        0
+    };
+    let green_intra_distance = if green_count > 0 {
+        (green_count - 1) * 6
+    } else {
+        0
+    };
+    let yellow_intra_distance = if yellow_count > 0 {
+        (yellow_count - 1) * 6
+    } else {
+        0
+    };
+    let orange_intra_distance = if orange_count > 0 {
+        (orange_count - 1) * 6
+    } else {
+        0
+    };
+
+    // distance between colors depends on which colors get used.
+    // For example, if all colors get used we have 5 distance between all:
+    // red -> violet: distance 5
+    // violet -> blue: distance 5
+    // blue -> green: distance 5
+    // green -> yellow: distance 5
+    // yellow -> orange: distance 5
+    // Whereas for example, if only blue and yellow are used we have:
+    // red (start) -> blue: distance 4
+    // blue -> yellow: distance 4
+
+    // Violet starts from red always, regardless of whether we visited additional reds after start or not.
+    let mut violet_distance_from_prev = 5;
+
+    // Initial assignments of "distance from previous" as if all are starting from red.
+    let mut blue_distance_from_prev = 4;
+    let mut green_distance_from_prev = 3;
+    let mut yellow_distance_from_prev = 2;
+    let mut orange_distance_from_prev = 1;
+    // and then override that assignment according to which other colors also get used.
+    if violet_count > 0 {
+        blue_distance_from_prev = 5;
+        green_distance_from_prev = 4;
+        yellow_distance_from_prev = 3;
+        orange_distance_from_prev = 2;
+    }
+    if blue_count > 0 {
+        green_distance_from_prev = 5;
+        yellow_distance_from_prev = 4;
+        orange_distance_from_prev = 3;
+    }
+    if green_count > 0 {
+        yellow_distance_from_prev = 5;
+        orange_distance_from_prev = 4;
+    }
+    if yellow_count > 0 {
+        orange_distance_from_prev = 5;
+    }
+    // and finally discard distance from prev for colors that themselves were NOT in fact used.
+    if violet_count == 0 {
+        violet_distance_from_prev = 0;
+    }
+    if blue_count == 0 {
+        blue_distance_from_prev = 0;
+    }
+    if green_count == 0 {
+        green_distance_from_prev = 0;
+    }
+    if yellow_count == 0 {
+        yellow_distance_from_prev = 0;
+    }
+    if orange_count == 0 {
+        orange_distance_from_prev = 0;
     }
 
     let sum_distance = red_distance
-        + violet_distance
-        + blue_distance
-        + green_distance
-        + yellow_distance
-        + orange_distance;
+        + violet_distance_from_prev
+        + violet_intra_distance
+        + blue_distance_from_prev
+        + blue_intra_distance
+        + green_distance_from_prev
+        + green_intra_distance
+        + yellow_distance_from_prev
+        + yellow_intra_distance
+        + orange_distance_from_prev
+        + orange_intra_distance;
 
     sum_distance.try_into().unwrap()
 }
