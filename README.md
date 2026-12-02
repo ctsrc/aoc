@@ -52,7 +52,7 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 ## Docs
 
 ```bash
-cargo doc --lib --no-deps --release --target-dir ../aoc-docs/ --open
+RUSTDOCFLAGS="--html-before-content docs_additions/header.html --html-in-header docs_additions/style.html --default-theme dark" cargo doc --lib --no-deps --release --target-dir ../aoc-docs/ --open
 ```
 
 https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/
