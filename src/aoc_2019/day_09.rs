@@ -171,48 +171,22 @@ pub fn run_single_program_with_predefined_inputs(
 ) -> OutputsPortB {
     let (emulator_input_tx, emulator_input_rx) = mpsc::channel();
     let (emulator_output_tx, emulator_output_rx) = mpsc::channel();
-    let (output_reader_signal_tx, output_reader_signal_rx) = mpsc::channel();
 
-    //debug_log!("Start output reader");
-    let output_reader_handle = thread::spawn(move || {
-        //debug_log!("Output reader started");
-        let mut outputs = vec![];
-        loop {
-            match emulator_output_rx.try_recv() {
-                Ok(value) => {
-                    //debug_log!(format_args!("Output reader read {}", value));
-                    outputs.push(value);
-                }
-                Err(_) => {
-                    if output_reader_signal_rx.try_recv().is_ok() {
-                        break;
-                    }
-                }
-            }
-        }
-        //debug_log!("Output reader shutting down");
-        outputs
-    });
+    // Ends when the emulator drops its Sender, so nothing gets lost.
+    let output_reader_handle =
+        thread::spawn(move || emulator_output_rx.iter().collect::<OutputsPortB>());
 
-    //debug_log!("Start Intcode computer emulator");
     let emulator_handle =
         run_intcode_computer_emulator_thread(program_image, emulator_input_rx, emulator_output_tx);
 
-    //debug_log!("Start input writer");
     let input_writer_handle = thread::spawn(move || {
-        //debug_log!("Input writer started");
         for &input in inputs {
             emulator_input_tx.send(input).unwrap();
-            //debug_log!(format_args!("Input writer wrote {}", input));
         }
-        //debug_log!("Input writer shutting down");
     });
-
-    //debug_log!("Join threads");
 
     input_writer_handle.join().unwrap();
     emulator_handle.join().unwrap();
-    output_reader_signal_tx.send(true).unwrap();
     output_reader_handle.join().unwrap()
 }
 
