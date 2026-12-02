@@ -28,6 +28,8 @@ pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
 
 /// ### Day 2: Fulminating Farmland
 ///
+/// <https://adventofcode.com/2026/day/2>
+///
 /// You ride the train to its first stop: a large farm surrounded by fields.
 /// The Elves explain that you're not actually here for anything the farm grows;
 /// apparently, this farm also collects *thunder* from passing storms.
