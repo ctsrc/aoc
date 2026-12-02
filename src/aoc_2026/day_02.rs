@@ -269,7 +269,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), panic!("Not yet solved"));
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5455);
 /// ```
 pub fn solve_part_2<T>(target_waypoints: &mut T) -> Distance
 where
@@ -327,12 +327,69 @@ where
     // And it goes on and on like that with more and more hardcoded ugliness.
     // Look I already said I'm sorry :P
 
-    let green_count = counts.entry(Color::Green).or_default();
-    let green_distance = 0; // todo
-    let yellow_count = counts.entry(Color::Yellow).or_default();
-    let yellow_distance = 0; // todo
-    let orange_count = counts.entry(Color::Orange).or_default();
-    let orange_distance = 0; // todo
+    let green_count = *counts.entry(Color::Green).or_default();
+    let green_distance;
+    if green_count > 0 {
+        // If preceded by blue, the distance to the first green is 5.
+        if blue_count > 0 {
+            green_distance = 5 + (green_count - 1) * 6;
+        }
+        // If preceded by violet, the distance to the first green is 4.
+        else if violet_count > 0 {
+            green_distance = 4 + (green_count - 1) * 6;
+        } else {
+            // Preceded by red. Distance from red to green is 3.
+            green_distance = 3 + (green_count - 1) * 6;
+        }
+    } else {
+        green_distance = 0;
+    }
+    let yellow_count = *counts.entry(Color::Yellow).or_default();
+    let yellow_distance;
+    if yellow_count > 0 {
+        // If preceded by green, the distance to the first yellow is 5.
+        if green_count > 0 {
+            yellow_distance = 5 + (yellow_count - 1) * 6;
+        }
+        // If preceded by blue, the distance to the first yellow is 4.
+        else if blue_count > 0 {
+            yellow_distance = 4 + (yellow_count - 1) * 6;
+        }
+        // If preceded by violet, the distance to the first yellow is 3.
+        else if violet_count > 0 {
+            yellow_distance = 3 + (yellow_count - 1) * 6;
+        } else {
+            // Preceded by red. Distance from red to yellow is 2.
+            yellow_distance = 2 + (yellow_count - 1) * 6;
+        }
+    } else {
+        yellow_distance = 0;
+    }
+    let orange_count = *counts.entry(Color::Orange).or_default();
+    let orange_distance;
+    if orange_count > 0 {
+        // If preceded by yellow, the distance to the first orange is 5.
+        if yellow_count > 0 {
+            orange_distance = 5 + (orange_count - 1) * 6;
+        }
+        // If preceded by green, the distance to the first orange is 4.
+        else if green_count > 0 {
+            orange_distance = 4 + (orange_count - 1) * 6;
+        }
+        // If preceded by blue, the distance to the first orange is 3.
+        else if blue_count > 0 {
+            orange_distance = 3 + (orange_count - 1) * 6;
+        }
+        // If preceded by violet, the distance to the first orange is 2.
+        else if violet_count > 0 {
+            orange_distance = 2 + (orange_count - 1) * 6;
+        } else {
+            // Preceded by red. Distance from red to orange is 1.
+            orange_distance = 1 + (orange_count - 1) * 6;
+        }
+    } else {
+        orange_distance = 0;
+    }
 
     let sum_distance = red_distance
         + violet_distance
