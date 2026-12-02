@@ -442,7 +442,7 @@ data-theme="dark"></script><meta name="rustdoc-vars" data-root-path="../../../" 
 <a href=#385 id=385 data-nosnippet>385</a>            <span class="kw">let </span>input_param_2 = <span class="kw">match </span>input_param_2 {
 <a href=#386 id=386 data-nosnippet>386</a>                <span class="prelude-val">None </span>=&gt; <span class="prelude-val">None</span>,
 <a href=#387 id=387 data-nosnippet>387</a>                <span class="prelude-val">Some</span>(ip2_value) =&gt; {
-<a href=#388 id=388 data-nosnippet>388</a>                    <span class="kw">let </span>ip2m = ParamMode::try_from(param_modes % <span class="number">20</span>).unwrap(); <span class="comment">// Mode of input parameter 2
+<a href=#388 id=388 data-nosnippet>388</a>                    <span class="kw">let </span>ip2m = ParamMode::try_from(param_modes % <span class="number">10</span>).unwrap(); <span class="comment">// Mode of input parameter 2
 <a href=#389 id=389 data-nosnippet>389</a>                    </span>param_modes /= <span class="number">10</span>;
 <a href=#390 id=390 data-nosnippet>390</a>                    <span class="comment">//debug_log!(format_args!("  ip2m: {:?}. Param modes remaining: {}", ip2m, param_modes));
 <a href=#391 id=391 data-nosnippet>391</a>                    </span><span class="kw">match </span>ip2m {
