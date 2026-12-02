@@ -345,38 +345,41 @@ where
     let mut green_distance_from_prev = 3;
     let mut yellow_distance_from_prev = 2;
     let mut orange_distance_from_prev = 1;
-    // and then override that assignment according to which other colors also get used.
+
+    // ...and then override that assignment according to which other colors also get used.
+    // Intermixed, in "else"-arms, discard distance from prev for colors that themselves were NOT in fact used.
+
     if violet_count > 0 {
-        blue_distance_from_prev = 5;
-        green_distance_from_prev = 4;
-        yellow_distance_from_prev = 3;
-        orange_distance_from_prev = 2;
+        blue_distance_from_prev += 1;
+        green_distance_from_prev += 1;
+        yellow_distance_from_prev += 1;
+        orange_distance_from_prev += 1;
+    } else {
+        violet_distance_from_prev = 0;
     }
+
     if blue_count > 0 {
         green_distance_from_prev = 5;
         yellow_distance_from_prev = 4;
         orange_distance_from_prev = 3;
+    } else {
+        blue_distance_from_prev = 0;
     }
+
     if green_count > 0 {
         yellow_distance_from_prev = 5;
         orange_distance_from_prev = 4;
-    }
-    if yellow_count > 0 {
-        orange_distance_from_prev = 5;
-    }
-    // and finally discard distance from prev for colors that themselves were NOT in fact used.
-    if violet_count == 0 {
-        violet_distance_from_prev = 0;
-    }
-    if blue_count == 0 {
-        blue_distance_from_prev = 0;
-    }
-    if green_count == 0 {
+    } else {
         green_distance_from_prev = 0;
     }
-    if yellow_count == 0 {
+
+    if yellow_count > 0 {
+        orange_distance_from_prev = 5;
+    } else {
         yellow_distance_from_prev = 0;
     }
+
+    // No-one else depends on orange since it's last
     if orange_count == 0 {
         orange_distance_from_prev = 0;
     }
