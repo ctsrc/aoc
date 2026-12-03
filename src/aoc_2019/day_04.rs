@@ -14,6 +14,13 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 4: Secure Container
+//!
+//! <https://adventofcode.com/2019/day/4>
+
+/// Puzzle input
+pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
+
 solution_printer!(
     4,
     print_solution,
@@ -23,11 +30,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
-
-/// ### Day 4: Secure Container
-///
-/// [https://adventofcode.com/2019/day/4](https://adventofcode.com/2019/day/4)
+/// ### Part One
 ///
 /// You arrive at the Venus fuel depot only to discover it's protected by a
 /// password.  The Elves had written the password on a sticky note, but
@@ -50,10 +53,10 @@ pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
 /// *How many different passwords* within the range given in your puzzle input
 /// meet these criteria?
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator("111111-111111")), 1);
 /// ```
 ///
@@ -67,12 +70,12 @@ pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
 /// assert_eq!(solve_part_1(&input_generator("123789-123789")), 0);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
 /// ```
 pub fn solve_part_1(input_range: &DigitsNeverDecreasingRange) -> usize {
@@ -197,9 +200,7 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
     DigitsNeverDecreasingRange::new(lower_bound_inclusive, upper_bound_inclusive)
 }
 
-/// ### Day 4, Part Two
-///
-/// [https://adventofcode.com/2019/day/4#part2](https://adventofcode.com/2019/day/4#part2)
+/// ### Part Two
 ///
 /// An Elf just remembered one more important detail: the two adjacent
 /// matching digits *are not part of a larger group of matching digits*.
@@ -217,10 +218,10 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// *How many different passwords* within the range given in your puzzle input
 /// meet all of the criteria?
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator("112233-112233")), 1);
 /// ```
 ///
@@ -234,12 +235,12 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// assert_eq!(solve_part_2(&input_generator("111122-111122")), 1);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
 /// ```
 pub fn solve_part_2(input_range: &DigitsNeverDecreasingRange) -> usize {
