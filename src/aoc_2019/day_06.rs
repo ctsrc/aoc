@@ -14,6 +14,16 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 6: Universal Orbit Map
+//!
+//! <https://adventofcode.com/2019/day/6>
+
+/// You've landed at the Universal Orbit Map facility on Mercury.  Because
+/// navigation in space often involves transferring between orbits, the orbit
+/// maps here are useful for finding efficient routes between, for example, you
+/// and Santa. You download a map of the local orbits (your puzzle input).
+pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
+
 use std::collections::HashMap;
 
 solution_printer!(
@@ -25,19 +35,11 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
-
-/// ### Day 6: Universal Orbit Map
-///
-/// [https://adventofcode.com/2019/day/6](https://adventofcode.com/2019/day/6)
-///
-/// You've landed at the Universal Orbit Map facility on Mercury.  Because
-/// navigation in space often involves transferring between orbits, the orbit
-/// maps here are useful for finding efficient routes between, for example, you
-/// and Santa. You download a map of the local orbits (your puzzle input).
+/// ### Part One
 ///
 /// Except for the universal Center of Mass (`COM`), every object in space is in
-/// orbit around exactly one other object.  An [orbit](https://en.wikipedia.org/wiki/Orbit) looks roughly like this:
+/// orbit around exactly one other object.
+/// An [orbit](https://en.wikipedia.org/wiki/Orbit) looks roughly like this:
 ///
 /// ```text
 ///                   \
@@ -106,33 +108,20 @@ pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
 ///
 /// *What is the total number of direct and indirect orbits* in your map data?
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_1};
-///
-/// const EXINPUT: &str =
-///   "COM)B\n\
-///    B)C\n\
-///    C)D\n\
-///    D)E\n\
-///    E)F\n\
-///    B)G\n\
-///    G)H\n\
-///    D)I\n\
-///    E)J\n\
-///    J)K\n\
-///    K)L";
-///
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_1};
+/// const EXINPUT: &str = "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L";
 /// assert_eq!(solve_part_1(&mut input_generator(EXINPUT)), 42);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 333679);
 /// ```
 pub fn solve_part_1<'a, T>(input_orbit_pairs: &mut T) -> u32
@@ -190,9 +179,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'s
     })
 }
 
-/// ### Day 6, Part Two
-///
-/// [https://adventofcode.com/2019/day/6#part2](https://adventofcode.com/2019/day/6#part2)
+/// ### Part Two
 ///
 /// Now, you just need to figure out how many *orbital transfers* you (`YOU`) need
 /// to take to get to Santa (`SAN`).
@@ -255,35 +242,20 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'s
 /// object `YOU` are orbiting to the object `SAN` is orbiting? (Between the objects
 /// they are orbiting - *not* between `YOU` and `SAN`.)
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_2};
-///
-/// const EXINPUT: &str =
-///   "COM)B\n\
-///    B)C\n\
-///    C)D\n\
-///    D)E\n\
-///    E)F\n\
-///    B)G\n\
-///    G)H\n\
-///    D)I\n\
-///    E)J\n\
-///    J)K\n\
-///    K)L\n\
-///    K)YOU\n\
-///    I)SAN";
-///
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_2};
+/// const EXINPUT: &str = "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L\nK)YOU\nI)SAN";
 /// assert_eq!(solve_part_2(&mut input_generator(EXINPUT)), 4);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 370);
 /// ```
 pub fn solve_part_2<'a, T>(input_orbit_pairs: &mut T) -> usize
