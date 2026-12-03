@@ -14,6 +14,27 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 3: Foggy Forest
+//!
+//! <https://adventofcode.com/2026/day/3>
+//!
+//! The train comes to a stop in a large, misty forest. The Elves are here
+//! for *petrichor*, and they need the highest quality petrichor possible.
+//! The best petrichor comes from natural forests, but the Elves are having
+//! trouble remembering whether this part of the forest is
+//! [natural](https://en.wikipedia.org/wiki/Old-growth_forest) or
+//! [artificial](https://en.wikipedia.org/wiki/Tree_plantation).
+
+/// The local [afforestation](https://en.wikipedia.org/wiki/Afforestation)
+/// protocols call for trees in artificial forests to be somewhat evenly spaced,
+/// causing them to sometimes appear in predictable arrangements.
+/// Even if the forest has been left unattended for a while,
+/// these predictable arrangements can sometimes still be detected.
+///
+/// That's where you come in. The Elves hand you a map of all of the trees
+/// in the area (your puzzle input).
+pub const INPUT: &str = include_str!("../../input/2026/day3.txt");
+
 solution_printer!(
     3,
     print_solution,
@@ -23,27 +44,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2026/day3.txt");
-
-/// ### Day 3: Foggy Forest
-///
-/// <https://adventofcode.com/2026/day/3>
-///
-/// The train comes to a stop in a large, misty forest. The Elves are here
-/// for *petrichor*, and they need the highest quality petrichor possible.
-/// The best petrichor comes from natural forests, but the Elves are having
-/// trouble remembering whether this part of the forest is
-/// [natural](https://en.wikipedia.org/wiki/Old-growth_forest) or
-/// [artificial](https://en.wikipedia.org/wiki/Tree_plantation).
-///
-/// The local [afforestation](https://en.wikipedia.org/wiki/Afforestation)
-/// protocols call for trees in artificial forests to be somewhat evenly spaced,
-/// causing them to sometimes appear in predictable arrangements.
-/// Even if the forest has been left unattended for a while,
-/// these predictable arrangements can sometimes still be detected.
-///
-/// That's where you come in. The Elves hand you a map of all of the trees
-/// in the area (your puzzle input).
+/// ### Part One
 ///
 /// The map is a grid where each position either contains a tree (`#`)
 /// or just ground (`.`). Your job is to count the number of times
@@ -235,6 +236,7 @@ impl GridPosition {
     }
 }
 
+/// Convert input string to typed data.
 pub fn input_generator(input: &'static str) -> impl Iterator<Item = GridPosition> {
     input
         .chars()

@@ -13,6 +13,42 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
+
+//! ### Day 2: Fulminating Farmland
+//!
+//! <https://adventofcode.com/2026/day/2>
+//!
+//! You ride the train to its first stop: a large farm surrounded by fields.
+//! The Elves explain that you're not actually here for anything the farm grows;
+//! apparently, this farm also collects *thunder* from passing storms.
+//! This explains the surprisingly rumbly crates being loaded onto the train.
+//!
+//! In an attempt to distance yourself from the noise, you take a walk
+//! and explore some of the farm. After a few minutes, you come across some Elves
+//! tinkering with an interesting-looking *robot*.
+//!
+//! From a brief conversation, you learn that the robot's job is to follow
+//! a long series of colorful *waypoints*, automatically watering, fertilizing,
+//! and weeding as it travels. The Elves are trying to figure out *how far*
+//! the robot's current program will take it.
+//!
+//! The waypoints appear in a repeating pattern of six colors:
+//! *red* (`r`), *orange* (`o`), *yellow* (`y`), *green* (`g`), *blue* (`b`), and *violet* (`v`).
+//! The robot starts at a *red* waypoint. So, the first few waypoints look like this:
+//!
+//! ```text
+//! roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
+//! ```
+
+/// The robot has a *program* (your puzzle input) which tells it which color
+/// of waypoint to go to next. The robot always goes to the very next waypoint
+/// of the indicated color. So, if the robot were at a *red* waypoint,
+/// an instruction of `o` would cause it to travel a distance of `1`
+/// (to the waypoint directly in front of it), while an instruction of `r`
+/// would cause it to travel a distance of `6`
+/// before it found the next *red* waypoint.
+pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
+
 use std::collections::HashMap;
 
 solution_printer!(
@@ -24,41 +60,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
-
-/// ### Day 2: Fulminating Farmland
-///
-/// <https://adventofcode.com/2026/day/2>
-///
-/// You ride the train to its first stop: a large farm surrounded by fields.
-/// The Elves explain that you're not actually here for anything the farm grows;
-/// apparently, this farm also collects *thunder* from passing storms.
-/// This explains the surprisingly rumbly crates being loaded onto the train.
-///
-/// In an attempt to distance yourself from the noise, you take a walk
-/// and explore some of the farm. After a few minutes, you come across some Elves
-/// tinkering with an interesting-looking *robot*.
-///
-/// From a brief conversation, you learn that the robot's job is to follow
-/// a long series of colorful *waypoints*, automatically watering, fertilizing,
-/// and weeding as it travels. The Elves are trying to figure out *how far*
-/// the robot's current program will take it.
-///
-/// The waypoints appear in a repeating pattern of six colors:
-/// *red* (`r`), *orange* (`o`), *yellow* (`y`), *green* (`g`), *blue* (`b`), and *violet* (`v`).
-/// The robot starts at a *red* waypoint. So, the first few waypoints look like this:
-///
-/// ```text
-/// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
-/// ```
-///
-/// The robot has a *program* (your puzzle input) which tells it which color
-/// of waypoint to go to next. The robot always goes to the very next waypoint
-/// of the indicated color. So, if the robot were at a *red* waypoint,
-/// an instruction of `o` would cause it to travel a distance of `1`
-/// (to the waypoint directly in front of it), while an instruction of `r`
-/// would cause it to travel a distance of `6`
-/// before it found the next *red* waypoint.
+/// ### Part One
 ///
 /// For example, using `^` to mark the robot's current position,
 /// suppose the robot had a program of `obbvb`:
@@ -191,6 +193,7 @@ impl Color {
     }
 }
 
+/// Convert input string to typed data.
 pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
     input
         .trim()
