@@ -14,36 +14,25 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-solution_printer!(
-    1,
-    print_solution,
-    input_generator,
-    INPUT,
-    solve_part_1,
-    solve_part_2
-);
+//! ### Day 1: The Tyranny of the Rocket Equation
+//!
+//! <https://adventofcode.com/2019/day/1>
+//!
+//! Santa has become stranded at the edge of the Solar System while
+//! delivering presents to other planets! To accurately calculate his
+//! position in space, safely align his warp drive, and return to Earth in
+//! time to save Christmas, he needs you to bring him measurements from *fifty
+//! stars*.
+//!
+//! Collect stars by solving puzzles.  Two puzzles will be made available on
+//! each day in the Advent calendar; the second puzzle is unlocked when you
+//! complete the first.  Each puzzle grants *one star*. Good luck!
+//!
+//! The Elves quickly load you into a spacecraft and prepare to launch.
+//!
+//! At the first Go / No Go poll, every Elf is Go until the Fuel Counter-
+//! Upper.  They haven't determined the amount of fuel required yet.
 
-pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
-
-/// ### Day 1: The Tyranny of the Rocket Equation
-///
-/// [https://adventofcode.com/2019/day/1](https://adventofcode.com/2019/day/1)
-///
-/// Santa has become stranded at the edge of the Solar System while
-/// delivering presents to other planets! To accurately calculate his
-/// position in space, safely align his warp drive, and return to Earth in
-/// time to save Christmas, he needs you to bring him measurements from *fifty
-/// stars*.
-///
-/// Collect stars by solving puzzles.  Two puzzles will be made available on
-/// each day in the Advent calendar; the second puzzle is unlocked when you
-/// complete the first.  Each puzzle grants *one star*. Good luck!
-///
-/// The Elves quickly load you into a spacecraft and prepare to launch.
-///
-/// At the first Go / No Go poll, every Elf is Go until the Fuel Counter-
-/// Upper.  They haven't determined the amount of fuel required yet.
-///
 /// Fuel required to launch a given *module* is based on its *mass*.
 /// Specifically, to find the fuel required for a module, take its mass,
 /// divide by three, round down, and subtract 2.
@@ -60,14 +49,26 @@ pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
 /// The Fuel Counter-Upper needs to know the total fuel requirement.  To find
 /// it, individually calculate the fuel needed for the mass of each module
 /// (your puzzle input), then add together all the fuel values.
+pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
+
+solution_printer!(
+    1,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
+
+/// ### Part One
 ///
 /// *What is the sum of the fuel requirements* for all of the modules on your
 /// spacecraft?
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("12")), 2);
 /// ```
 ///
@@ -86,12 +87,12 @@ pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
 /// assert_eq!(solve_part_1(&mut input_generator("100756")), 33583);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
 /// ```
 pub fn solve_part_1<T>(input_masses: &mut T) -> FuelRequired
@@ -110,9 +111,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
         .map(|mass_str| mass_str.parse::<Mass>().unwrap())
 }
 
-/// ### Day 1, Part Two
-///
-/// [https://adventofcode.com/2019/day/1#part2](https://adventofcode.com/2019/day/1#part2)
+/// ### Part Two
 ///
 /// During the second Go / No Go poll, the Elf in charge of the Rocket
 /// Equation Double-Checker stops the launch sequence.  Apparently, you forgot
@@ -146,10 +145,10 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
 /// (Calculate the fuel requirements for each module separately, then add
 /// them all up at the end.)
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("14")), 2);
 /// ```
 ///
@@ -163,12 +162,12 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
 /// assert_eq!(solve_part_2(&mut input_generator("100756")), 50346);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
 /// ```
 pub fn solve_part_2<T>(input_masses: &mut T) -> FuelRequired
