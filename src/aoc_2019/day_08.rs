@@ -14,6 +14,22 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 8: Space Image Format
+//!
+//! <https://adventofcode.com/2019/day/8>
+//!
+//! The Elves' spirits are lifted when they realize you have an opportunity to
+//! reboot one of their Mars rovers, and so they are curious if you would spend
+//! a brief sojourn on Mars. You land your ship near the rover.
+//!
+//! When you reach the rover, you discover that it's already in the process of
+//! rebooting! It's just waiting for someone to enter a
+//! [BIOS](https://en.wikipedia.org/wiki/BIOS) password.
+
+/// The Elf responsible for the rover takes a picture of the password
+/// (your puzzle input) and sends it to you via the Digital Sending Network.
+pub const INPUT: &str = include_str!("../../input/2019/day8.txt");
+
 solution_printer!(
     8,
     print_solution,
@@ -23,20 +39,7 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day8.txt");
-
-/// ### Day 8: Space Image Format
-///
-/// [https://adventofcode.com/2019/day/8](https://adventofcode.com/2019/day/8)
-///
-/// The Elves' spirits are lifted when they realize you have an opportunity to
-/// reboot one of their Mars rovers, and so they are curious if you would spend
-/// a brief sojourn on Mars. You land your ship near the rover.
-///
-/// When you reach the rover, you discover that it's already in the process of
-/// rebooting! It's just waiting for someone to enter a [BIOS](https://en.wikipedia.org/wiki/BIOS) password. The Elf
-/// responsible for the rover takes a picture of the password (your puzzle
-/// input) and sends it to you via the Digital Sending Network.
+/// ### Part One
 ///
 /// Unfortunately, images sent via the Digital Sending Network aren't encoded
 /// with any normal encoding; instead, they're encoded in a special Space Image
@@ -71,12 +74,12 @@ pub const INPUT: &str = include_str!("../../input/2019/day8.txt");
 /// would like you to find the layer that contains the *fewest `0` digits*.  On that
 /// layer, what is *the number of `1` digits multiplied by the number of `2` digits?*
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
 /// ```
 pub fn solve_part_1(input_image_data: &ImageData) -> usize {
@@ -142,9 +145,7 @@ pub fn input_generator(image_str: &str) -> ImageData {
     image_data
 }
 
-/// ### Day 8, Part Two
-///
-/// [https://adventofcode.com/2019/day/8#part2](https://adventofcode.com/2019/day/8#part2)
+/// ### Part Two
 ///
 /// Now you're ready to decode the image. The image is rendered by stacking the
 /// layers and aligning the pixels with the same positions in each layer. The
@@ -193,12 +194,12 @@ pub fn input_generator(image_str: &str) -> ImageData {
 ///
 /// *What message is produced after decoding your image?*
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
 /// let flattened = FlattenedImage
 /// {
 ///   flattened:
