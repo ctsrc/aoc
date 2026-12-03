@@ -94,31 +94,31 @@ pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
 /// However, the robot's actual program is much longer.
 /// *Starting at a red waypoint, what distance would the program cause the robot to travel?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("obbvb")), 16);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("roygbv")), 11);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("vbgyor")), 30);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("vvvvvv")), 35);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_1};
@@ -243,31 +243,31 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint,
 /// *what distance would the rearranged program cause the robot to travel?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("rybryb")), 32);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("vrvbvg")), 33);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("groovyyoyo")), 55);
 /// ```
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("roygbvroygbvroygbv")), 103);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
 /// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};

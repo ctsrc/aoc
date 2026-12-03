@@ -106,19 +106,19 @@ pub const INPUT: &str = include_str!("../../input/2026/day1.txt");
 /// Analyze your list of IDs.
 /// *What do you get if you multiply together the three IDs which appear most often?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator("76\n57\n43")), 186276);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 136963232);
 /// ```
 pub fn solve_part_1<T>(input_ids: &mut T) -> IdMul
@@ -164,19 +164,19 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
 /// Analyze your list of IDs again.
 /// *What do you get if you multiply together the three IDs which appear least often?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator("45\n78\n55")), 193050);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 482478000);
 /// ```
 pub fn solve_part_2<T>(input_ids: &mut T) -> IdMul
