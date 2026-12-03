@@ -123,7 +123,7 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3225);
 /// ```
 pub fn solve_part_1<T>(target_waypoints: &mut T) -> Distance
@@ -273,7 +273,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5455);
 /// ```
 pub fn solve_part_2<T>(target_waypoints: &mut T) -> Distance
