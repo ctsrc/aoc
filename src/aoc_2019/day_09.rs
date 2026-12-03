@@ -14,6 +14,22 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 9: Sensor Boost
+//!
+//! <https://adventofcode.com/2019/day/9>
+//!
+//! You've just said goodbye to the rebooted rover and left Mars when you
+//! receive a faint distress signal coming from the asteroid belt.  It must be
+//! the Ceres monitoring station!
+//!
+//! In order to lock on to the signal, you'll need to boost your sensors. The
+//! Elves send up the latest *BOOST* program - Basic Operation Of System Test.
+
+/// While BOOST (your puzzle input) is capable of boosting your sensors, for
+/// tenuous safety reasons, it refuses to do so until the computer it runs on
+/// passes some checks to demonstrate it is a *complete Intcode computer*.
+pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
+
 use std::collections::HashMap;
 use std::convert::TryFrom;
 use std::sync::mpsc;
@@ -30,25 +46,10 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
-
-/// ### Day 9: Sensor Boost
+/// ### Part One
 ///
-/// [https://adventofcode.com/2019/day/9](https://adventofcode.com/2019/day/9)
-///
-/// You've just said goodbye to the rebooted rover and left Mars when you
-/// receive a faint distress signal coming from the asteroid belt.  It must be
-/// the Ceres monitoring station!
-///
-/// In order to lock on to the signal, you'll need to boost your sensors. The
-/// Elves send up the latest *BOOST* program - Basic Operation Of System Test.
-///
-/// While BOOST (your puzzle input) is capable of boosting your sensors, for
-/// tenuous safety reasons, it refuses to do so until the computer it runs on
-/// passes some checks to demonstrate it is a *complete Intcode computer*.
-///
-/// [Your existing Intcode computer](https://adventofcode.com/2019/day/5) is missing one key feature: it needs support
-/// for parameters in *relative mode*.
+/// [Your existing Intcode computer](https://adventofcode.com/2019/day/5)
+/// is missing one key feature: it needs support for parameters in *relative mode*.
 ///
 /// Parameters in mode `2`, *relative mode*, behave very similarly to parameters in
 /// *position mode*: the parameter is interpreted as a position.  Like position
@@ -101,10 +102,10 @@ pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
 /// output a single value, the BOOST keycode. *What BOOST keycode does it
 /// produce?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
 /// const EX1PROG: &'static str = "109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99";
 /// assert_eq!(run_single_program_with_predefined_inputs(&input_generator(EX1PROG), &[]),
 ///   vec![109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99]);
@@ -124,12 +125,12 @@ pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
 ///   vec![1125899906842624]);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3533056970);
 /// ```
 pub fn solve_part_1(program_image: &Memory) -> Intcode {
@@ -472,12 +473,12 @@ pub fn run_intcode_computer_emulator_thread(
 /// Run the BOOST program in sensor boost mode.  *What are the coordinates of the
 /// distress signal?*
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&input_generator(INPUT)), 72852);
 /// ```
 pub fn solve_part_2(program_image: &Memory) -> Intcode {
