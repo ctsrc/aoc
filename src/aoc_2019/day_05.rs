@@ -14,6 +14,18 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 5: Sunny with a Chance of Asteroids
+//!
+//! <https://adventofcode.com/2019/day/5>
+//!
+//! You're starting to sweat as the ship makes its way toward Mercury.  The
+//! Elves suggest that you get the air conditioner working by upgrading your
+//! ship computer to support the Thermal Environment Supervision Terminal.
+
+/// The Thermal Environment Supervision Terminal (TEST) starts by running a
+/// *diagnostic program* (your puzzle input).
+pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
+
 solution_printer!(
     5,
     print_solution,
@@ -23,19 +35,11 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
-
-/// ### Day 5: Sunny with a Chance of Asteroids
+/// ### Part One
 ///
-/// [https://adventofcode.com/2019/day/5](https://adventofcode.com/2019/day/5)
-///
-/// You're starting to sweat as the ship makes its way toward Mercury.  The
-/// Elves suggest that you get the air conditioner working by upgrading your
-/// ship computer to support the Thermal Environment Supervision Terminal.
-///
-/// The Thermal Environment Supervision Terminal (TEST) starts by running a
-/// *diagnostic program* (your puzzle input).  The TEST diagnostic program will
-/// run on [your existing Intcode computer](https://adventofcode.com/2019/day/2) after a few modifications:
+/// The TEST diagnostic program will run on
+/// [your existing Intcode computer](https://adventofcode.com/2019/day/2)
+/// after a few modifications:
 ///
 /// *First*, you'll need to add *two new instructions*:
 ///
@@ -127,10 +131,10 @@ pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
 /// After providing `1` to the only input instruction and passing all the
 /// tests, *what diagnostic code does the program produce?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
 /// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &[1337]).outputs_port_b, [1337]);
 /// ```
 ///
@@ -144,12 +148,12 @@ pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
 /// assert_eq!(run_intcode_program(&mut input_generator("1101,100,-1,4,0"), &[]).memory, &[1101 as Intcode,100,-1,4,99]);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 5182797);
 /// ```
 pub fn solve_part_1(input_memory: &mut Memory) -> Intcode {
@@ -285,16 +289,15 @@ pub fn run_intcode_program<'a>(
     }
 }
 
-/// ### Day 5, Part Two
-///
-/// [https://adventofcode.com/2019/day/5#part2](https://adventofcode.com/2019/day/5#part2)
+/// ### Part Two
 ///
 /// The air conditioner comes online! Its cold air feels good for a while,
 /// but then the TEST alarms start to go off. Since the air conditioner can't
 /// vent its heat anywhere but back into the spacecraft, it's actually making
 /// the air inside the ship *warmer*.
 ///
-/// Instead, you'll need to use the TEST to extend the [thermal radiators](https://en.wikipedia.org/wiki/Spacecraft_thermal_control).
+/// Instead, you'll need to use the TEST to extend the
+/// [thermal radiators](https://en.wikipedia.org/wiki/Spacecraft_thermal_control).
 /// Fortunately, the diagnostic program (your puzzle input) is already
 /// equipped for this.  Unfortunately, your Intcode computer is not.
 ///
@@ -359,10 +362,10 @@ pub fn run_intcode_program<'a>(
 ///
 /// *What is the diagnostic code for system ID `5`?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
 /// let memory_compare_input_to_8_1 = input_generator("3,9,8,9,10,9,4,9,99,-1,8");
 /// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[8]).outputs_port_b, [1]);
 /// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[9]).outputs_port_b, [0]);
@@ -405,21 +408,18 @@ pub fn run_intcode_program<'a>(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_larger_example = input_generator("\
-///   3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,\
-///   1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,\
-///   999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
+/// let memory_larger_example = input_generator("3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[7]).outputs_port_b, [ 999]);
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[8]).outputs_port_b, [1000]);
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[9]).outputs_port_b, [1001]);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 12077198);
 /// ```
 pub fn solve_part_2(input_memory: &mut Memory) -> Intcode {
