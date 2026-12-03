@@ -14,6 +14,20 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+//! ### Day 3: Crossed Wires
+//!
+//! <https://adventofcode.com/2019/day/3>
+//!
+//! The gravity assist was successful, and you're well on your way to the Venus
+//! refuelling station.  During the rush back on Earth, the fuel management
+//! system wasn't completely installed, so that's next on the priority list.
+
+/// Opening the front panel reveals a jumble of wires. Specifically, *two wires*
+/// are connected to a central port and extend outward on a grid.  You trace the
+/// path each wire takes as it leaves the central port, one wire per line of
+/// text (your puzzle input).
+pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
+
 solution_printer!(
     3,
     print_solution,
@@ -23,24 +37,12 @@ solution_printer!(
     solve_part_2
 );
 
-pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
-
-/// ### Day 3: Crossed Wires
-///
-/// [https://adventofcode.com/2019/day/3](https://adventofcode.com/2019/day/3)
-///
-/// The gravity assist was successful, and you're well on your way to the Venus
-/// refuelling station.  During the rush back on Earth, the fuel management
-/// system wasn't completely installed, so that's next on the priority list.
-///
-/// Opening the front panel reveals a jumble of wires. Specifically, *two wires*
-/// are connected to a central port and extend outward on a grid.  You trace the
-/// path each wire takes as it leaves the central port, one wire per line of
-/// text (your puzzle input).
+/// ### Part One
 ///
 /// The wires twist and turn, but the two wires occasionally cross paths. To
 /// fix the circuit, you need to *find the intersection point closest to the
-/// central port*. Because the wires are on a grid, use the [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry)
+/// central port*. Because the wires are on a grid, use
+/// the [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry)
 /// for this measurement. While the wires do technically cross right at the
 /// central port where they both start, this point does not count, nor does a
 /// wire count as crossing with itself.
@@ -96,38 +98,32 @@ pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
 /// *What is the Manhattan distance* from the central port to the closest
 /// intersection?
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_1};
-/// const EX1INPUT: &str =
-///   "R8,U5,L5,D3\n\
-///    U7,R6,D4,L4";
+/// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_1};
+/// const EX1INPUT: &str = "R8,U5,L5,D3\nU7,R6,D4,L4";
 /// assert_eq!(solve_part_1(&mut input_generator(EX1INPUT)), 6);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_1};
-/// const EX2INPUT: &str =
-///   "R75,D30,R83,U83,L12,D49,R71,U7,L72\n\
-///    U62,R66,U55,R34,D71,R55,D58,R83";
+/// const EX2INPUT: &str = "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83";
 /// assert_eq!(solve_part_1(&mut input_generator(EX2INPUT)), 159);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_1};
-/// const EX3INPUT: &str =
-///   "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\n\
-///    U98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+/// const EX3INPUT: &str = "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
 /// assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_03::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1064);
 /// ```
 pub fn solve_part_1(input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u16 {
@@ -346,9 +342,7 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a> {
     }
 }
 
-/// ### Day 3, Part Two
-///
-/// [https://adventofcode.com/2019/day/3#part2](https://adventofcode.com/2019/day/3#part2)
+/// ### Part Two
 ///
 /// It turns out that this circuit is very timing-sensitive; you actually need
 /// to *minimize the signal delay*.
@@ -400,10 +394,10 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a> {
 /// *What is the fewest combined steps the wires must take to reach an
 /// intersection?*
 ///
-/// ### Examples
+/// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_2};
 /// const EX1INPUT: &str =
 ///   "R8,U5,L5,D3\n\
 ///    U7,R6,D4,L4";
@@ -426,12 +420,12 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a> {
 /// assert_eq!(solve_part_2(&mut input_generator(EX3INPUT)), 410);
 /// ```
 ///
-/// ### Solution
+/// ### Solution for given input file
 ///
-/// ⚠️ SPOILER ALERT ⚠️
+/// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// use codetrotter_aoc_solutions::aoc_2019::day_03::{INPUT, input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_03::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 25676);
 /// ```
 pub fn solve_part_2(input_wire_pair: &(Vec<WireSegment>, Vec<WireSegment>)) -> u32 {
