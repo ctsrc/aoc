@@ -35,6 +35,8 @@
 /// in the area (your puzzle input).
 pub const INPUT: &str = include_str!("../../input/2026/day3.txt");
 
+use std::collections::HashSet;
+
 solution_printer!(
     3,
     print_solution,
@@ -212,36 +214,82 @@ solution_printer!(
 /// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_1};
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_1<T>(_input_ids: &mut T) -> Count
-where
-    T: Iterator<Item = GridPosition>,
-{
+pub fn solve_part_1(input_grid: &mut Grid) -> Count {
+    eprintln!("{input_grid:?}");
     unimplemented!()
 }
 
-pub type Count = i64;
+pub type Width = usize;
+pub type Height = usize;
+pub type RowIndex = usize;
+pub type ColIndex = usize;
+pub type TreePosition = (RowIndex, ColIndex);
 
-pub enum GridPosition {
-    Ground,
-    Tree,
+pub type Count = usize;
+
+#[derive(Debug)]
+pub struct Grid {
+    width: Width,
+    height: Height,
+    tree_positions: HashSet<TreePosition>,
 }
 
-impl GridPosition {
-    fn from_char(c: char) -> Self {
-        match c {
-            '.' => Self::Ground,
-            '#' => Self::Tree,
-            _ => panic!("Invalid character: {c}"),
+impl Grid {
+    pub fn new(input: &'static str) -> Self {
+        let mut max_width_seen = 0;
+        let mut cur_row = 1;
+        let mut cur_col = 0;
+        let mut num_lines_started = 1;
+        let mut num_lines_ended = 0;
+        let mut tree_positions = HashSet::new();
+
+        for cur_char in input.chars() {
+            // at times where number of lines started and number of lines ended are the same,
+            // we are processing the first character of the next line after an '\n'.
+            // we care about this because we want to be able to handle input files both with
+            // and without a final '\n' at the end, and to count the total number of lines
+            // as the same regardless.
+            if num_lines_started == num_lines_ended {
+                num_lines_started += 1;
+            }
+
+            cur_col += 1;
+
+            match cur_char {
+                '.' => {
+                    // Ground
+                }
+                '#' => {
+                    // Tree
+                    let tree_position = (cur_row, cur_col);
+                    tree_positions.insert(tree_position);
+                }
+                '\n' => {
+                    num_lines_ended += 1;
+                    cur_row += 1;
+                    cur_col = 0;
+                }
+                _ => {
+                    panic!("Unrecognised character: {}", cur_char);
+                }
+            }
+
+            if cur_col > max_width_seen {
+                max_width_seen = cur_col;
+            }
+        }
+
+        Self {
+            width: max_width_seen,
+            height: num_lines_started,
+            tree_positions,
         }
     }
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = GridPosition> {
-    input
-        .chars()
-        .filter(|&c| c != '\r' && c != '\n')
-        .map(GridPosition::from_char)
+pub fn input_generator(input: &'static str) -> Grid {
+    Grid::new(input)
 }
 
 /// ### Part Two
@@ -261,9 +309,6 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = GridPosition
 /// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_2};
 /// assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2<T>(_input_grid: &mut T) -> Count
-where
-    T: Iterator<Item = GridPosition>,
-{
+pub fn solve_part_2(_input_grid: &mut Grid) -> Count {
     unimplemented!()
 }
