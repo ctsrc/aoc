@@ -217,12 +217,12 @@ solution_printer!(
 pub fn solve_part_1(input_grid: &mut Grid) -> Count {
     eprintln!("{}x{}", input_grid.width, input_grid.height);
     eprintln!("{:?}", input_grid.tree_positions);
-    let s = usize::min(input_grid.height, input_grid.width);
-    let rect = Rect::new(s, s);
-    eprintln!("{rect:?}");
     let mut count = 0;
-    if input_grid.rect_overlaps(&rect, 0, 0) {
-        count += 1;
+    let s = usize::min(input_grid.height, input_grid.width);
+    for s in 2..=s {
+        let rect = Rect::new(s, s);
+        eprintln!("rect {rect:?}");
+        count += input_grid.rect_overlaps(&rect);
     }
     count
 }
@@ -293,15 +293,27 @@ impl Grid {
             tree_positions,
         }
     }
-    fn rect_overlaps(&self, rect: &Rect, offs_x: Width, offs_y: Height) -> bool {
-        let x0 = 1 + offs_x;
-        let x1 = offs_x + rect.width;
-        let y0 = 1 + offs_y;
-        let y1 = offs_y + rect.height;
-        self.tree_positions.contains(&(x0, y0))
-            && self.tree_positions.contains(&(x1, y0))
-            && self.tree_positions.contains(&(x0, y1))
-            && self.tree_positions.contains(&(x1, y1))
+
+    /// Sweep rect over grid and count number of places where all four corners hit a "tree".
+    fn rect_overlaps(&self, rect: &Rect) -> Count {
+        let mut count = 0;
+        for offs_x in 0..=(self.width - rect.width) {
+            for offs_y in 0..=(self.width - rect.width) {
+                eprintln!("offset: {offs_x}, {offs_y}");
+                let x0 = 1 + offs_x;
+                let x1 = offs_x + rect.width;
+                let y0 = 1 + offs_y;
+                let y1 = offs_y + rect.height;
+                if self.tree_positions.contains(&(x0, y0))
+                    && self.tree_positions.contains(&(x1, y0))
+                    && self.tree_positions.contains(&(x0, y1))
+                    && self.tree_positions.contains(&(x1, y1))
+                {
+                    count += 1;
+                }
+            }
+        }
+        count
     }
 }
 
