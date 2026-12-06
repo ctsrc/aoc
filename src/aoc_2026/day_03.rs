@@ -212,16 +212,16 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 336);
 /// ```
 pub fn solve_part_1(input_grid: &mut Grid) -> Count {
-    eprintln!("{}x{}", input_grid.width, input_grid.height);
-    eprintln!("{:?}", input_grid.tree_positions);
+    //eprintln!("{}x{}", input_grid.width, input_grid.height);
+    //eprintln!("{:?}", input_grid.tree_positions);
     let mut count = 0;
     let s = usize::min(input_grid.height, input_grid.width);
     for s in 2..=s {
         let rect = Rect::new(s, s);
-        eprintln!("rect {rect:?}");
+        //eprintln!("rect {rect:?}");
         count += input_grid.rect_overlaps(&rect);
     }
     count
@@ -299,7 +299,7 @@ impl Grid {
         let mut count = 0;
         for offs_x in 0..=(self.width - rect.width) {
             for offs_y in 0..=(self.width - rect.width) {
-                eprintln!("offset: {offs_x}, {offs_y}");
+                //eprintln!("offset: {offs_x}, {offs_y}");
                 let x0 = 1 + offs_x;
                 let x1 = offs_x + rect.width;
                 let y0 = 1 + offs_y;
