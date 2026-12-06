@@ -215,8 +215,16 @@ solution_printer!(
 /// assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
 /// ```
 pub fn solve_part_1(input_grid: &mut Grid) -> Count {
-    eprintln!("{input_grid:?}");
-    unimplemented!()
+    eprintln!("{}x{}", input_grid.width, input_grid.height);
+    eprintln!("{:?}", input_grid.tree_positions);
+    let s = usize::min(input_grid.height, input_grid.width);
+    let rect = Rect::new(s, s);
+    eprintln!("{rect:?}");
+    let mut count = 0;
+    if input_grid.rect_overlaps(&rect, 0, 0) {
+        count += 1;
+    }
+    count
 }
 
 pub type Width = usize;
@@ -284,6 +292,28 @@ impl Grid {
             height: num_lines_started,
             tree_positions,
         }
+    }
+    fn rect_overlaps(&self, rect: &Rect, offs_x: Width, offs_y: Height) -> bool {
+        let x0 = 1 + offs_x;
+        let x1 = offs_x + rect.width;
+        let y0 = 1 + offs_y;
+        let y1 = offs_y + rect.height;
+        self.tree_positions.contains(&(x0, y0))
+            && self.tree_positions.contains(&(x1, y0))
+            && self.tree_positions.contains(&(x0, y1))
+            && self.tree_positions.contains(&(x1, y1))
+    }
+}
+
+#[derive(Debug)]
+pub struct Rect {
+    width: Width,
+    height: Height,
+}
+
+impl Rect {
+    fn new(width: Width, height: Height) -> Self {
+        Self { width, height }
     }
 }
 
