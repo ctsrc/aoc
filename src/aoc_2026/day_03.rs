@@ -511,7 +511,7 @@ pub fn input_generator(input: &'static str) -> Grid {
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_2};
-/// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 1548);
 /// ```
 pub fn solve_part_2(input_grid: &mut Grid) -> Count {
     let mut count = 0;

@@ -14,11 +14,11 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 
 ### 2026
 
-| Day | Puzzle name                     | Part 1 in Rust         | Part 2 in Rust         |
-|-----|---------------------------------|------------------------|------------------------|
+| Day | Puzzle name                     | Part 1 in Rust         | Part 2 in Rust        |
+|-----|---------------------------------|------------------------|-----------------------|
 |   1 | [Dusty Shed][2026D01]           | [Solved][2026D01P1] ⭐ | [Solved][2026D01P2] ⭐ |
 |   2 | [Fulminating Farmland][2026D02] | [Solved][2026D02P1] ⭐ | [Solved][2026D02P2] ⭐ |
-|   3 | [Foggy Forest][2026D03]         | [Solved][2026D03P1] ⭐ | [Pending][2026D03P2]   |
+|   3 | [Foggy Forest][2026D03]         | [Solved][2026D03P1] ⭐ | [Solved][2026D03P2] ⭐ |
 
 ### 2019
 
