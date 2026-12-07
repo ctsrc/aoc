@@ -16,6 +16,8 @@
 
 //! ### Day 4: Perilous Pier
 //!
+//! <https://adventofcode.com/2026/day/4>
+//!
 //! The ever-growing train slowly rolls to a stop near an array
 //! of shipping containers at the top secret North Pole
 //! [port](https://en.wikipedia.org/wiki/Container_port).
