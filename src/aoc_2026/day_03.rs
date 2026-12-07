@@ -315,6 +315,38 @@ impl Grid {
         }
         count
     }
+
+    /// Sweep and rotate rect over grid and count number of places where all four corners hit a "tree".
+    fn rect_overlaps_rotating(&self, rect: &Rect) -> Count {
+        eprintln!("rect: {}x{}", rect.width, rect.height);
+        let mut count = 0;
+        for offs_x in 0..=(self.width - rect.width) {
+            for offs_y in 0..=(self.width - rect.width) {
+                for rotational_shift in 0..(rect.width - 1) {
+                    eprintln!("offset: {offs_x}, {offs_y}, rotational shift: {rotational_shift}");
+                    let x0 = 1 + offs_x + rotational_shift;
+                    let y0 = 1 + offs_y;
+
+                    let x1 = offs_x + rect.width;
+                    let y1 = 1 + offs_y + rotational_shift;
+
+                    let x2 = offs_x + rect.width - rotational_shift;
+                    let y2 = offs_y + rect.height;
+
+                    let x3 = 1 + offs_x;
+                    let y3 = offs_y + rect.height - rotational_shift;
+                    if self.tree_positions.contains(&(x0, y0))
+                        && self.tree_positions.contains(&(x1, y1))
+                        && self.tree_positions.contains(&(x2, y2))
+                        && self.tree_positions.contains(&(x3, y3))
+                    {
+                        count += 1;
+                    }
+                }
+            }
+        }
+        count
+    }
 }
 
 #[derive(Debug)]
@@ -479,8 +511,15 @@ pub fn input_generator(input: &'static str) -> Grid {
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
+/// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2(_input_grid: &mut Grid) -> Count {
-    unimplemented!()
+pub fn solve_part_2(input_grid: &mut Grid) -> Count {
+    let mut count = 0;
+    let s = usize::min(input_grid.height, input_grid.width);
+    for s in 2..=s {
+        let rect = Rect::new(s, s);
+        count += input_grid.rect_overlaps_rotating(&rect);
+    }
+
+    count
 }
