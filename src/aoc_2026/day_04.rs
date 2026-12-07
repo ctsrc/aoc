@@ -126,7 +126,7 @@ solution_printer!(
 /// //     so far unique 1110000000 (bool)
 /// //            repeat 1231231231 (base 16)
 /// // rgb               rgbrgbrgbr yes
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 6);
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 3);
 /// ```
 ///
 /// ```
@@ -208,19 +208,63 @@ where
     T: Iterator<Item = Barcode>,
 {
     let mut total_count = 0;
-    for barcode in input_barcodes {
-        for match_len in 1..(barcode.len()) {
-            let chunked_barcode: Vec<_> = barcode.chunks(match_len).collect();
-            eprintln!("{match_len} {chunked_barcode:?}");
-            // TODO: Check all chunks against each-other and see if there are any
-            //       "conflicting" Some(...) values. (I.e. different colors for same positions.)
-            //       If there is no conflict, use this match_len value as Count for that barcode.
-            //       If there is conflict, continue to next inner iteration.
+    'all_barcodes: for barcode in input_barcodes {
+        'one_barcode: for match_len in 1..(barcode.len()) {
+            let mut chunked_barcode: Vec<_> = barcode.chunks(match_len).collect();
+            // Check all chunks against each-other and see if there are any
+            // "conflicting" Some(...) values. (I.e. different colors for same positions.)
+            'check_chunks: loop {
+                // Take the last chunk. This way we know that the one taken is equal length or shorter than the others.
+                //
+                // For example, given [a,b,c,d,e,f,g]
+                // and a chunk size ("match_len") of 3
+                // we have [[a,b,c],[d,e,f],[g]], and so we:
+                //   1) take [g] and compare it against [a,b,c], and then [g] against [d,e,f]
+                //   2) take [d,e,f] and compare it against [a,b,c]
+                //   3) take [a,b,c] and have nothing left to compare against
+                //
+                // Unwrap: The "for match_len ..." guarantees that barcode length is non-zero here
+                let popped_chunk = chunked_barcode.pop().unwrap();
+                // We look at length of remaining chunks to decide when to end the innermost loop.
+                // (Point 3 in the above example.)
+                if chunked_barcode.is_empty() {
+                    break 'check_chunks;
+                }
+                eprintln!("{match_len} {chunked_barcode:?} {popped_chunk:?}");
+
+                // If there is conflict, continue with next chunking size for same barcode if there are any
+                if conflicts(&chunked_barcode, popped_chunk) {
+                    continue 'one_barcode;
+                }
+            }
+            // If there were no conflicts, use this match_len value as Count for that barcode.
+            {
+                total_count += match_len;
+                continue 'all_barcodes;
+            }
         }
         // if no shorter pattern was found for this barcode, the minimal pattern length is the whole length of that barcode.
         total_count += barcode.len();
     }
     total_count
+}
+
+fn conflicts(chunked_barcode: &[&[Option<Color>]], popped_chunk: &[Option<Color>]) -> bool {
+    for remaining_chunk in chunked_barcode {
+        let pairs_to_compare = std::iter::zip(*remaining_chunk, popped_chunk);
+        'compare_pairs: for (a, b) in pairs_to_compare {
+            if a.is_none() || b.is_none() {
+                // 'None' does not conflict with anything.
+                // Our use of 'None' here corresponds to a '?' in the original barcodes input.
+                continue 'compare_pairs;
+            }
+            if a != b {
+                // Different desired colors in same position found.
+                return true;
+            }
+        }
+    }
+    false
 }
 
 pub type Count = usize;
