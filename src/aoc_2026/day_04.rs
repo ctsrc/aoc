@@ -1,0 +1,232 @@
+/*
+ * Copyright (c) 2026 Erik Nordstrøm <erik@nordstroem.no>
+ *
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+
+//! ### Day 4: Perilous Pier
+//!
+//! The ever-growing train slowly rolls to a stop near an array
+//! of shipping containers at the top secret North Pole
+//! [port](https://en.wikipedia.org/wiki/Container_port).
+//! Although these containers surely hold many useful things,
+//! the Elves are specifically looking for a shipment of *parabolas*.
+//!
+//! The shipping containers are normally well-organized, but things
+//! have fallen into mild disarray due to the recent weather.
+//! Even the barcodes on the shipping containers have been
+//! too damaged to read clearly!
+//!
+//! You'll need to repair the shipping container barcodes
+//! before you can track down the parabolas.
+
+/// You go to make a list of all of the existing barcodes, but one of the Elves
+/// seems to have anticipated this situation and has already put together the list
+/// (your puzzle input) for you.
+pub const INPUT: &str = include_str!("../../input/2026/day04.txt");
+
+solution_printer!(
+    4,
+    print_solution,
+    input_generator,
+    INPUT,
+    solve_part_1,
+    solve_part_2
+);
+
+/// ### Part One
+///
+/// Each line of text in the list represents a single *barcode*. Barcodes consist
+/// of an ordered list of any of six colors:
+/// *red* (`r`), *orange* (`o`), *yellow* (`y`), *green* (`g`), *blue* (`b`), and *violet* (`v`).
+///
+/// However, none of the barcodes are in good condition, and parts of the barcodes
+/// can't be read at all; whenever a color can't be determined,
+/// a question mark (`?`) is given instead.
+///
+/// For example:
+///
+/// ```text
+/// rgbrgbrgbr
+/// ?rv
+/// o??v???y
+/// ??bg?v??
+/// ??b?????
+/// ???
+/// ```
+///
+/// Because of the damage, all of the barcodes need to be reprinted.
+/// There is a barcode printer available, but it costs money to use
+/// due to a licensing agreement nobody can quite remember.
+///
+/// Strangely, the barcode printer charges money *per instruction*
+/// and *not* based on the length of the barcode being printed.
+/// Each instruction consists of a single color, and once you push "print",
+/// it will *repeat that list of instructions* until it has produced
+/// a barcode of the desired length. (Once a barcode is printed,
+/// the printer's memory is cleared automatically,
+/// so you can't reuse instructions between barcodes.)
+///
+/// So, to produce the barcode `rgbrgbrgbr`, you *could* provide
+/// the printer with the instructions `rgbrgbrgbr`, but that would
+/// be more expensive than necessary. Instead, you'll need to give it
+/// the *shortest sequence of instructions* possible. If you provide
+/// the printer with merely `rgb`, then it will repeat that sequence
+/// until the correct length is reached, producing exactly the desired
+/// output of `rgbrgbrgbr` (the final `gb` or any future `rgb`s are cut off
+/// automatically). So, the fewest instructions you could give the barcode
+/// printer to produce `rgbrgbrgbr` is `3`.
+///
+/// The next barcode, `?rv`, contains an *illegible color*.
+/// These colors probably weren't important anyway, so you can have
+/// the barcode printer produce *any color you like* in those positions.
+/// So, while instructions like `orv` would cause the barcode to produce output
+/// matching the two known colors in the correct positions, you can be more efficient;
+/// the instructions `vr` would cost only `2` and produce the barcode `vrv`
+/// (cutting off the next `rvrvrvr...`), matching all of the known colors
+/// in the barcode you're trying to replace.
+///
+/// The barcode `o??v???y` requires a minimum of *five* instructions
+/// to reproduce, such as `ovyvo`. These instructions would cause
+/// the barcode printer to produce `ovyvoovy`.
+///
+/// The barcode `??bg?v??` requires a minimum of *four* instructions;
+/// one way to do this is with `bvbg`, producing `bvbgbvbg`.
+///
+/// The barcode `??b?????` requires a minimum of *one* instruction,
+/// `b`, which produces `bbbbbbbb`.
+///
+/// The fully-illegible barcode `???` can be replaced by sending the printer
+/// *any* instructions, so the minimum number of required instructions is *one*
+/// (like, for example, `r`, which would produce `rrr`).
+///
+/// So, in this example, the total number of instructions required to produce
+/// every barcode is `16` (3 + 2 + 5 + 4 + 1 + 1).
+///
+/// Figure out the fewest number of instructions required to reprint each barcode
+/// in the list. *What is the total number of required instructions?*
+///
+/// ### Example inputs, and their corresponding expected outputs, as doctests
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "rgbrgbrgbr";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 6);
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "?rv";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "o??v???y";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 5);
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "??bg?v??";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 4);
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "??b?????";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// let example_input = "???";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// ```
+///
+/// ### Solution for given input file
+///
+/// (Input varies for different AoC users. This one is for the input file for my user.)
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_1};
+/// //assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
+/// ```
+pub fn solve_part_1<T>(input_barcodes: &mut T) -> Count
+where
+    T: Iterator<Item = Barcode>,
+{
+    for barcode in input_barcodes {
+        eprintln!("{barcode:?}");
+    }
+    unimplemented!()
+}
+
+pub type Count = usize;
+pub type Barcode = Vec<Option<Color>>;
+#[derive(Debug, Eq, PartialEq, Hash)]
+pub enum Color {
+    Red,
+    Orange,
+    Yellow,
+    Green,
+    Blue,
+    Violet,
+}
+impl Color {
+    fn from_char(c: char) -> Option<Color> {
+        match c {
+            'r' => Some(Color::Red),
+            'o' => Some(Color::Orange),
+            'y' => Some(Color::Yellow),
+            'g' => Some(Color::Green),
+            'b' => Some(Color::Blue),
+            'v' => Some(Color::Violet),
+            _ => None,
+        }
+    }
+}
+
+/// Convert input string to typed data.
+pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
+    input.trim().lines().map(|l| {
+        l.chars()
+            .map(|color_char| Color::from_char(color_char))
+            .collect()
+    })
+}
+
+/// ### Part Two
+///
+/// ### Example inputs, and their corresponding expected outputs, as doctests
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_2};
+/// //let example_input = "";
+/// //assert_eq!(solve_part_2(&mut input_generator(example_input)), unimplemented!());
+/// ```
+///
+/// ### Solution for given input file
+///
+/// (Input varies for different AoC users. This one is for the input file for my user.)
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_2};
+/// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
+/// ```
+pub fn solve_part_2<T>(_input_barcodes: &mut T) -> Count
+where
+    T: Iterator<Item = Barcode>,
+{
+    unimplemented!()
+}
