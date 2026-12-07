@@ -230,7 +230,7 @@ where
                 if chunked_barcode.is_empty() {
                     break 'check_chunks;
                 }
-                eprintln!("{match_len} {chunked_barcode:?} {popped_chunk:?}");
+                //eprintln!("{match_len} {chunked_barcode:?} {popped_chunk:?}");
 
                 // If there is conflict, continue with next chunking size for same barcode if there are any
                 if conflicts(&chunked_barcode, popped_chunk) {
