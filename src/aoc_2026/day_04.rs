@@ -125,6 +125,7 @@ solution_printer!(
 /// //        occurrence 1112223334 (base 16)
 /// //     so far unique 1110000000 (bool)
 /// //            repeat 1231231231 (base 16)
+/// // rgb               rgbrgbrgbr yes
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 6);
 /// ```
 ///
@@ -135,6 +136,8 @@ solution_printer!(
 /// //        occurrence _11 (base 16)
 /// //     so far unique _11 (bool)
 /// //            repeat _23 (base 16)
+/// // rv                rvr
+/// // vr                vrv yes
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
 /// ```
 ///
@@ -145,6 +148,20 @@ solution_printer!(
 /// //        occurrence 1__1___1 (base 16)
 /// //     so far unique 1__1___1 (bool)
 /// //            repeat 1__4___8 (base 16)
+/// //
+/// // At the *very least* the pattern must be as long as the unique number of colors. Here: 3.
+/// //
+/// // Pattern length: 3
+/// //                   o?? v?? ?y <- overlapping "o" and "v" in position 1 for pattern length 3
+/// // ovy               ovy ovy ov
+/// // oyv               oyv oyv oy
+/// //
+/// // Pattern length: 4
+/// //                   o??v ???y <- overlapping "v" and "y" in position 4 for pattern length 4
+/// // ovyo              ...
+/// //
+/// // Pattern length: 5
+/// //                   o??v? ??y <- groups not overlapping any "locked" colors
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 5);
 /// ```
 ///
