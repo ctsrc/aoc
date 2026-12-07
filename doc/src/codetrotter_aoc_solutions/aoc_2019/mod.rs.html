@@ -55,31 +55,37 @@ data-theme="dark"></script><meta name="rustdoc-vars" data-root-path="../../../" 
   </details>
 </nav>
 
-<nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">codetrotter_aoc_solutions/aoc_2019/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">pub mod </span>day_01;
-<a href=#2 id=2 data-nosnippet>2</a><span class="kw">pub mod </span>day_02;
-<a href=#3 id=3 data-nosnippet>3</a><span class="kw">pub mod </span>day_03;
-<a href=#4 id=4 data-nosnippet>4</a><span class="kw">pub mod </span>day_04;
-<a href=#5 id=5 data-nosnippet>5</a><span class="kw">pub mod </span>day_05;
-<a href=#6 id=6 data-nosnippet>6</a><span class="kw">pub mod </span>day_06;
-<a href=#7 id=7 data-nosnippet>7</a><span class="kw">pub mod </span>day_07;
-<a href=#8 id=8 data-nosnippet>8</a><span class="kw">pub mod </span>day_08;
-<a href=#9 id=9 data-nosnippet>9</a><span class="kw">pub mod </span>day_09;
-<a href=#10 id=10 data-nosnippet>10</a><span class="comment">/*
-<a href=#11 id=11 data-nosnippet>11</a>pub mod day_10;
-<a href=#12 id=12 data-nosnippet>12</a>pub mod day_11;
-<a href=#13 id=13 data-nosnippet>13</a>pub mod day_12;
-<a href=#14 id=14 data-nosnippet>14</a>pub mod day_13;
-<a href=#15 id=15 data-nosnippet>15</a>pub mod day_14;
-<a href=#16 id=16 data-nosnippet>16</a>pub mod day_15;
-<a href=#17 id=17 data-nosnippet>17</a>pub mod day_16;
-<a href=#18 id=18 data-nosnippet>18</a>pub mod day_17;
-<a href=#19 id=19 data-nosnippet>19</a>pub mod day_18;
-<a href=#20 id=20 data-nosnippet>20</a>pub mod day_19;
-<a href=#21 id=21 data-nosnippet>21</a>pub mod day_20;
-<a href=#22 id=22 data-nosnippet>22</a>pub mod day_21;
-<a href=#23 id=23 data-nosnippet>23</a>pub mod day_22;
-<a href=#24 id=24 data-nosnippet>24</a>pub mod day_23;
-<a href=#25 id=25 data-nosnippet>25</a>pub mod day_24;
-<a href=#26 id=26 data-nosnippet>26</a>pub mod day_25;
-<a href=#27 id=27 data-nosnippet>27</a>*/
+<nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">codetrotter_aoc_solutions/aoc_2019/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! ## Advent of Code 2019 solutions
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! My solutions for [Advent of Code 2019](https://adventofcode.com/2019) in Rust.
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Source on GitHub: &lt;https://github.com/ctsrc/aoc/tree/master/src/aoc_2019&gt;
+<a href=#6 id=6 data-nosnippet>6</a>
+<a href=#7 id=7 data-nosnippet>7</a></span><span class="kw">pub mod </span>day_01;
+<a href=#8 id=8 data-nosnippet>8</a><span class="kw">pub mod </span>day_02;
+<a href=#9 id=9 data-nosnippet>9</a><span class="kw">pub mod </span>day_03;
+<a href=#10 id=10 data-nosnippet>10</a><span class="kw">pub mod </span>day_04;
+<a href=#11 id=11 data-nosnippet>11</a><span class="kw">pub mod </span>day_05;
+<a href=#12 id=12 data-nosnippet>12</a><span class="kw">pub mod </span>day_06;
+<a href=#13 id=13 data-nosnippet>13</a><span class="kw">pub mod </span>day_07;
+<a href=#14 id=14 data-nosnippet>14</a><span class="kw">pub mod </span>day_08;
+<a href=#15 id=15 data-nosnippet>15</a><span class="kw">pub mod </span>day_09;
+<a href=#16 id=16 data-nosnippet>16</a><span class="comment">/*
+<a href=#17 id=17 data-nosnippet>17</a>pub mod day_10;
+<a href=#18 id=18 data-nosnippet>18</a>pub mod day_11;
+<a href=#19 id=19 data-nosnippet>19</a>pub mod day_12;
+<a href=#20 id=20 data-nosnippet>20</a>pub mod day_13;
+<a href=#21 id=21 data-nosnippet>21</a>pub mod day_14;
+<a href=#22 id=22 data-nosnippet>22</a>pub mod day_15;
+<a href=#23 id=23 data-nosnippet>23</a>pub mod day_16;
+<a href=#24 id=24 data-nosnippet>24</a>pub mod day_17;
+<a href=#25 id=25 data-nosnippet>25</a>pub mod day_18;
+<a href=#26 id=26 data-nosnippet>26</a>pub mod day_19;
+<a href=#27 id=27 data-nosnippet>27</a>pub mod day_20;
+<a href=#28 id=28 data-nosnippet>28</a>pub mod day_21;
+<a href=#29 id=29 data-nosnippet>29</a>pub mod day_22;
+<a href=#30 id=30 data-nosnippet>30</a>pub mod day_23;
+<a href=#31 id=31 data-nosnippet>31</a>pub mod day_24;
+<a href=#32 id=32 data-nosnippet>32</a>pub mod day_25;
+<a href=#33 id=33 data-nosnippet>33</a>*/
 </span></code></pre></div></section></main></body></html>

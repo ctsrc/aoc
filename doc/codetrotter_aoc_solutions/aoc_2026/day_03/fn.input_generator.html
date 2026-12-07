@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Convert input string to typed data."><title>input_generator in codetrotter_aoc_solutions::aoc_2026::day_03 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-0c87338a.css"><script id="default-settings" 
+data-use_system_theme="false"
+data-theme="dark"></script><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="codetrotter_aoc_solutions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0 (b940084d7 2026-09-28)" data-channel="1.99.0" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"><style>
+  .dr-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 2.25rem; display: flex; align-items: center; gap: 0.75rem; padding: 0 0.75rem; background: #262626; color: #cfcfcf; font: 13px/1 sans-serif; border-bottom: 1px solid #3a3a3a; }
+  .dr-brand { color: #e6e6e6; font-weight: 600; }
+  .dr-menu { position: relative; }
+  .dr-menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem; border: 1px solid #4a4a4a; border-radius: 4px; background: #333; color: #e6e6e6; }
+  .dr-menu > summary::-webkit-details-marker { display: none; }
+  .dr-menu > summary::after { content: "▾"; font-size: 0.8rem; color: #aaa; }
+  .dr-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 30rem; max-height: 70vh; overflow: auto; background: #222; color: #cfcfcf; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); font-size: 13px; }
+  .dr-head { padding: 0.75rem 1rem; border-bottom: 1px solid #3a3a3a; }
+  .dr-head h4 { margin: 0; font-size: 1rem; color: #e6e6e6; }
+  .dr-head p { margin: 0.25rem 0 0; color: #9a9a9a; }
+  .dr-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .dr-row + .dr-row { border-top: 1px solid #3a3a3a; }
+  .dr-cell { padding: 0.75rem 1rem; }
+  .dr-cell + .dr-cell { border-left: 1px solid #3a3a3a; }
+  .dr-cell h5 { margin: 0 0 0.35rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; }
+  .dr-cell ul { list-style: none; margin: 0; padding: 0; }
+  .dr-cell li { padding: 0.12rem 0; }
+  .dr-cell a { color: #7fb8ff; text-decoration: none; }
+  .dr-cell a:hover { text-decoration: underline; }
+  .dr-cell b { color: #e6e6e6; }
+  .dr-scroll { max-height: 9rem; overflow: auto; }
+  body { padding-top: 2.25rem; }
+  .sidebar { top: 2.25rem; height: calc(100vh - 2.25rem); }
+</style>
+
+</head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="dr-bar">
+  <span class="dr-brand">Docs</span>
+  <details class="dr-menu">
+    <summary>codetrotter_aoc_solutions</summary>
+    <div class="dr-panel">
+      <div class="dr-head">
+        <h4>codetrotter_aoc_solutions</h4>
+        <p>Advent of Code Solutions · License: <a href="https://spdx.org/licenses/ISC">ISC</a></p>
+      </div>
+      <div class="dr-row">
+        <div class="dr-cell">
+          <h5>Links</h5>
+          <ul>
+            <li><a href="https://github.com/ctsrc/aoc">Repository</a></li>
+            <li><a href="https://crates.io/crates/codetrotter_aoc_solutions">crates.io</a></li>
+            <li><a href="https://docs.rs/crate/codetrotter_aoc_solutions/">docs.rs crate page</a></li>
+          </ul>
+        </div>
+        <div class="dr-cell">
+          <h5>Owners</h5>
+          <ul>
+            <li><a href="https://crates.io/users/ctsrc">ctsrc</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+</nav>
+
+<rustdoc-topbar><h2><a href="#">input_generator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../codetrotter_aoc_solutions/index.html">codetrotter_<wbr>aoc_<wbr>solutions</a><span class="version">0.12.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In codetrotter_<wbr>aoc_<wbr>solutions::<wbr>aoc_<wbr>2026::<wbr>day_<wbr>03</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">codetrotter_aoc_solutions</a>::<wbr><a href="../index.html">aoc_2026</a>::<wbr><a href="index.html">day_03</a></div><h1>Function <span class="fn">input_<wbr>generator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/codetrotter_aoc_solutions/aoc_2026/day_03.rs.html#365-367">Source</a> </span></div><pre class="rust item-decl"><code>pub fn input_generator(input: &amp;'static <a class="primitive" href="https://doc.rust-lang.org/1.99.0/std/primitive.str.html">str</a>) -&gt; <a class="struct" href="struct.Grid.html" title="struct codetrotter_aoc_solutions::aoc_2026::day_03::Grid">Grid</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Convert input string to typed data.</p>
+</div></details></section></div></main></body></html>

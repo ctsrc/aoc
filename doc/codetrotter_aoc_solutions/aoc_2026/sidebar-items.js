@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["day_01","day_02"]};
+window.SIDEBAR_ITEMS = {"mod":["day_01","day_02","day_03"]};
