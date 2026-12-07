@@ -207,10 +207,20 @@ pub fn solve_part_1<T>(input_barcodes: &mut T) -> Count
 where
     T: Iterator<Item = Barcode>,
 {
+    let mut total_count = 0;
     for barcode in input_barcodes {
-        eprintln!("{barcode:?}");
+        for match_len in 1..(barcode.len()) {
+            let chunked_barcode: Vec<_> = barcode.chunks(match_len).collect();
+            eprintln!("{match_len} {chunked_barcode:?}");
+            // TODO: Check all chunks against each-other and see if there are any
+            //       "conflicting" Some(...) values. (I.e. different colors for same positions.)
+            //       If there is no conflict, use this match_len value as Count for that barcode.
+            //       If there is conflict, continue to next inner iteration.
+        }
+        // if no shorter pattern was found for this barcode, the minimal pattern length is the whole length of that barcode.
+        total_count += barcode.len();
     }
-    unimplemented!()
+    total_count
 }
 
 pub type Count = usize;
@@ -240,11 +250,10 @@ impl Color {
 
 /// Convert input string to typed data.
 pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
-    input.trim().lines().map(|l| {
-        l.chars()
-            .map(|color_char| Color::from_char(color_char))
-            .collect()
-    })
+    input
+        .trim()
+        .lines()
+        .map(|l| l.chars().map(Color::from_char).collect())
 }
 
 /// ### Part Two
