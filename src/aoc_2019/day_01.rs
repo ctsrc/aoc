@@ -49,7 +49,7 @@
 /// The Fuel Counter-Upper needs to know the total fuel requirement.  To find
 /// it, individually calculate the fuel needed for the mass of each module
 /// (your puzzle input), then add together all the fuel values.
-pub const INPUT: &str = include_str!("../../input/2019/day1.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day01.txt");
 
 solution_printer!(
     1,

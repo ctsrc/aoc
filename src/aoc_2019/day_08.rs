@@ -28,7 +28,7 @@
 
 /// The Elf responsible for the rover takes a picture of the password
 /// (your puzzle input) and sends it to you via the Digital Sending Network.
-pub const INPUT: &str = include_str!("../../input/2019/day8.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day08.txt");
 
 solution_printer!(
     8,

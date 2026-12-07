@@ -26,7 +26,7 @@
 /// are connected to a central port and extend outward on a grid.  You trace the
 /// path each wire takes as it leaves the central port, one wire per line of
 /// text (your puzzle input).
-pub const INPUT: &str = include_str!("../../input/2019/day3.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day03.txt");
 
 solution_printer!(
     3,

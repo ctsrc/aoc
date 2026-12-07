@@ -47,7 +47,7 @@
 /// (to the waypoint directly in front of it), while an instruction of `r`
 /// would cause it to travel a distance of `6`
 /// before it found the next *red* waypoint.
-pub const INPUT: &str = include_str!("../../input/2026/day2.txt");
+pub const INPUT: &str = include_str!("../../input/2026/day02.txt");
 
 use std::collections::HashMap;
 

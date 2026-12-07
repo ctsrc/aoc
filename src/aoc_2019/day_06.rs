@@ -22,7 +22,7 @@
 /// navigation in space often involves transferring between orbits, the orbit
 /// maps here are useful for finding efficient routes between, for example, you
 /// and Santa. You download a map of the local orbits (your puzzle input).
-pub const INPUT: &str = include_str!("../../input/2019/day6.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day06.txt");
 
 use std::collections::HashMap;
 

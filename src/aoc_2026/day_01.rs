@@ -51,7 +51,7 @@
 /// on the train before it can depart. All of the crates, tanks, boxes, and bins are
 /// labeled with the ID number of the type of thing they contain; the Elves have even
 /// found *a list of each container's ID number* (your puzzle input) for you to reference.
-pub const INPUT: &str = include_str!("../../input/2026/day1.txt");
+pub const INPUT: &str = include_str!("../../input/2026/day01.txt");
 
 use std::collections::HashMap;
 

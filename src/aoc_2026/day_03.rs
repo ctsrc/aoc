@@ -33,7 +33,7 @@
 ///
 /// That's where you come in. The Elves hand you a map of all of the trees
 /// in the area (your puzzle input).
-pub const INPUT: &str = include_str!("../../input/2026/day3.txt");
+pub const INPUT: &str = include_str!("../../input/2026/day03.txt");
 
 use std::collections::HashSet;
 

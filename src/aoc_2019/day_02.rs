@@ -112,7 +112,7 @@
 /// *before running the program*, replace position `1` with the value `12` and
 /// replace position `2` with the value `2`. *What value is left at position `0`*
 /// after the program halts?
-pub const INPUT: &str = include_str!("../../input/2019/day2.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day02.txt");
 
 solution_printer!(
     2,

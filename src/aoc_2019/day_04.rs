@@ -19,7 +19,7 @@
 //! <https://adventofcode.com/2019/day/4>
 
 /// Puzzle input
-pub const INPUT: &str = include_str!("../../input/2019/day4.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day04.txt");
 
 solution_printer!(
     4,

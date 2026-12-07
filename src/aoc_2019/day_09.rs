@@ -28,7 +28,7 @@
 /// While BOOST (your puzzle input) is capable of boosting your sensors, for
 /// tenuous safety reasons, it refuses to do so until the computer it runs on
 /// passes some checks to demonstrate it is a *complete Intcode computer*.
-pub const INPUT: &str = include_str!("../../input/2019/day9.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day09.txt");
 
 use std::collections::HashMap;
 use std::convert::TryFrom;

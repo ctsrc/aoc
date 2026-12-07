@@ -24,7 +24,7 @@
 
 /// The Thermal Environment Supervision Terminal (TEST) starts by running a
 /// *diagnostic program* (your puzzle input).
-pub const INPUT: &str = include_str!("../../input/2019/day5.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day05.txt");
 
 solution_printer!(
     5,

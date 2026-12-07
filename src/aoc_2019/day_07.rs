@@ -50,7 +50,7 @@
 /// input signal, compute the correct output signal, and supply it back to the
 /// amplifier with an output instruction. (If the amplifier has not yet
 /// received an input signal, it waits until one arrives.)
-pub const INPUT: &str = include_str!("../../input/2019/day7.txt");
+pub const INPUT: &str = include_str!("../../input/2019/day07.txt");
 
 use std::sync::mpsc;
 use std::sync::mpsc::{Receiver, Sender};
