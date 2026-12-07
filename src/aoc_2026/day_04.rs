@@ -120,37 +120,61 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 123456789a (base 16)
 /// let example_input = "rgbrgbrgbr";
+/// //        occurrence 1112223334 (base 16)
+/// //     so far unique 1110000000 (bool)
+/// //            repeat 1231231231 (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 6);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 123 (base 16)
 /// let example_input = "?rv";
+/// //        occurrence _11 (base 16)
+/// //     so far unique _11 (bool)
+/// //            repeat _23 (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 12345678 (base 16)
 /// let example_input = "o??v???y";
+/// //        occurrence 1__1___1 (base 16)
+/// //     so far unique 1__1___1 (bool)
+/// //            repeat 1__4___8 (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 5);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 12345678 (base 16)
 /// let example_input = "??bg?v??";
+/// //        occurrence __11_1__ (base 16)
+/// //     so far unique __11_1__ (bool)
+/// //            repeat __34_6__ (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 4);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 12345678 (base 16)
 /// let example_input = "??b?????";
+/// //        occurrence __1_____ (base 16)
+/// //     so far unique __1_____ (bool)
+/// //            repeat __3_____ (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
 /// ```
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// //          position 123 (base 16)
 /// let example_input = "???";
+/// //        occurrence ___ (base 16)
+/// //     so far unique ___ (bool)
+/// //            repeat ___ (base 16)
 /// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
 /// ```
 ///
