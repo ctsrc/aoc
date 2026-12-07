@@ -74,7 +74,7 @@ https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/
 ## Running tests
 
 ```bash
-cargo test
+cargo test --release
 ```
 
 ## Clippy lints
@@ -88,13 +88,13 @@ cargo clippy --all-targets --all-features -- -Dwarnings
 ### Running solution for highest day number solved
 
 ```bash
-cargo run
+cargo run --release
 ```
 
 ### Running solutions for all solved days with both parts
 
 ```bash
-cargo run -- -a
+cargo run --release -- -a
 ```
 
 ### Running solutions for selected days
@@ -102,32 +102,32 @@ cargo run -- -a
 Both parts of some day, for example day 3
 
 ```bash
-cargo run -- days 3
+cargo run --release -- days 3
 ```
 
 Part one of some day, for example day 3 part 1
 
 ```bash
-cargo run -- days 3.1
+cargo run --release -- days 3.1
 ```
 
 Part two of some day, for example day 3 part 2
 
 ```bash
-cargo run -- days 3.2
+cargo run --release -- days 3.2
 ```
 
 Both parts of each of multiple days, for example days 1, 2 and 3
 
 ```bash
-cargo run -- days 1 2 3
+cargo run --release -- days 1 2 3
 ```
 
 Selected parts of multiple days, for example day 3 part 1
 and day 2 part 2 along with both parts of day 1.
 
 ```bash
-cargo run -- days 3.1 2.2 1
+cargo run --release -- days 3.1 2.2 1
 ```
 
 [2026D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/
