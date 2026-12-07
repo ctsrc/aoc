@@ -318,12 +318,12 @@ impl Grid {
 
     /// Sweep and rotate rect over grid and count number of places where all four corners hit a "tree".
     fn rect_overlaps_rotating(&self, rect: &Rect) -> Count {
-        eprintln!("rect: {}x{}", rect.width, rect.height);
+        //eprintln!("rect: {}x{}", rect.width, rect.height);
         let mut count = 0;
         for offs_x in 0..=(self.width - rect.width) {
             for offs_y in 0..=(self.width - rect.width) {
                 for rotational_shift in 0..(rect.width - 1) {
-                    eprintln!("offset: {offs_x}, {offs_y}, rotational shift: {rotational_shift}");
+                    //eprintln!("offset: {offs_x}, {offs_y}, rotational shift: {rotational_shift}");
                     let x0 = 1 + offs_x + rotational_shift;
                     let y0 = 1 + offs_y;
 
