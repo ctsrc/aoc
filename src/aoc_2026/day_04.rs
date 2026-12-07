@@ -269,7 +269,7 @@ fn conflicts(chunked_barcode: &[&[Option<Color>]], popped_chunk: &[Option<Color>
 
 pub type Count = usize;
 pub type Barcode = Vec<Option<Color>>;
-#[derive(Debug, Eq, PartialEq, Hash)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub enum Color {
     Red,
     Orange,
@@ -302,12 +302,50 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
 
 /// ### Part Two
 ///
+/// You give the Elves the barcode printer instructions, but there seems
+/// to have been a miscommunication. That document they gave you wasn't a list
+/// of barcodes - it was *one barcode*. They aren't sure how all the
+/// random newlines got in there.
+///
+/// Start by removing all of the newlines in your document; this will leave you
+/// with the actual, very long barcode that needs reprinting. For example,
+/// suppose you were originally given this document:
+///
+/// ```text
+/// rro??
+/// ?g
+/// ?g???
+/// ??r?????
+/// ??g?
+/// ??
+/// yy?v?o
+/// ???v
+/// b?g??
+/// ?y??v?or
+/// ????r?o
+/// ??
+/// ?????
+/// ?r??v?r
+/// ```
+///
+/// Removing the extra whitespace leaves you with this long barcode:
+///
+/// ```text
+/// rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
+/// ```
+///
+/// You still need to find the shortest sequence of instructions which causes
+/// the printer to eventually produce the barcode. In this example, this requires
+/// a minimum of `16` instructions, such as `rrovbrgogryybvro`.
+///
+/// *What is the fewest number of instructions required to reprint the single giant barcode?*
+///
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_2};
-/// //let example_input = "";
-/// //assert_eq!(solve_part_2(&mut input_generator(example_input)), unimplemented!());
+/// let example_input = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
+/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 16);
 /// ```
 ///
 /// ### Solution for given input file
@@ -318,9 +356,50 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_2};
 /// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2<T>(_input_barcodes: &mut T) -> Count
+pub fn solve_part_2<T>(input_barcodes: &mut T) -> Count
 where
     T: Iterator<Item = Barcode>,
 {
-    unimplemented!()
+    // FIXME: Would be nicer to have a separate input generator
+    //        for pt. 2 that strips newlines right off the bat. But I'm lazy, so.
+    let input_barcodes: Vec<_> = input_barcodes.collect();
+    let input_barcode: Vec<_> = input_barcodes.concat();
+
+    //eprintln!("{:?}", input_barcode);
+
+    'the_barcode: for match_len in 1..(input_barcode.len()) {
+        let mut chunked_barcode: Vec<_> = input_barcode.chunks(match_len).collect();
+        // Check all chunks against each-other and see if there are any
+        // "conflicting" Some(...) values. (I.e. different colors for same positions.)
+        'check_chunks: loop {
+            // Take the last chunk. This way we know that the one taken is equal length or shorter than the others.
+            //
+            // For example, given [a,b,c,d,e,f,g]
+            // and a chunk size ("match_len") of 3
+            // we have [[a,b,c],[d,e,f],[g]], and so we:
+            //   1) take [g] and compare it against [a,b,c], and then [g] against [d,e,f]
+            //   2) take [d,e,f] and compare it against [a,b,c]
+            //   3) take [a,b,c] and have nothing left to compare against
+            //
+            // Unwrap: The "for match_len ..." guarantees that barcode length is non-zero here
+            let popped_chunk = chunked_barcode.pop().unwrap();
+            // We look at length of remaining chunks to decide when to end the innermost loop.
+            // (Point 3 in the above example.)
+            if chunked_barcode.is_empty() {
+                break 'check_chunks;
+            }
+            //eprintln!("{match_len} {chunked_barcode:?} {popped_chunk:?}");
+
+            // If there is conflict, continue with next chunking size for same barcode if there are any
+            if conflicts(&chunked_barcode, popped_chunk) {
+                continue 'the_barcode;
+            }
+        }
+        // If there were no conflicts, use this match_len value as Count for that barcode.
+        {
+            return match_len;
+        }
+    }
+
+    input_barcode.len()
 }
