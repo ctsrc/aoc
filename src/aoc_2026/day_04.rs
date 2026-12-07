@@ -201,7 +201,7 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_1};
-/// //assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 7954);
 /// ```
 pub fn solve_part_1<T>(input_barcodes: &mut T) -> Count
 where

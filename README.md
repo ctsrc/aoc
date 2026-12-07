@@ -16,11 +16,12 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 
 ### 2026
 
-| Day | Puzzle name                     | Part 1 in Rust         | Part 2 in Rust        |
-|-----|---------------------------------|------------------------|-----------------------|
+| Day | Puzzle name                     | Part 1 in Rust         | Part 2 in Rust         |
+|-----|---------------------------------|------------------------|------------------------|
 |   1 | [Dusty Shed][2026D01]           | [Solved][2026D01P1] ⭐ | [Solved][2026D01P2] ⭐ |
 |   2 | [Fulminating Farmland][2026D02] | [Solved][2026D02P1] ⭐ | [Solved][2026D02P2] ⭐ |
 |   3 | [Foggy Forest][2026D03]         | [Solved][2026D03P1] ⭐ | [Solved][2026D03P2] ⭐ |
+|   4 | [Perilous Pier][2026D04]        | [Solved][2026D04P1] ⭐ | Pending                |
 
 ### 2019
 
@@ -133,6 +134,7 @@ cargo run --release -- days 3.1 2.2 1
 [2026D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/
 [2026D02]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_02/
 [2026D03]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_03/
+[2026D04]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_04/
 
 [2026D01P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/fn.solve_part_1.html
 [2026D01P2]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/fn.solve_part_2.html
@@ -140,6 +142,8 @@ cargo run --release -- days 3.1 2.2 1
 [2026D02P2]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_02/fn.solve_part_2.html
 [2026D03P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_03/fn.solve_part_1.html
 [2026D03P2]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_03/fn.solve_part_2.html
+[2026D04P1]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_04/fn.solve_part_1.html
+[2026D04P2]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_04/fn.solve_part_2.html
 
 [2019D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/
 [2019D02]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_02/
