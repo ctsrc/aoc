@@ -80,7 +80,7 @@ cargo test --release
 ## Clippy lints
 
 ```bash
-cargo clippy --all-targets --all-features -- -Dwarnings
+cargo clippy --all-targets --all-features --release -- -Dwarnings
 ```
 
 ## Running solutions
