@@ -21,7 +21,7 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 |   1 | [Dusty Shed][2026D01]           | [Solved][2026D01P1] ⭐ | [Solved][2026D01P2] ⭐ |
 |   2 | [Fulminating Farmland][2026D02] | [Solved][2026D02P1] ⭐ | [Solved][2026D02P2] ⭐ |
 |   3 | [Foggy Forest][2026D03]         | [Solved][2026D03P1] ⭐ | [Solved][2026D03P2] ⭐ |
-|   4 | [Perilous Pier][2026D04]        | [Solved][2026D04P1] ⭐ | Pending                |
+|   4 | [Perilous Pier][2026D04]        | [Solved][2026D04P1] ⭐ | [Solved][2026D04P2] ⭐ |
 
 ### 2019
 

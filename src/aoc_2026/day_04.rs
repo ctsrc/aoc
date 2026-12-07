@@ -354,7 +354,7 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_2};
-/// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 1755);
 /// ```
 pub fn solve_part_2<T>(input_barcodes: &mut T) -> Count
 where
