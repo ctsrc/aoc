@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Part One"><title>solve_part_1 in codetrotter_aoc_solutions::aoc_2026::day_04 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-0c87338a.css"><script id="default-settings" 
+data-use_system_theme="false"
+data-theme="dark"></script><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="codetrotter_aoc_solutions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.0 (b940084d7 2026-09-28)" data-channel="1.99.0" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"><style>
+  .dr-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 2.25rem; display: flex; align-items: center; gap: 0.75rem; padding: 0 0.75rem; background: #262626; color: #cfcfcf; font: 13px/1 sans-serif; border-bottom: 1px solid #3a3a3a; }
+  .dr-brand { color: #e6e6e6; font-weight: 600; }
+  .dr-menu { position: relative; }
+  .dr-menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem; border: 1px solid #4a4a4a; border-radius: 4px; background: #333; color: #e6e6e6; }
+  .dr-menu > summary::-webkit-details-marker { display: none; }
+  .dr-menu > summary::after { content: "▾"; font-size: 0.8rem; color: #aaa; }
+  .dr-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 30rem; max-height: 70vh; overflow: auto; background: #222; color: #cfcfcf; border: 1px solid #444; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); font-size: 13px; }
+  .dr-head { padding: 0.75rem 1rem; border-bottom: 1px solid #3a3a3a; }
+  .dr-head h4 { margin: 0; font-size: 1rem; color: #e6e6e6; }
+  .dr-head p { margin: 0.25rem 0 0; color: #9a9a9a; }
+  .dr-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .dr-row + .dr-row { border-top: 1px solid #3a3a3a; }
+  .dr-cell { padding: 0.75rem 1rem; }
+  .dr-cell + .dr-cell { border-left: 1px solid #3a3a3a; }
+  .dr-cell h5 { margin: 0 0 0.35rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; }
+  .dr-cell ul { list-style: none; margin: 0; padding: 0; }
+  .dr-cell li { padding: 0.12rem 0; }
+  .dr-cell a { color: #7fb8ff; text-decoration: none; }
+  .dr-cell a:hover { text-decoration: underline; }
+  .dr-cell b { color: #e6e6e6; }
+  .dr-scroll { max-height: 9rem; overflow: auto; }
+  body { padding-top: 2.25rem; }
+  .sidebar { top: 2.25rem; height: calc(100vh - 2.25rem); }
+</style>
+
+</head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="dr-bar">
+  <span class="dr-brand">Docs</span>
+  <details class="dr-menu">
+    <summary>codetrotter_aoc_solutions</summary>
+    <div class="dr-panel">
+      <div class="dr-head">
+        <h4>codetrotter_aoc_solutions</h4>
+        <p>Advent of Code Solutions · License: <a href="https://spdx.org/licenses/ISC">ISC</a></p>
+      </div>
+      <div class="dr-row">
+        <div class="dr-cell">
+          <h5>Links</h5>
+          <ul>
+            <li><a href="https://github.com/ctsrc/aoc">Repository</a></li>
+            <li><a href="https://crates.io/crates/codetrotter_aoc_solutions">crates.io</a></li>
+            <li><a href="https://docs.rs/crate/codetrotter_aoc_solutions/">docs.rs crate page</a></li>
+          </ul>
+        </div>
+        <div class="dr-cell">
+          <h5>Owners</h5>
+          <ul>
+            <li><a href="https://crates.io/users/ctsrc">ctsrc</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+</nav>
+
+<rustdoc-topbar><h2><a href="#">solve_part_1</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../codetrotter_aoc_solutions/index.html">codetrotter_<wbr>aoc_<wbr>solutions</a><span class="version">0.13.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">solve_<wbr>part_<wbr>1</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#part-one" title="Part One">Part One</a></li><li><a href="#example-inputs-and-their-corresponding-expected-outputs-as-doctests" title="Example inputs, and their corresponding expected outputs, as doctests">Example inputs, and their corresponding expected outputs, as doctests</a></li><li><a href="#solution-for-given-input-file" title="Solution for given input file">Solution for given input file</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In codetrotter_<wbr>aoc_<wbr>solutions::<wbr>aoc_<wbr>2026::<wbr>day_<wbr>04</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">codetrotter_aoc_solutions</a>::<wbr><a href="../index.html">aoc_2026</a>::<wbr><a href="index.html">day_04</a></div><h1>Function <span class="fn">solve_<wbr>part_<wbr>1</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/codetrotter_aoc_solutions/aoc_2026/day_04.rs.html#206-250">Source</a> </span></div><pre class="rust item-decl"><code>pub fn solve_part_1&lt;T&gt;(input_barcodes: <a class="primitive" href="https://doc.rust-lang.org/1.99.0/std/primitive.reference.html">&amp;mut T</a>) -&gt; <a class="type" href="type.Count.html" title="type codetrotter_aoc_solutions::aoc_2026::day_04::Count">Count</a><div class="where">where
+    T: <a class="trait" href="https://doc.rust-lang.org/1.99.0/core/iter/traits/iterator/trait.Iterator.html" title="trait core::iter::traits::iterator::Iterator">Iterator</a>&lt;Item = <a class="type" href="type.Barcode.html" title="type codetrotter_aoc_solutions::aoc_2026::day_04::Barcode">Barcode</a>&gt;,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h4 id="part-one"><a class="doc-anchor" href="#part-one">§</a>Part One</h4>
+<p>Each line of text in the list represents a single <em>barcode</em>. Barcodes consist
+of an ordered list of any of six colors:
+<em>red</em> (<code>r</code>), <em>orange</em> (<code>o</code>), <em>yellow</em> (<code>y</code>), <em>green</em> (<code>g</code>), <em>blue</em> (<code>b</code>), and <em>violet</em> (<code>v</code>).</p>
+<p>However, none of the barcodes are in good condition, and parts of the barcodes
+can’t be read at all; whenever a color can’t be determined,
+a question mark (<code>?</code>) is given instead.</p>
+<p>For example:</p>
+<div class="example-wrap"><pre class="language-text"><code>rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???</code></pre></div>
+<p>Because of the damage, all of the barcodes need to be reprinted.
+There is a barcode printer available, but it costs money to use
+due to a licensing agreement nobody can quite remember.</p>
+<p>Strangely, the barcode printer charges money <em>per instruction</em>
+and <em>not</em> based on the length of the barcode being printed.
+Each instruction consists of a single color, and once you push “print”,
+it will <em>repeat that list of instructions</em> until it has produced
+a barcode of the desired length. (Once a barcode is printed,
+the printer’s memory is cleared automatically,
+so you can’t reuse instructions between barcodes.)</p>
+<p>So, to produce the barcode <code>rgbrgbrgbr</code>, you <em>could</em> provide
+the printer with the instructions <code>rgbrgbrgbr</code>, but that would
+be more expensive than necessary. Instead, you’ll need to give it
+the <em>shortest sequence of instructions</em> possible. If you provide
+the printer with merely <code>rgb</code>, then it will repeat that sequence
+until the correct length is reached, producing exactly the desired
+output of <code>rgbrgbrgbr</code> (the final <code>gb</code> or any future <code>rgb</code>s are cut off
+automatically). So, the fewest instructions you could give the barcode
+printer to produce <code>rgbrgbrgbr</code> is <code>3</code>.</p>
+<p>The next barcode, <code>?rv</code>, contains an <em>illegible color</em>.
+These colors probably weren’t important anyway, so you can have
+the barcode printer produce <em>any color you like</em> in those positions.
+So, while instructions like <code>orv</code> would cause the barcode to produce output
+matching the two known colors in the correct positions, you can be more efficient;
+the instructions <code>vr</code> would cost only <code>2</code> and produce the barcode <code>vrv</code>
+(cutting off the next <code>rvrvrvr...</code>), matching all of the known colors
+in the barcode you’re trying to replace.</p>
+<p>The barcode <code>o??v???y</code> requires a minimum of <em>five</em> instructions
+to reproduce, such as <code>ovyvo</code>. These instructions would cause
+the barcode printer to produce <code>ovyvoovy</code>.</p>
+<p>The barcode <code>??bg?v??</code> requires a minimum of <em>four</em> instructions;
+one way to do this is with <code>bvbg</code>, producing <code>bvbgbvbg</code>.</p>
+<p>The barcode <code>??b?????</code> requires a minimum of <em>one</em> instruction,
+<code>b</code>, which produces <code>bbbbbbbb</code>.</p>
+<p>The fully-illegible barcode <code>???</code> can be replaced by sending the printer
+<em>any</em> instructions, so the minimum number of required instructions is <em>one</em>
+(like, for example, <code>r</code>, which would produce <code>rrr</code>).</p>
+<p>So, in this example, the total number of instructions required to produce
+every barcode is <code>16</code> (3 + 2 + 5 + 4 + 1 + 1).</p>
+<p>Figure out the fewest number of instructions required to reprint each barcode
+in the list. <em>What is the total number of required instructions?</em></p>
+<h4 id="example-inputs-and-their-corresponding-expected-outputs-as-doctests"><a class="doc-anchor" href="#example-inputs-and-their-corresponding-expected-outputs-as-doctests">§</a>Example inputs, and their corresponding expected outputs, as doctests</h4>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 123456789a (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"rgbrgbrgbr"</span>;
+<span class="comment">//        occurrence 1112223334 (base 16)
+//     so far unique 1110000000 (bool)
+//            repeat 1231231231 (base 16)
+// rgb               rgbrgbrgbr yes
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">3</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 123 (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"?rv"</span>;
+<span class="comment">//        occurrence _11 (base 16)
+//     so far unique _11 (bool)
+//            repeat _23 (base 16)
+// rv                rvr
+// vr                vrv yes
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">2</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 12345678 (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"o??v???y"</span>;
+<span class="comment">//        occurrence 1__1___1 (base 16)
+//     so far unique 1__1___1 (bool)
+//            repeat 1__4___8 (base 16)
+//
+// At the *very least* the pattern must be as long as the unique number of colors. Here: 3.
+//
+// Pattern length: 3
+//                   o?? v?? ?y &lt;- overlapping "o" and "v" in position 1 for pattern length 3
+// ovy               ovy ovy ov
+// oyv               oyv oyv oy
+//
+// Pattern length: 4
+//                   o??v ???y &lt;- overlapping "v" and "y" in position 4 for pattern length 4
+// ovyo              ...
+//
+// Pattern length: 5
+//                   o??v? ??y &lt;- groups not overlapping any "locked" colors
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">5</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 12345678 (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"??bg?v??"</span>;
+<span class="comment">//        occurrence __11_1__ (base 16)
+//     so far unique __11_1__ (bool)
+//            repeat __34_6__ (base 16)
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">4</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 12345678 (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"??b?????"</span>;
+<span class="comment">//        occurrence __1_____ (base 16)
+//     so far unique __1_____ (bool)
+//            repeat __3_____ (base 16)
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">1</span>);</code></pre></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">//          position 123 (base 16)
+</span><span class="kw">let </span>example_input = <span class="string">"???"</span>;
+<span class="comment">//        occurrence ___ (base 16)
+//     so far unique ___ (bool)
+//            repeat ___ (base 16)
+</span><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(example_input)), <span class="number">1</span>);</code></pre></div><h4 id="solution-for-given-input-file"><a class="doc-anchor" href="#solution-for-given-input-file">§</a>Solution for given input file</h4>
+<p>(Input varies for different AoC users. This one is for the input file for my user.)</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(solve_part_1(<span class="kw-2">&amp;mut </span>input_generator(INPUT)), <span class="number">7954</span>);</code></pre></div></div></details></section></div></main></body></html>
