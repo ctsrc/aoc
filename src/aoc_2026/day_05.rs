@@ -225,7 +225,7 @@ impl Button {
                     let octal_digit = display_value_remain & 0b111;
                     display_value_remain = display_value_remain >> 3;
 
-                    eprintln!("{display_value_remain} {octal_digit} {octal_digit_n}");
+                    //eprintln!("{display_value_remain} {octal_digit} {octal_digit_n}");
 
                     result += octal_digit * 10_u64.pow(octal_digit_n);
 
