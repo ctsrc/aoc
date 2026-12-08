@@ -68,6 +68,9 @@
 ///     `[bksp]` again would leave the value as `0`.
 pub const INPUT: &str = include_str!("../../input/2026/day05.txt");
 
+use std::error::Error;
+use std::fmt;
+use std::num::{NonZeroU64, ParseIntError};
 use std::str::FromStr;
 
 solution_printer!(
@@ -155,47 +158,77 @@ pub type DisplayValue = u64;
 pub enum Button {
     Append(u64),
     Multiply(u64),
-    Divide(u64),
+    Divide(NonZeroU64),
     Replace(u64, u64),
     Octalize,
     RemoveRightmostDigit,
 }
 
+#[derive(Debug)]
+pub enum ParseButtonError {
+    MissingBrackets(String),
+    UnknownButton(String),
+    InvalidNumber {
+        input: String,
+        source: ParseIntError,
+    },
+    DivideByZero,
+}
+
+impl fmt::Display for ParseButtonError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::MissingBrackets(s) => {
+                write!(f, "expected a button wrapped in '[' and ']', got {s:?}")
+            }
+            Self::UnknownButton(s) => write!(f, "unknown button: {s}"),
+            Self::InvalidNumber { input, .. } => write!(f, "invalid number: {input:?}"),
+            Self::DivideByZero => write!(f, "cannot divide by zero"),
+        }
+    }
+}
+
+impl Error for ParseButtonError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        match self {
+            Self::InvalidNumber { source, .. } => Some(source),
+            _ => None,
+        }
+    }
+}
+
+fn parse_number(s: &str) -> Result<u64, ParseButtonError> {
+    s.parse().map_err(|source| ParseButtonError::InvalidNumber {
+        input: s.to_owned(),
+        source,
+    })
+}
+
 impl FromStr for Button {
-    type Err = String;
+    type Err = ParseButtonError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let button_value = s
-            .strip_circumfix('[', ']')
-            .ok_or_else(|| format!("Missing circumfix '[' ']': {s}"))?;
-        if button_value == "oct" {
+        let inner = s
+            .strip_prefix('[')
+            .and_then(|rest| rest.strip_suffix(']'))
+            .ok_or_else(|| ParseButtonError::MissingBrackets(s.to_owned()))?;
+
+        if inner == "oct" {
             Ok(Self::Octalize)
-        } else if button_value == "bksp" {
+        } else if inner == "bksp" {
             Ok(Self::RemoveRightmostDigit)
-        } else if let Some(button_value_number) = button_value.strip_prefix('/') {
-            button_value_number
-                .parse()
-                .map_err(|e| format!("Failed to parse number: {e}"))
-                .map(Self::Divide)
-        } else if let Some(button_value_number) = button_value.strip_prefix('*') {
-            button_value_number
-                .parse()
-                .map_err(|e| format!("Failed to parse number: {e}"))
-                .map(Self::Multiply)
-        } else if button_value.chars().all(|c| c.is_ascii_digit()) {
-            button_value
-                .parse()
-                .map_err(|e| format!("Failed to parse number: {e}"))
-                .map(Self::Append)
-        } else if let Some((from, to)) = button_value.split_once("->") {
-            Ok(Self::Replace(
-                from.parse()
-                    .map_err(|e| format!("Failed to parse number: {e}"))?,
-                to.parse()
-                    .map_err(|e| format!("Failed to parse number: {e}"))?,
-            ))
+        } else if let Some(n) = inner.strip_prefix('/') {
+            let divisor =
+                NonZeroU64::new(parse_number(n)?).ok_or(ParseButtonError::DivideByZero)?;
+            Ok(Self::Divide(divisor))
+        } else if let Some(n) = inner.strip_prefix('*') {
+            Ok(Self::Multiply(parse_number(n)?))
+        } else if inner.chars().all(|c| c.is_ascii_digit()) {
+            Ok(Self::Append(parse_number(inner)?))
+        } else if let Some((from, to)) = inner.split_once("->") {
+            Ok(Self::Replace(parse_number(from)?, parse_number(to)?))
         } else {
-            Err(format!("Unknown button value: {button_value}"))
+            Err(ParseButtonError::UnknownButton(inner.to_owned()))
         }
     }
 }
@@ -320,6 +353,7 @@ where
 
 #[cfg(test)]
 mod tests {
+    use std::num::NonZero;
     use test_case::test_case;
 
     use super::{Button, DisplayValue, input_generator};
@@ -330,7 +364,7 @@ mod tests {
         let expected_output_buttons = [
             Button::Append(9),
             Button::Multiply(9),
-            Button::Divide(2),
+            Button::Divide(NonZero::new(2).unwrap()),
             Button::Replace(1, 9),
             Button::Octalize,
             Button::RemoveRightmostDigit,
@@ -344,8 +378,8 @@ mod tests {
     #[test_case(Button::Append(3), 3, 33)]
     #[test_case(Button::Multiply(11), 0, 0)]
     #[test_case(Button::Multiply(11), 123, 1353)]
-    #[test_case(Button::Divide(7), 118, 16)]
-    #[test_case(Button::Divide(7), 16, 2)]
+    #[test_case(Button::Divide(NonZero::new(7).unwrap()), 118, 16)]
+    #[test_case(Button::Divide(NonZero::new(7).unwrap()), 16, 2)]
     #[test_case(Button::Replace(1, 8), 101, 808)]
     #[test_case(Button::Replace(0, 8), 0, 8)]
     #[test_case(Button::Octalize, 123, 173)]
