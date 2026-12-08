@@ -12,5 +12,5 @@ edition = "2024"
 default-run = "aoc"
 
 [dependencies]
-clap = { version = "2.33.0", default-features = false, features = ["yaml"] }
+clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
 chrono = "0.4.10"

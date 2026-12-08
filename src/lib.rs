@@ -68,40 +68,74 @@ macro_rules! debug_log {
 pub mod aoc_2019;
 pub mod aoc_2026;
 
-pub const AOC_SOLUTION_PRINTERS: &[fn(Part) -> std::io::Result<()>] = &[
-    // 2019
-    aoc_2019::day_01::print_solution,
-    aoc_2019::day_02::print_solution,
-    aoc_2019::day_03::print_solution,
-    aoc_2019::day_04::print_solution,
-    aoc_2019::day_05::print_solution,
-    aoc_2019::day_06::print_solution,
-    aoc_2019::day_07::print_solution,
-    aoc_2019::day_08::print_solution,
-    aoc_2019::day_09::print_solution,
-    // 2026
-    aoc_2026::day_01::print_solution,
-    aoc_2026::day_02::print_solution,
-    aoc_2026::day_03::print_solution,
-    aoc_2026::day_04::print_solution,
-    aoc_2026::day_05::print_solution,
+pub type PrintSolution = fn(Part) -> std::io::Result<()>;
+
+/// All implemented solutions for one Advent of Code year.
+/// `days[n - 1]` is the printer for day `n`.
+pub struct Year {
+    pub year: u16,
+    pub days: &'static [PrintSolution],
+}
+
+impl Year {
+    /// Number of implemented days (the highest day number available).
+    pub fn day_count(&self) -> usize {
+        self.days.len()
+    }
+
+    /// Printer for a 1-based day number, if it is implemented.
+    pub fn day(&self, day: usize) -> Option<PrintSolution> {
+        day.checked_sub(1)
+            .and_then(|index| self.days.get(index))
+            .copied()
+    }
+}
+
+pub const YEARS: &[Year] = &[
+    Year {
+        year: 2019,
+        days: &[
+            aoc_2019::day_01::print_solution,
+            aoc_2019::day_02::print_solution,
+            aoc_2019::day_03::print_solution,
+            aoc_2019::day_04::print_solution,
+            aoc_2019::day_05::print_solution,
+            aoc_2019::day_06::print_solution,
+            aoc_2019::day_07::print_solution,
+            aoc_2019::day_08::print_solution,
+            aoc_2019::day_09::print_solution,
+        ],
+    },
+    Year {
+        year: 2026,
+        days: &[
+            aoc_2026::day_01::print_solution,
+            aoc_2026::day_02::print_solution,
+            aoc_2026::day_03::print_solution,
+            aoc_2026::day_04::print_solution,
+            aoc_2026::day_05::print_solution,
+        ],
+    },
 ];
 
-#[derive(PartialEq)]
+/// Looks up a year's solutions by its number.
+pub fn find_year(year: u16) -> Option<&'static Year> {
+    YEARS.iter().find(|y| y.year == year)
+}
+
+/// The most recent year that has solutions.
+pub fn latest_year() -> &'static Year {
+    YEARS
+        .iter()
+        .max_by_key(|y| y.year)
+        .expect("at least one year must be registered in YEARS")
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Part {
     One,
     Two,
     Both,
-}
-
-impl std::convert::From<&str> for Part {
-    fn from(part_num_str: &str) -> Self {
-        match part_num_str {
-            "1" => Self::One,
-            "2" => Self::Two,
-            _ => panic!("Unknown part {}", part_num_str),
-        }
-    }
 }
 
 impl std::fmt::Display for Part {

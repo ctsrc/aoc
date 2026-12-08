@@ -84,51 +84,42 @@ cargo test --release
 cargo clippy --all-targets --all-features --release -- -Dwarnings
 ```
 
-## Running solutions
+## Usage
 
-### Running solution for highest day number solved
+### Most recent day available of latest year available
 
-```bash
+```zsh
 cargo run --release
 ```
 
+### Last implemented day of a given year
+
+Example: Year 2019.
+
+```zsh
+cargo run --release -- -y 2019
+```
+
+### Specific days and parts
+
+Example: Year 2019 day 3 (both parts), and day 5 part 2.
+
+```zsh
+cargo run --release -- -y 2019 3 5.2
+```
+
 ### Running solutions for all solved days with both parts
+
+Every implemented solution, all years.
 
 ```bash
 cargo run --release -- -a
 ```
 
-### Running solutions for selected days
-
-Both parts of some day, for example day 3
+Example: Every implemented solution for year 2026.
 
 ```bash
-cargo run --release -- days 3
-```
-
-Part one of some day, for example day 3 part 1
-
-```bash
-cargo run --release -- days 3.1
-```
-
-Part two of some day, for example day 3 part 2
-
-```bash
-cargo run --release -- days 3.2
-```
-
-Both parts of each of multiple days, for example days 1, 2 and 3
-
-```bash
-cargo run --release -- days 1 2 3
-```
-
-Selected parts of multiple days, for example day 3 part 1
-and day 2 part 2 along with both parts of day 1.
-
-```bash
-cargo run --release -- days 3.1 2.2 1
+cargo run --release -- -a -y 2026
 ```
 
 [2026D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2026/day_01/
