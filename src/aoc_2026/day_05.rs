@@ -128,8 +128,8 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_05::{input_generator, solve_part_1};
-/// //let example_input = "";
-/// //assert_eq!(solve_part_1(&mut input_generator(example_input)), unimplemented!());
+/// let example_input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 4268);
 /// ```
 ///
 /// ### Solution for given input file
@@ -145,6 +145,30 @@ where
     T: Iterator<Item = ()>,
 {
     unimplemented!()
+}
+
+pub type DisplayValue = u64;
+
+pub enum Button {
+    Append(u64),
+    Multiply(u64),
+    Divide(u64),
+    Replace(u64, u64),
+    Octalize,
+    RemoveRightmostDigit,
+}
+
+impl Button {
+    pub fn press(self, display_value: DisplayValue) -> DisplayValue {
+        match self {
+            Button::Append(a) => display_value * 10 + a,
+            Button::Multiply(m) => display_value * m,
+            Button::Divide(d) => display_value / d,
+            Button::Replace(_a, _b) => unimplemented!(),
+            Button::Octalize => unimplemented!(),
+            Button::RemoveRightmostDigit => display_value / 10,
+        }
+    }
 }
 
 /// Convert input string to typed data.
@@ -175,4 +199,28 @@ where
     T: Iterator<Item = ()>,
 {
     unimplemented!()
+}
+
+#[cfg(test)]
+mod tests {
+    use test_case::test_case;
+
+    use super::{Button, DisplayValue};
+
+    #[test_case(Button::Append(3), 0, 3)]
+    #[test_case(Button::Append(3), 3, 33)]
+    #[test_case(Button::Multiply(11), 0, 0)]
+    #[test_case(Button::Multiply(11), 123, 1353)]
+    #[test_case(Button::Divide(7), 118, 16)]
+    #[test_case(Button::Divide(7), 16, 2)]
+    #[test_case(Button::Replace(1, 8), 101, 808)]
+    #[test_case(Button::Replace(0, 8), 0, 8)]
+    #[test_case(Button::Octalize, 123, 173)]
+    #[test_case(Button::Octalize, 173, 255)]
+    #[test_case(Button::RemoveRightmostDigit, 26, 2)]
+    #[test_case(Button::RemoveRightmostDigit, 2, 0)]
+    #[test_case(Button::RemoveRightmostDigit, 0, 0)]
+    fn press_button(button: Button, display_value: DisplayValue, expected: DisplayValue) {
+        assert_eq!(button.press(display_value), expected);
+    }
 }
