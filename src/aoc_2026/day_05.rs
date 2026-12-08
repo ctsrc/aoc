@@ -163,14 +163,21 @@ impl Button {
         match self {
             Button::Append(a) => {
                 if a > 9 {
-                    // For now we only care to handle appending of digits 0 to 9, not bigger numbers.
-                    panic!("Out of bounds: {}", a);
+                    // For now, we only care to handle appending of digits 0 to 9, not bigger numbers.
+                    panic!("Out of bounds: {a}");
                 }
                 display_value * 10 + a
             }
             Button::Multiply(m) => display_value * m,
             Button::Divide(d) => display_value / d,
-            Button::Replace(_a, _b) => unimplemented!(),
+            Button::Replace(a, b) => {
+                if a > 9 || b > 9 {
+                    // For now, we only care to handle replacing of digits 0 to 9, not bigger numbers.
+                    panic!("Out of bounds: {a}, {b}");
+                }
+
+                unimplemented!()
+            }
             Button::Octalize => unimplemented!(),
             Button::RemoveRightmostDigit => display_value / 10,
         }
