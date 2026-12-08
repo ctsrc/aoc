@@ -15,3 +15,4 @@ default-run = "aoc"
 clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
 chrono = "0.4.45"
 test-case = "*"
+thiserror = "2.0.21"

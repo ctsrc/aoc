@@ -68,10 +68,10 @@
 ///     `[bksp]` again would leave the value as `0`.
 pub const INPUT: &str = include_str!("../../input/2026/day05.txt");
 
-use std::error::Error;
-use std::fmt;
 use std::num::{NonZeroU64, ParseIntError};
 use std::str::FromStr;
+
+use thiserror::Error;
 
 solution_printer!(
     5,
@@ -164,37 +164,22 @@ pub enum Button {
     RemoveRightmostDigit,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Error)]
 pub enum ParseButtonError {
+    #[error("expected a button wrapped in '[' and ']', got {0:?}")]
     MissingBrackets(String),
+
+    #[error("unknown button: {0}")]
     UnknownButton(String),
+
+    #[error("invalid number: {input:?}")]
     InvalidNumber {
         input: String,
         source: ParseIntError,
     },
+
+    #[error("cannot divide by zero")]
     DivideByZero,
-}
-
-impl fmt::Display for ParseButtonError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::MissingBrackets(s) => {
-                write!(f, "expected a button wrapped in '[' and ']', got {s:?}")
-            }
-            Self::UnknownButton(s) => write!(f, "unknown button: {s}"),
-            Self::InvalidNumber { input, .. } => write!(f, "invalid number: {input:?}"),
-            Self::DivideByZero => write!(f, "cannot divide by zero"),
-        }
-    }
-}
-
-impl Error for ParseButtonError {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match self {
-            Self::InvalidNumber { source, .. } => Some(source),
-            _ => None,
-        }
-    }
 }
 
 fn parse_number(s: &str) -> Result<u64, ParseButtonError> {
