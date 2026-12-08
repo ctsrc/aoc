@@ -161,7 +161,13 @@ pub enum Button {
 impl Button {
     pub fn press(self, display_value: DisplayValue) -> DisplayValue {
         match self {
-            Button::Append(a) => display_value * 10 + a,
+            Button::Append(a) => {
+                if a > 9 {
+                    // For now we only care to handle appending of digits 0 to 9, not bigger numbers.
+                    panic!("Out of bounds: {}", a);
+                }
+                display_value * 10 + a
+            }
             Button::Multiply(m) => display_value * m,
             Button::Divide(d) => display_value / d,
             Button::Replace(_a, _b) => unimplemented!(),
