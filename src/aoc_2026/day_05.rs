@@ -212,22 +212,22 @@ impl FromStr for Button {
             .strip_circumfix('[', ']')
             .ok_or_else(|| ParseButtonError::MissingBrackets(s.to_owned()))?;
 
-        if inner == "oct" {
-            Ok(Self::Octalize)
-        } else if inner == "bksp" {
-            Ok(Self::RemoveRightmostDigit)
-        } else if let Some(n) = inner.strip_prefix('/') {
-            let divisor =
-                NonZeroU64::new(parse_number(n)?).ok_or(ParseButtonError::DivideByZero)?;
-            Ok(Self::Divide(divisor))
-        } else if let Some(n) = inner.strip_prefix('*') {
-            Ok(Self::Multiply(parse_number(n)?))
-        } else if inner.chars().all(|c| c.is_ascii_digit()) {
-            Ok(Self::Append(parse_number(inner)?))
-        } else if let Some((from, to)) = inner.split_once("->") {
-            Ok(Self::Replace(parse_number(from)?, parse_number(to)?))
-        } else {
-            Err(ParseButtonError::UnknownButton(inner.to_owned()))
+        match inner {
+            "oct" => Ok(Self::Octalize),
+            "bksp" => Ok(Self::RemoveRightmostDigit),
+            _ if let Some(n) = inner.strip_prefix('/') => {
+                let divisor = parse_number(n)?;
+                let divisor = NonZeroU64::new(divisor).ok_or(ParseButtonError::DivideByZero)?;
+                Ok(Self::Divide(divisor))
+            }
+            _ if let Some(n) = inner.strip_prefix('*') => Ok(Self::Multiply(parse_number(n)?)),
+            _ if inner.chars().all(|c| c.is_ascii_digit()) => {
+                Ok(Self::Append(parse_number(inner)?))
+            }
+            _ => match inner.split_once("->") {
+                Some((from, to)) => Ok(Self::Replace(parse_number(from)?, parse_number(to)?)),
+                None => Err(ParseButtonError::UnknownButton(inner.to_owned())),
+            },
         }
     }
 }
