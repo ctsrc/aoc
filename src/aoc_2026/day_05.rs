@@ -209,8 +209,7 @@ impl FromStr for Button {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let inner = s
-            .strip_prefix('[')
-            .and_then(|rest| rest.strip_suffix(']'))
+            .strip_circumfix('[', ']')
             .ok_or_else(|| ParseButtonError::MissingBrackets(s.to_owned()))?;
 
         if inner == "oct" {
