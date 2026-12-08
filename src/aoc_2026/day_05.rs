@@ -200,9 +200,45 @@ impl Button {
                 result
             }
             Button::Octalize => {
+                // > each digit in octal can be written as a unique three-digit binary number
                 // <https://www.wikihow.com/Convert-from-Decimal-to-Octal>
-                unimplemented!()
-            },
+
+                // 0 = 0b000
+                // 1 = 0b001
+                // 2 = 0b010
+                // 3 = 0b011
+                // 4 = 0b100
+                // 5 = 0b101
+                // 6 = 0b110
+                // 7 = 0b111
+
+                // 123 = 0o173 = 0b001111011
+                //       ^       ^
+                //       |       `- From the above quote about writing an octal digit in binary.
+                //       |
+                //       `- From the provided example in the puzzle stating 123 in base 10 is octal 173.
+
+                let mut display_value_remain = display_value;
+                let mut octal_digit_n = 0;
+                let mut result = 0;
+                'read_octal_digits: loop {
+                    let octal_digit = display_value_remain & 0b111;
+                    display_value_remain = display_value_remain >> 3;
+
+                    eprintln!("{display_value_remain} {octal_digit} {octal_digit_n}");
+
+                    result += octal_digit * 10_u64.pow(octal_digit_n);
+
+                    octal_digit_n += 1;
+
+                    if display_value_remain == 0 {
+                        // Finished looping over all digits of the number
+                        break 'read_octal_digits;
+                    }
+                }
+
+                result
+            }
             Button::RemoveRightmostDigit => display_value / 10,
         }
     }
