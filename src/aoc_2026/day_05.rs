@@ -297,7 +297,7 @@ impl Button {
                 let mut result = 0;
                 'read_octal_digits: loop {
                     let octal_digit = display_value_remain & 0b111;
-                    display_value_remain = display_value_remain >> 3;
+                    display_value_remain >>= 3;
 
                     //eprintln!("{display_value_remain} {octal_digit} {octal_digit_n}");
 
