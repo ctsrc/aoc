@@ -199,7 +199,10 @@ impl Button {
 
                 result
             }
-            Button::Octalize => unimplemented!(),
+            Button::Octalize => {
+                // <https://www.wikihow.com/Convert-from-Decimal-to-Octal>
+                unimplemented!()
+            },
             Button::RemoveRightmostDigit => display_value / 10,
         }
     }
