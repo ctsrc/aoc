@@ -68,6 +68,8 @@
 ///     `[bksp]` again would leave the value as `0`.
 pub const INPUT: &str = include_str!("../../input/2026/day05.txt");
 
+use std::str::FromStr;
+
 solution_printer!(
     5,
     print_solution,
@@ -142,13 +144,14 @@ solution_printer!(
 /// ```
 pub fn solve_part_1<T>(_inputs: &mut T) -> u64
 where
-    T: Iterator<Item = ()>,
+    T: Iterator<Item = Button>,
 {
     unimplemented!()
 }
 
 pub type DisplayValue = u64;
 
+#[derive(Debug, Copy, Clone, Eq, PartialEq)]
 pub enum Button {
     Append(u64),
     Multiply(u64),
@@ -156,6 +159,45 @@ pub enum Button {
     Replace(u64, u64),
     Octalize,
     RemoveRightmostDigit,
+}
+
+impl FromStr for Button {
+    type Err = String;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        let button_value = s
+            .strip_circumfix('[', ']')
+            .ok_or_else(|| format!("Missing circumfix '[' ']': {s}"))?;
+        if button_value == "oct" {
+            Ok(Self::Octalize)
+        } else if button_value == "bksp" {
+            Ok(Self::RemoveRightmostDigit)
+        } else if let Some(button_value_number) = button_value.strip_prefix('/') {
+            button_value_number
+                .parse()
+                .map_err(|e| format!("Failed to parse number: {e}"))
+                .map(Self::Divide)
+        } else if let Some(button_value_number) = button_value.strip_prefix('*') {
+            button_value_number
+                .parse()
+                .map_err(|e| format!("Failed to parse number: {e}"))
+                .map(Self::Multiply)
+        } else if button_value.chars().all(|c| c.is_ascii_digit()) {
+            button_value
+                .parse()
+                .map_err(|e| format!("Failed to parse number: {e}"))
+                .map(Self::Append)
+        } else if let Some((from, to)) = button_value.split_once("->") {
+            Ok(Self::Replace(
+                from.parse()
+                    .map_err(|e| format!("Failed to parse number: {e}"))?,
+                to.parse()
+                    .map_err(|e| format!("Failed to parse number: {e}"))?,
+            ))
+        } else {
+            Err(format!("Unknown button value: {button_value}"))
+        }
+    }
 }
 
 impl Button {
@@ -245,8 +287,10 @@ impl Button {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(_input: &'static str) -> impl Iterator<Item = ()> {
-    std::iter::empty()
+pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Button> {
+    input_buttons
+        .split_whitespace()
+        .map(|s| Button::from_str(s).expect("Invalid button"))
 }
 
 /// ### Part Two
@@ -269,7 +313,7 @@ pub fn input_generator(_input: &'static str) -> impl Iterator<Item = ()> {
 /// ```
 pub fn solve_part_2<T>(_inputs: &mut T) -> u64
 where
-    T: Iterator<Item = ()>,
+    T: Iterator<Item = Button>,
 {
     unimplemented!()
 }
@@ -278,7 +322,23 @@ where
 mod tests {
     use test_case::test_case;
 
-    use super::{Button, DisplayValue};
+    use super::{Button, DisplayValue, input_generator};
+
+    #[test]
+    fn parse_valid_buttons_string() {
+        let example_input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+        let expected_output_buttons = [
+            Button::Append(9),
+            Button::Multiply(9),
+            Button::Divide(2),
+            Button::Replace(1, 9),
+            Button::Octalize,
+            Button::RemoveRightmostDigit,
+        ]
+        .into_iter();
+        let output_buttons = input_generator(example_input);
+        assert!(expected_output_buttons.eq(output_buttons));
+    }
 
     #[test_case(Button::Append(3), 0, 3)]
     #[test_case(Button::Append(3), 3, 33)]
