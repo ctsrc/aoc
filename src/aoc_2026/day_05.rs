@@ -176,7 +176,28 @@ impl Button {
                     panic!("Out of bounds: {a}, {b}");
                 }
 
-                unimplemented!()
+                let mut display_value_remain = display_value;
+                let mut digit_n = 0;
+                let mut result = 0;
+                'replace_digits: loop {
+                    let cur_digit = display_value_remain % 10;
+                    display_value_remain /= 10;
+
+                    if cur_digit == a {
+                        result += b * 10_u64.pow(digit_n);
+                    } else {
+                        result += cur_digit * 10_u64.pow(digit_n);
+                    }
+
+                    digit_n += 1;
+
+                    if display_value_remain == 0 {
+                        // Finished looping over all digits of the number
+                        break 'replace_digits;
+                    }
+                }
+
+                result
             }
             Button::Octalize => unimplemented!(),
             Button::RemoveRightmostDigit => display_value / 10,
