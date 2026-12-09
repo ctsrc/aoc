@@ -106,27 +106,20 @@ fn update_lib(path: &Path, year: u32, day: u32) -> Result<(), Box<dyn Error>> {
     let year_line = format!("year: {year},");
 
     if let Some(yi) = (years_start..years_end).find(|&i| lines[i].trim() == year_line) {
-        // 3a. Year exists: insert the day into its `days` list in sorted order.
+        // 3a. Year exists: rewrite its `days` list so it contains the new entry.
         let days_start = (yi..years_end)
             .find(|&i| lines[i].trim().starts_with("days: &["))
             .ok_or("no `days` list found for this year")?;
-        let days_end = (days_start..years_end)
-            .find(|&i| lines[i].trim() == "],")
-            .ok_or("could not find the end of the `days` list")?;
-
-        if lines[days_start..days_end]
-            .iter()
-            .any(|l| l.trim() == entry)
-        {
-            println!("Day already listed in lib.rs");
+        let days_end = if lines[days_start].trim_end().ends_with("],") {
+            // Single-line form: `days: &[a, b],`
+            days_start
         } else {
-            let base_indent = lines[days_start].len() - lines[days_start].trim_start().len();
-            let indent = " ".repeat(base_indent + 4);
-            let insert_at = (days_start + 1..days_end)
-                .find(|&i| lines[i].trim() > entry.as_str())
-                .unwrap_or(days_end);
-            lines.insert(insert_at, format!("{indent}{entry}"));
-        }
+            // Multi-line form: closes with a standalone `],` line
+            (days_start..years_end)
+                .find(|&i| lines[i].trim() == "],")
+                .ok_or("could not find the end of the `days` list")?
+        };
+        rewrite_days_list(&mut lines, days_start, days_end, &entry);
     } else {
         // 3b. Year is new: add a whole `Year { ... }` block in numeric order.
         let mut block_at = years_end;
@@ -163,4 +156,42 @@ fn update_lib(path: &Path, year: u32, day: u32) -> Result<(), Box<dyn Error>> {
     out.push('\n');
     fs::write(path, out)?;
     Ok(())
+}
+
+/// Rewrites the `days` list spanning lines[start..=end] so it contains `entry`.
+/// Handles both the single-line and multi-line layouts, and always writes the
+/// list back with one entry per line, sorted. Re-running is idempotent.
+fn rewrite_days_list(lines: &mut Vec<String>, start: usize, end: usize, entry: &str) {
+    let entry = entry.trim_end_matches(',');
+
+    let first = lines[start].clone();
+    let indent = " ".repeat(first.len() - first.trim_start().len());
+
+    // Join the span into one string, then strip the `days: &[` ... `],` wrapper.
+    let joined = lines[start..=end].join(" ");
+    let body = joined
+        .trim()
+        .strip_prefix("days: &[")
+        .and_then(|s| s.trim_end().strip_suffix("],"))
+        .unwrap_or("");
+
+    let mut entries: Vec<String> = body
+        .split(',')
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if !entries.iter().any(|e| e.as_str() == entry) {
+        entries.push(entry.to_string());
+    }
+    entries.sort();
+    entries.dedup();
+
+    let mut new_lines = vec![format!("{indent}days: &[")];
+    new_lines.extend(entries.iter().map(|e| format!("{indent}    {e},")));
+    new_lines.push(format!("{indent}],"));
+
+    lines.drain(start..=end);
+    for (offset, line) in new_lines.into_iter().enumerate() {
+        lines.insert(start + offset, line);
+    }
 }
