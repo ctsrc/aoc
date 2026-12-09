@@ -53,13 +53,15 @@ fn main() -> Result<()> {
     let current_year = Utc::now().year() as u16;
 
     if let Some(year) = cli.year
-        && !(FIRST_YEAR..=current_year).contains(&year) {
-            bail!("year must be between {FIRST_YEAR} and {current_year}");
-        }
+        && !(FIRST_YEAR..=current_year).contains(&year)
+    {
+        bail!("year must be between {FIRST_YEAR} and {current_year}");
+    }
     if let Some(day) = cli.day
-        && !(1..=LAST_DAY).contains(&day) {
-            bail!("day must be between 1 and {LAST_DAY}");
-        }
+        && !(1..=LAST_DAY).contains(&day)
+    {
+        bail!("day must be between 1 and {LAST_DAY}");
+    }
 
     let wants_download = cli.all || cli.year.is_some() || cli.day.is_some();
 
@@ -179,9 +181,10 @@ fn available_days(html: &str, year: u16) -> Vec<u8> {
         let rest = &html[idx + marker.len()..];
         let digits: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
         if let Ok(day) = digits.parse::<u8>()
-            && (1..=LAST_DAY).contains(&day) {
-                days.insert(day);
-            }
+            && (1..=LAST_DAY).contains(&day)
+        {
+            days.insert(day);
+        }
     }
 
     days.into_iter().collect()
