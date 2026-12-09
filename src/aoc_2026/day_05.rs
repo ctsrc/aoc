@@ -68,9 +68,12 @@
 ///     `[bksp]` again would leave the value as `0`.
 pub const INPUT: &str = include_str!("../../input/2026/day05.txt");
 
+use std::collections::HashSet;
+use std::iter::repeat_n;
 use std::num::{NonZeroU64, ParseIntError};
 use std::str::FromStr;
 
+use itertools::Itertools;
 use thiserror::Error;
 
 solution_printer!(
@@ -145,11 +148,49 @@ solution_printer!(
 /// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_generator, solve_part_1};
 /// //assert_eq!(solve_part_1(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_1<T>(_inputs: &mut T) -> u64
+pub fn solve_part_1<T>(input_buttons: &mut T) -> u64
 where
-    T: Iterator<Item = Button>,
+    T: Iterator<Item = Button> + Clone,
 {
-    unimplemented!()
+    let mut reachable_numbers = HashSet::new();
+    // As per puzzle text, the initial starting value of 0 with no button pushes counts.
+    // Although not strictly necessary to include in terms of the final answer that sums
+    // up all the numbers we can arrive at, since adding 0 to that or not gives the same answer.
+    reachable_numbers.insert(0);
+
+    // Single button presses are straight forward. Start with 0 each time and press a single button.
+    for single_button in input_buttons.clone() {
+        let displayed_value = single_button.press(0);
+        reachable_numbers.insert(displayed_value);
+    }
+
+    // I debated whether I should manually implement combinatorics, or use itertools for it.
+    // I have decided that I consider it ok to rely on itertools in my AoC solutions.
+    // In the case of permutations, I have previously implemented similar things
+    // by hand in another language in a different situation anyway. In production code I would
+    // use itertools too. (But of course there are many libraries I would use in prod that I
+    // intentionally avoid in AoC and instead implement puzzle solutions by hand.)
+
+    // Permutations of two button presses, including using the same button twice.
+    let permutations_2 = input_buttons
+        .clone()
+        .flat_map(|n| repeat_n(n, 2).take(2))
+        .permutations(2);
+    // Permutations of two button presses, including using the same button three times.
+    let permutations_3 = input_buttons
+        .flat_map(|n| repeat_n(n, 3).take(3))
+        .permutations(3);
+
+    for button_combo in permutations_2.chain(permutations_3) {
+        eprintln!("{:?}", button_combo);
+        let mut displayed_value = 0;
+        for button in button_combo {
+            displayed_value = button.press(displayed_value);
+        }
+        reachable_numbers.insert(displayed_value);
+    }
+
+    reachable_numbers.into_iter().sum()
 }
 
 pub type DisplayValue = u64;
@@ -304,7 +345,7 @@ impl Button {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Button> {
+pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Button> + Clone {
     input_buttons
         .split_whitespace()
         .map(|s| Button::from_str(s).expect("Invalid button"))

@@ -13,5 +13,6 @@ default-run = "aoc"
 
 [dependencies]
 clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
+itertools = "0.15.0"
 test-case = "*"
 thiserror = "2.0.21"
