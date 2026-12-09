@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["INPUT"],"fn":["input_generator","print_solution","solve_part_1","solve_part_2"]};
+window.SIDEBAR_ITEMS = {"constant":["INPUT"],"enum":["Button","ParseButtonError"],"fn":["input_generator","print_solution","solve_part_1","solve_part_2"],"type":["DisplayValue"]};
