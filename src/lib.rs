@@ -109,7 +109,10 @@ pub const YEARS: &[Year] = &[
     },
     Year {
         year: 2025,
-        days: &[aoc_2025::day_01::print_solution],
+        days: &[
+            aoc_2025::day_01::print_solution,
+            aoc_2025::day_02::print_solution,
+        ],
     },
     Year {
         year: 2026,
