@@ -12,6 +12,7 @@ edition = "2024"
 default-run = "aoc"
 
 [dependencies]
+chrono = "0.4.45"
 clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
 test-case = "3.4.1"
 thiserror = "2.0.21"
