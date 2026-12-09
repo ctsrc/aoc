@@ -14,6 +14,13 @@ See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converte
 
 ## Solving a new puzzle
 
+Download new inputs:
+
+```
+# Save a new token and download everything
+cargo run --bin aoc-dl -- --session <TOKEN> -a
+```
+
 Initialize Rust file for AoC puzzle solution:
 
 ```zsh
@@ -142,6 +149,54 @@ Example: Every implemented solution for year 2026.
 
 ```bash
 cargo run --release -- -a -y 2026
+```
+
+## `aoc-dl` usage
+
+A puzzle input download utility called `aoc-dl` is included in this repo.
+
+### Preparation: Retrieve session cookie from web browser
+
+Log in to [adventofcode.com](https://adventofcode.com) in your browser,
+then copy the value of the `session` cookie. It's a long hex string,
+and it's the same credential the site uses to keep you logged in.
+
+#### Finding the cookie token
+
+- **Chrome, Edge, or Brave:** Press `Cmd+Option+I` to open DevTools, then go to **Application → Storage → Cookies → https://adventofcode.com**. Select the row named `session` and copy its **Value**.
+- **Firefox:** Press `Cmd+Option+I`, open the **Storage** tab, then expand **Cookies → https://adventofcode.com**. Copy the **Value** of `session`.
+- **Safari:** Enable the Develop menu in Settings → Advanced. Then choose **Develop → Show Web Inspector**, open the **Storage** tab, and copy the `session` value under **Cookies → adventofcode.com**.
+
+### Saving the cookie token
+
+When `aoc-dl` is provided with the AoC cookie token, the token is saved for later runs.
+On macOS, `dirs` puts it under `~/Library/Application Support/aoc-fetch/session`, not `~/.config`,
+so you can check that path to confirm it was stored.
+
+Treat the session cookie like a password. Anyone who has it can act as your logged-in account,
+so don't commit it to git or paste it into shared places. If you log out of Advent of Code
+or the cookie expires, copy a new one and run with `--session` again.
+
+#### Save session cookie token and exit
+
+Run the tool once, providing the token as argument:
+
+```zsh
+cargo run --bin aoc-dl -- --session TOKEN
+```
+
+#### Save a new token and download everything
+
+```zsh
+cargo run --bin aoc-dl -- --session <TOKEN> -a
+```
+
+### Download a single puzzle using previously saved token
+
+Example:
+
+```zsh
+cargo run --bin aoc-dl -- --year 2023 --day 7
 ```
 
 [2019D01]: https://ctsrc.github.io/aoc/doc/codetrotter_aoc_solutions/aoc_2019/day_01/
