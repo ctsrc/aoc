@@ -30,4 +30,4 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Run cargo fmt check
-        run: cargo fmt --all --check
+        run: cargo fmt --all --check -- --config format_code_in_doc_comments=true
