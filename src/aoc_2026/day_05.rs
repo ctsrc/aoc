@@ -69,11 +69,9 @@
 pub const INPUT: &str = include_str!("../../input/2026/day05.txt");
 
 use std::collections::HashSet;
-use std::iter::repeat_n;
 use std::num::{NonZeroU64, ParseIntError};
 use std::str::FromStr;
 
-use itertools::Itertools;
 use thiserror::Error;
 
 solution_printer!(
@@ -152,45 +150,38 @@ pub fn solve_part_1<T>(input_buttons: &mut T) -> u64
 where
     T: Iterator<Item = Button> + Clone,
 {
+    let input_buttons: Vec<_> = input_buttons.collect();
+
     let mut reachable_numbers = HashSet::new();
     // As per puzzle text, the initial starting value of 0 with no button pushes counts.
     // Although not strictly necessary to include in terms of the final answer that sums
     // up all the numbers we can arrive at, since adding 0 to that or not gives the same answer.
     reachable_numbers.insert(0);
 
-    // Single button presses are straight forward. Start with 0 each time and press a single button.
-    for single_button in input_buttons.clone() {
-        let displayed_value = single_button.press(0);
-        reachable_numbers.insert(displayed_value);
-    }
-
-    // I debated whether I should manually implement combinatorics, or use itertools for it.
-    // I have decided that I consider it ok to rely on itertools in my AoC solutions.
-    // In the case of permutations, I have previously implemented similar things
-    // by hand in another language in a different situation anyway. In production code I would
-    // use itertools too. (But of course there are many libraries I would use in prod that I
-    // intentionally avoid in AoC and instead implement puzzle solutions by hand.)
-
-    // Permutations of two button presses, including using the same button twice.
-    let permutations_2 = input_buttons
-        .clone()
-        .flat_map(|n| repeat_n(n, 2).take(2))
-        .permutations(2);
-    // Permutations of two button presses, including using the same button three times.
-    let permutations_3 = input_buttons
-        .flat_map(|n| repeat_n(n, 3).take(3))
-        .permutations(3);
-
-    for button_combo in permutations_2.chain(permutations_3) {
-        eprintln!("{:?}", button_combo);
-        let mut displayed_value = 0;
-        for button in button_combo {
-            displayed_value = button.press(displayed_value);
-        }
-        reachable_numbers.insert(displayed_value);
-    }
+    eprintln!("{input_buttons:?}");
+    press_buttons_depth_limited(&input_buttons, &mut reachable_numbers, 0, 0);
 
     reachable_numbers.into_iter().sum()
+}
+
+pub fn press_buttons_depth_limited(
+    buttons: &[Button],
+    reachable_numbers: &mut HashSet<DisplayValue>,
+    display_value: DisplayValue,
+    // Number of buttons already pressed prior to entering function body
+    depth: u8,
+) {
+    // In part 1 we want at most 3 button presses.
+    if depth == 3 {
+        return;
+    }
+
+    for button in buttons {
+        let display_value_new = button.press(display_value);
+
+        reachable_numbers.insert(display_value_new);
+        press_buttons_depth_limited(buttons, reachable_numbers, display_value_new, depth + 1);
+    }
 }
 
 pub type DisplayValue = u64;
