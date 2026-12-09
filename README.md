@@ -12,6 +12,27 @@ I am currently using Rust stable version 1.99.0
 
 See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converter](https://github.com/ctsrc/puzzle-desc-md).
 
+## Solving a new puzzle
+
+Initialize Rust file for AoC puzzle solution:
+
+```zsh
+cargo run --bin init-day --release -- year day
+```
+
+For example, for AoC 2026 day 6:
+
+```zsh
+cargo run --bin init-day --release -- 2026 6
+```
+
+After that, grab the `<article>` element for that puzzle day + part 1,
+and use the [`aoc-html-fragments`](https://github.com/ctsrc/aoc-html-fragments)
+program (separate repo) to generate Markdown doc-comments, and insert those
+into the Rust file.
+
+Then solve it :)
+
 ## Solved puzzles
 
 ### 2026
