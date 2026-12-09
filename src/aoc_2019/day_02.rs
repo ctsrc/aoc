@@ -117,7 +117,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day02.txt");
 solution_printer!(
     2,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -128,23 +128,35 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("1,0,0,0,99")), &[2,0,0,0,99]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_parser, run_intcode_program};
+/// assert_eq!(
+///     run_intcode_program(&mut input_parser("1,0,0,0,99")),
+///     &[2, 0, 0, 0, 99]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("2,3,0,3,99")), &[2,3,0,6,99]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_parser, run_intcode_program};
+/// assert_eq!(
+///     run_intcode_program(&mut input_parser("2,3,0,3,99")),
+///     &[2, 3, 0, 6, 99]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("2,4,4,5,99,0")), &[2,4,4,5,99,9801]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_parser, run_intcode_program};
+/// assert_eq!(
+///     run_intcode_program(&mut input_parser("2,4,4,5,99,0")),
+///     &[2, 4, 4, 5, 99, 9801]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("1,1,1,4,99,5,6,0,99")), &[30,1,1,4,2,5,6,0,99]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{input_parser, run_intcode_program};
+/// assert_eq!(
+///     run_intcode_program(&mut input_parser("1,1,1,4,99,5,6,0,99")),
+///     &[30, 1, 1, 4, 2, 5, 6, 0, 99]
+/// );
 /// ```
 ///
 /// ### Solution for given input file
@@ -152,8 +164,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3760627);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 3760627);
 /// ```
 pub fn solve_part_1(input_program: &mut [Intcode]) -> Intcode {
     input_program[1] = 12;
@@ -163,7 +175,7 @@ pub fn solve_part_1(input_program: &mut [Intcode]) -> Intcode {
 
 pub type Intcode = usize;
 
-pub fn input_generator(input: &str) -> Vec<Intcode> {
+pub fn input_parser(input: &str) -> Vec<Intcode> {
     input
         .trim_end_matches('\n')
         .split(',')
@@ -250,8 +262,8 @@ pub fn run_intcode_program(program: &mut [Intcode]) -> &[Intcode] {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 7195);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_02::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 7195);
 /// ```
 pub fn solve_part_2(input_program: &mut [Intcode]) -> u16 {
     let mut noun = 0;

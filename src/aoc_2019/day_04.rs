@@ -24,7 +24,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day04.txt");
 solution_printer!(
     4,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -56,18 +56,18 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator("111111-111111")), 1);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&input_parser("111111-111111")), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator("223450-223450")), 0);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&input_parser("223450-223450")), 0);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator("123789-123789")), 0);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&input_parser("123789-123789")), 0);
 /// ```
 ///
 /// ### Solution for given input file
@@ -75,8 +75,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 1099);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 1099);
 /// ```
 pub fn solve_part_1(input_range: &DigitsNeverDecreasingRange) -> usize {
     input_range.filter(any_digits_repeat).count()
@@ -190,7 +190,7 @@ fn any_digits_repeat(digits: &[u8; 6]) -> bool {
     false
 }
 
-pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasingRange {
+pub fn input_parser(input_range_inclusive_str: &str) -> DigitsNeverDecreasingRange {
     let ends: Vec<_> = input_range_inclusive_str
         .trim_end_matches('\n')
         .split('-')
@@ -221,18 +221,18 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator("112233-112233")), 1);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&input_parser("112233-112233")), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator("123444-123444")), 0);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&input_parser("123444-123444")), 0);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator("111122-111122")), 1);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&input_parser("111122-111122")), 1);
 /// ```
 ///
 /// ### Solution for given input file
@@ -240,8 +240,8 @@ pub fn input_generator(input_range_inclusive_str: &str) -> DigitsNeverDecreasing
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 710);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_04::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 710);
 /// ```
 pub fn solve_part_2(input_range: &DigitsNeverDecreasingRange) -> usize {
     input_range.filter(any_digits_repeat_exactly_twice).count()

@@ -40,7 +40,7 @@ use std::collections::HashSet;
 solution_printer!(
     3,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -147,63 +147,63 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#...#\n.....\n.....\n.....\n#...#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = ".#..#\n.....\n.....\n.#..#\n.....";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = ".....\n.....\n.##..\n.##..\n.....";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#..#\n.##.\n.##.\n#..#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#...#\n.....\n..#.#\n.....\n#.#.#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = ".##..\n.##.#\n.....\n#.##.\n..##.";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#.#.#\n.....\n#.#.#\n.....\n#.#.#";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 5);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 5);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_1};
 /// let example_input = "#####\n#####\n#####\n#####\n#####";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 30);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 30);
 /// ```
 ///
 /// ### Solution for given input file
@@ -211,8 +211,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 336);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 336);
 /// ```
 pub fn solve_part_1(input_grid: &mut Grid) -> Count {
     //eprintln!("{}x{}", input_grid.width, input_grid.height);
@@ -362,7 +362,7 @@ impl Rect {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input: &'static str) -> Grid {
+pub fn input_parser(input: &'static str) -> Grid {
     Grid::new(input)
 }
 
@@ -458,51 +458,51 @@ pub fn input_generator(input: &'static str) -> Grid {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "#...#\n.....\n.....\n.....\n#...#";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = ".#...\n....#\n.....\n#....\n...#.";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "..#..\n.....\n#...#\n.....\n..#..";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "....#..\n.......\n#......\n.......\n......#\n.......\n..#....";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 6);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 6);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 6);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 6);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 5);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 5);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{input_parser, solve_part_2};
 /// let example_input = "#######\n#######\n#######\n#######\n#######\n#######\n#######";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 196);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 196);
 /// ```
 ///
 /// ### Solution for given input file
@@ -510,8 +510,8 @@ pub fn input_generator(input: &'static str) -> Grid {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 1548);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_03::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 1548);
 /// ```
 pub fn solve_part_2(input_grid: &mut Grid) -> Count {
     let mut count = 0;

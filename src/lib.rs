@@ -21,7 +21,7 @@
 //! Source on GitHub: <https://github.com/ctsrc/aoc>
 
 macro_rules! solution_printer {
-    ($day_n: expr_2021, $printer_name: ident, $input_generator: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) => {
+    ($day_n: expr_2021, $printer_name: ident, $input_parser: ident, $input: ident, $solver_part_1: ident, $solver_part_2: ident) => {
         use std::io::Write;
         pub fn $printer_name(part: crate::Part) -> std::io::Result<()> {
             if part == crate::Part::Both {
@@ -33,7 +33,7 @@ macro_rules! solution_printer {
             writeln!(stdout.lock(), "Day {}, part {}", $day_n, part)?;
 
             let t0 = std::time::Instant::now();
-            let mut input = $input_generator($input);
+            let mut input = $input_parser($input);
             let t1 = std::time::Instant::now();
             let solution: String = match part {
                 crate::Part::One => format!("{}", $solver_part_1(&mut input)),
@@ -43,7 +43,7 @@ macro_rules! solution_printer {
             let t2 = std::time::Instant::now();
 
             let mut handle = stdout.lock();
-            writeln!(handle, "  - Input generator: {:?}", t1 - t0)?;
+            writeln!(handle, "  - Input parser: {:?}", t1 - t0)?;
             writeln!(handle, "  - Solver: {:?}", t2 - t1)?;
             let mut solution_lines = solution.lines();
             let solution_first_line = solution_lines.next().unwrap();

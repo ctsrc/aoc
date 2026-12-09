@@ -40,7 +40,7 @@ pub const INPUT: &str = include_str!("../../input/2026/day04.txt");
 solution_printer!(
     4,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -121,18 +121,18 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 123456789a (base 16)
 /// let example_input = "rgbrgbrgbr";
 /// //        occurrence 1112223334 (base 16)
 /// //     so far unique 1110000000 (bool)
 /// //            repeat 1231231231 (base 16)
 /// // rgb               rgbrgbrgbr yes
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 3);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 3);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 123 (base 16)
 /// let example_input = "?rv";
 /// //        occurrence _11 (base 16)
@@ -140,11 +140,11 @@ solution_printer!(
 /// //            repeat _23 (base 16)
 /// // rv                rvr
 /// // vr                vrv yes
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 2);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 12345678 (base 16)
 /// let example_input = "o??v???y";
 /// //        occurrence 1__1___1 (base 16)
@@ -164,37 +164,37 @@ solution_printer!(
 /// //
 /// // Pattern length: 5
 /// //                   o??v? ??y <- groups not overlapping any "locked" colors
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 5);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 5);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 12345678 (base 16)
 /// let example_input = "??bg?v??";
 /// //        occurrence __11_1__ (base 16)
 /// //     so far unique __11_1__ (bool)
 /// //            repeat __34_6__ (base 16)
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 4);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 4);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 12345678 (base 16)
 /// let example_input = "??b?????";
 /// //        occurrence __1_____ (base 16)
 /// //     so far unique __1_____ (bool)
 /// //            repeat __3_____ (base 16)
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_1};
 /// //          position 123 (base 16)
 /// let example_input = "???";
 /// //        occurrence ___ (base 16)
 /// //     so far unique ___ (bool)
 /// //            repeat ___ (base 16)
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 1);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 1);
 /// ```
 ///
 /// ### Solution for given input file
@@ -202,8 +202,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 7954);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 7954);
 /// ```
 pub fn solve_part_1<T>(input_barcodes: &mut T) -> Count
 where
@@ -295,7 +295,7 @@ impl Color {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
+pub fn input_parser(input: &'static str) -> impl Iterator<Item = Barcode> {
     input
         .trim()
         .lines()
@@ -345,9 +345,9 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{input_parser, solve_part_2};
 /// let example_input = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 16);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 16);
 /// ```
 ///
 /// ### Solution for given input file
@@ -355,14 +355,14 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Barcode> {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 1755);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_04::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 1755);
 /// ```
 pub fn solve_part_2<T>(input_barcodes: &mut T) -> Count
 where
     T: Iterator<Item = Barcode>,
 {
-    // FIXME: Would be nicer to have a separate input generator
+    // FIXME: Would be nicer to have a separate input parser
     //        for pt. 2 that strips newlines right off the bat. But I'm lazy, so.
     let input_barcodes: Vec<_> = input_barcodes.collect();
     let input_barcode: Vec<_> = input_barcodes.concat();

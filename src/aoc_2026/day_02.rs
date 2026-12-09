@@ -54,7 +54,7 @@ use std::collections::HashMap;
 solution_printer!(
     2,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -99,23 +99,23 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("obbvb")), 16);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("obbvb")), 16);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("roygbv")), 11);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("roygbv")), 11);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("vbgyor")), 30);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("vbgyor")), 30);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("vvvvvv")), 35);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("vvvvvv")), 35);
 /// ```
 ///
 /// ### Solution for given input file
@@ -123,8 +123,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3225);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 3225);
 /// ```
 pub fn solve_part_1<T>(target_waypoints: &mut T) -> Distance
 where
@@ -194,7 +194,7 @@ impl Color {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
+pub fn input_parser(input: &'static str) -> impl Iterator<Item = Color> {
     input
         .trim()
         .chars()
@@ -249,26 +249,23 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("rybryb")), 32);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("rybryb")), 32);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("vrvbvg")), 33);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("vrvbvg")), 33);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("groovyyoyo")), 55);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("groovyyoyo")), 55);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
-/// assert_eq!(
-///     solve_part_2(&mut input_generator("roygbvroygbvroygbv")),
-///     103
-/// );
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("roygbvroygbvroygbv")), 103);
 /// ```
 ///
 /// ### Solution for given input file
@@ -276,8 +273,8 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5455);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_02::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 5455);
 /// ```
 pub fn solve_part_2<T>(target_waypoints: &mut T) -> Distance
 where

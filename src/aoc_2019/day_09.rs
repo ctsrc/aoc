@@ -40,7 +40,7 @@ use std::thread::JoinHandle;
 solution_printer!(
     9,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -105,23 +105,23 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_parser, run_single_program_with_predefined_inputs};
 /// const EX1PROG: &'static str = "109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99";
-/// assert_eq!(run_single_program_with_predefined_inputs(&input_generator(EX1PROG), &[]),
+/// assert_eq!(run_single_program_with_predefined_inputs(&input_parser(EX1PROG), &[]),
 ///   vec![109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_parser, run_single_program_with_predefined_inputs};
 /// const EX2PROG: &'static str = "1102,34915192,34915192,7,4,7,99,0";
-/// let number_str = run_single_program_with_predefined_inputs(&input_generator(EX2PROG), &[])[0].to_string();
+/// let number_str = run_single_program_with_predefined_inputs(&input_parser(EX2PROG), &[])[0].to_string();
 /// assert_eq!(number_str.len(), 16);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_generator, run_single_program_with_predefined_inputs};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{input_parser, run_single_program_with_predefined_inputs};
 /// const EX3PROG: &'static str = "104,1125899906842624,99";
-/// assert_eq!(run_single_program_with_predefined_inputs(&input_generator(EX3PROG), &[]),
+/// assert_eq!(run_single_program_with_predefined_inputs(&input_parser(EX3PROG), &[]),
 ///   vec![1125899906842624]);
 /// ```
 ///
@@ -130,8 +130,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3533056970);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 3533056970);
 /// ```
 pub fn solve_part_1(program_image: &Memory) -> Intcode {
     let outputs = run_single_program_with_predefined_inputs(program_image, &[1]);
@@ -144,7 +144,7 @@ pub type Memory = Vec<Intcode>;
 pub type InputsPortA = [Intcode];
 pub type OutputsPortB = Vec<Intcode>;
 
-pub fn input_generator(input: &str) -> Memory {
+pub fn input_parser(input: &str) -> Memory {
     input
         .trim_end_matches('\n')
         .split(',')
@@ -478,8 +478,8 @@ pub fn run_intcode_computer_emulator_thread(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&input_generator(INPUT)), 72852);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_09::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&input_parser(INPUT)), 72852);
 /// ```
 pub fn solve_part_2(program_image: &Memory) -> Intcode {
     let outputs = run_single_program_with_predefined_inputs(program_image, &[2]);

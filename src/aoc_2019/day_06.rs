@@ -29,7 +29,7 @@ use std::collections::HashMap;
 solution_printer!(
     6,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -111,9 +111,9 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_parser, solve_part_1};
 /// const EXINPUT: &str = "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L";
-/// assert_eq!(solve_part_1(&mut input_generator(EXINPUT)), 42);
+/// assert_eq!(solve_part_1(&mut input_parser(EXINPUT)), 42);
 /// ```
 ///
 /// ### Solution for given input file
@@ -121,8 +121,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 333679);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 333679);
 /// ```
 pub fn solve_part_1<'a, T>(input_orbit_pairs: &mut T) -> u32
 where
@@ -171,7 +171,7 @@ where
     orbits
 }
 
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'static>> {
+pub fn input_parser(input: &'static str) -> impl Iterator<Item = OrbitPair<'static>> {
     input.lines().map(|orbit_pair_str| {
         let (orbited, remain) = orbit_pair_str.split_at(orbit_pair_str.find(')').unwrap());
         let orbiter = &remain[1..];
@@ -245,9 +245,9 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'s
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{input_parser, solve_part_2};
 /// const EXINPUT: &str = "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L\nK)YOU\nI)SAN";
-/// assert_eq!(solve_part_2(&mut input_generator(EXINPUT)), 4);
+/// assert_eq!(solve_part_2(&mut input_parser(EXINPUT)), 4);
 /// ```
 ///
 /// ### Solution for given input file
@@ -255,8 +255,8 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = OrbitPair<'s
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 370);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_06::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 370);
 /// ```
 pub fn solve_part_2<'a, T>(input_orbit_pairs: &mut T) -> usize
 where

@@ -33,7 +33,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day08.txt");
 solution_printer!(
     8,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -79,8 +79,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&input_generator(INPUT)), 2032);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&input_parser(INPUT)), 2032);
 /// ```
 pub fn solve_part_1(input_image_data: &ImageData) -> usize {
     let mut lowest_amount_of_zeros = usize::MAX;
@@ -120,7 +120,7 @@ pub const PIXELS_PER_LAYER: usize = IMAGE_WIDTH * IMAGE_HEIGHT;
 pub type ImageData = Vec<LayerData>;
 pub type LayerData = [u8; PIXELS_PER_LAYER];
 
-pub fn input_generator(image_str: &str) -> ImageData {
+pub fn input_parser(image_str: &str) -> ImageData {
     let mut image_str = image_str.trim_end();
 
     let mut image_data = ImageData::new();
@@ -199,7 +199,7 @@ pub fn input_generator(image_str: &str) -> ImageData {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_generator, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
+/// # use codetrotter_aoc_solutions::aoc_2019::day_08::{INPUT, input_parser, solve_part_2, FlattenedImage, PIXELS_PER_LAYER};
 /// let flattened = FlattenedImage
 /// {
 ///   flattened:
@@ -221,7 +221,7 @@ pub fn input_generator(image_str: &str) -> ImageData {
 /// //      So, unfortunately we are left for now with just outputting
 /// //      the flattened image and leaving the reading of the value shown
 /// //      in the image to humans running the program.
-/// assert_eq!(solve_part_2(&input_generator(INPUT)), flattened);
+/// assert_eq!(solve_part_2(&input_parser(INPUT)), flattened);
 /// ```
 pub fn solve_part_2(input_image_data: &ImageData) -> FlattenedImage {
     input_image_data.flatten()

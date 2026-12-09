@@ -58,7 +58,7 @@ use std::collections::HashMap;
 solution_printer!(
     1,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -111,8 +111,8 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("76\n57\n43")), 186276);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("76\n57\n43")), 186276);
 /// ```
 ///
 /// ### Solution for given input file
@@ -120,8 +120,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 136963232);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 136963232);
 /// ```
 pub fn solve_part_1<T>(input_ids: &mut T) -> IdMul
 where
@@ -144,7 +144,7 @@ pub type Id = i64;
 pub type IdMul = i64;
 
 /// Convert input string to typed data.
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
+pub fn input_parser(input: &'static str) -> impl Iterator<Item = Id> {
     input.lines().map(|id_str| id_str.parse::<Id>().unwrap())
 }
 
@@ -170,8 +170,8 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("45\n78\n55")), 193050);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("45\n78\n55")), 193050);
 /// ```
 ///
 /// ### Solution for given input file
@@ -179,8 +179,8 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Id> {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 482478000);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_01::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 482478000);
 /// ```
 pub fn solve_part_2<T>(input_ids: &mut T) -> IdMul
 where

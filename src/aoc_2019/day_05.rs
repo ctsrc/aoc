@@ -29,7 +29,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day05.txt");
 solution_printer!(
     5,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -134,18 +134,18 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("3,0,4,0,99"), &[1337]).outputs_port_b, [1337]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_parser, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_parser("3,0,4,0,99"), &[1337]).outputs_port_b, [1337]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("1002,4,3,4,33"), &[]).memory, &[1002 as Intcode,4,3,4,99]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_parser, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_parser("1002,4,3,4,33"), &[]).memory, &[1002 as Intcode,4,3,4,99]);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_generator, run_intcode_program};
-/// assert_eq!(run_intcode_program(&mut input_generator("1101,100,-1,4,0"), &[]).memory, &[1101 as Intcode,100,-1,4,99]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{Intcode, input_parser, run_intcode_program};
+/// assert_eq!(run_intcode_program(&mut input_parser("1101,100,-1,4,0"), &[]).memory, &[1101 as Intcode,100,-1,4,99]);
 /// ```
 ///
 /// ### Solution for given input file
@@ -153,8 +153,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 5182797);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 5182797);
 /// ```
 pub fn solve_part_1(input_memory: &mut Memory) -> Intcode {
     let inputs_port_a = [1];
@@ -167,7 +167,7 @@ pub type Memory = Vec<Intcode>;
 pub type InputsPortA = [Intcode];
 pub type OutputsPortB = Vec<Intcode>;
 
-pub fn input_generator(input: &str) -> Memory {
+pub fn input_parser(input: &str) -> Memory {
     input
         .trim_end_matches('\n')
         .split(',')
@@ -365,50 +365,86 @@ pub fn run_intcode_program<'a>(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_compare_input_to_8_1 = input_generator("3,9,8,9,10,9,4,9,99,-1,8");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[8]).outputs_port_b, [1]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[9]).outputs_port_b, [0]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_compare_input_to_8_1 = input_parser("3,9,8,9,10,9,4,9,99,-1,8");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[8]).outputs_port_b,
+///     [1]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_1.clone(), &[9]).outputs_port_b,
+///     [0]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_compare_input_to_8_2 = input_generator("3,9,7,9,10,9,4,9,99,-1,8");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &[7]).outputs_port_b, [1]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &[8]).outputs_port_b, [0]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_compare_input_to_8_2 = input_parser("3,9,7,9,10,9,4,9,99,-1,8");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &[7]).outputs_port_b,
+///     [1]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_2.clone(), &[8]).outputs_port_b,
+///     [0]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_compare_input_to_8_3 = input_generator("3,3,1108,-1,8,3,4,3,99");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &[8]).outputs_port_b, [1]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &[9]).outputs_port_b, [0]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_compare_input_to_8_3 = input_parser("3,3,1108,-1,8,3,4,3,99");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &[8]).outputs_port_b,
+///     [1]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_3.clone(), &[9]).outputs_port_b,
+///     [0]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_compare_input_to_8_4 = input_generator("3,3,1107,-1,8,3,4,3,99");
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &[7]).outputs_port_b, [1]);
-/// assert_eq!(run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &[8]).outputs_port_b, [0]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_compare_input_to_8_4 = input_parser("3,3,1107,-1,8,3,4,3,99");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &[7]).outputs_port_b,
+///     [1]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_compare_input_to_8_4.clone(), &[8]).outputs_port_b,
+///     [0]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_jump_compare_to_zero_1 = input_generator("3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9");
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &[0]).outputs_port_b, [0]);
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &[2]).outputs_port_b, [1]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_jump_compare_to_zero_1 = input_parser("3,12,6,12,15,1,13,14,13,4,13,99,-1,0,1,9");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &[0]).outputs_port_b,
+///     [0]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_jump_compare_to_zero_1.clone(), &[2]).outputs_port_b,
+///     [1]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_jump_compare_to_zero_2 = input_generator("3,3,1105,-1,9,1101,0,0,12,4,12,99,1");
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &[0]).outputs_port_b, [0]);
-/// assert_eq!(run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &[2]).outputs_port_b, [1]);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_jump_compare_to_zero_2 = input_parser("3,3,1105,-1,9,1101,0,0,12,4,12,99,1");
+/// assert_eq!(
+///     run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &[0]).outputs_port_b,
+///     [0]
+/// );
+/// assert_eq!(
+///     run_intcode_program(&mut memory_jump_compare_to_zero_2.clone(), &[2]).outputs_port_b,
+///     [1]
+/// );
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_generator, run_intcode_program};
-/// let memory_larger_example = input_generator("3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{input_parser, run_intcode_program};
+/// let memory_larger_example = input_parser("3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99");
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[7]).outputs_port_b, [ 999]);
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[8]).outputs_port_b, [1000]);
 /// assert_eq!(run_intcode_program(&mut memory_larger_example.clone(), &[9]).outputs_port_b, [1001]);
@@ -419,8 +455,8 @@ pub fn run_intcode_program<'a>(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 12077198);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_05::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 12077198);
 /// ```
 pub fn solve_part_2(input_memory: &mut Memory) -> Intcode {
     let inputs_port_a = [5];

@@ -54,7 +54,7 @@ pub const INPUT: &str = include_str!("../../input/2019/day01.txt");
 solution_printer!(
     1,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -68,23 +68,23 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("12")), 2);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("12")), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("14")), 2);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("14")), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("1969")), 654);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("1969")), 654);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator("100756")), 33583);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser("100756")), 33583);
 /// ```
 ///
 /// ### Solution for given input file
@@ -92,8 +92,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 3403509);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 3403509);
 /// ```
 pub fn solve_part_1<T>(input_masses: &mut T) -> FuelRequired
 where
@@ -105,7 +105,7 @@ where
 pub type Mass = i64;
 pub type FuelRequired = i64;
 
-pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
+pub fn input_parser(input: &'static str) -> impl Iterator<Item = Mass> {
     input
         .lines()
         .map(|mass_str| mass_str.parse::<Mass>().unwrap())
@@ -148,18 +148,18 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("14")), 2);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("14")), 2);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("1969")), 966);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("1969")), 966);
 /// ```
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("100756")), 50346);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser("100756")), 50346);
 /// ```
 ///
 /// ### Solution for given input file
@@ -167,8 +167,8 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Mass> {
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 5102369);
+/// # use codetrotter_aoc_solutions::aoc_2019::day_01::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 5102369);
 /// ```
 pub fn solve_part_2<T>(input_masses: &mut T) -> FuelRequired
 where

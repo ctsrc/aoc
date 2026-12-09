@@ -79,7 +79,7 @@ use thiserror::Error;
 solution_printer!(
     5,
     print_solution,
-    input_generator,
+    input_parser,
     INPUT,
     solve_part_1,
     solve_part_2
@@ -135,9 +135,9 @@ solution_printer!(
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{input_generator, solve_part_1};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{input_parser, solve_part_1};
 /// let example_input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
-/// assert_eq!(solve_part_1(&mut input_generator(example_input)), 4268);
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 4268);
 /// ```
 ///
 /// ### Solution for given input file
@@ -145,8 +145,8 @@ solution_printer!(
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_generator, solve_part_1};
-/// assert_eq!(solve_part_1(&mut input_generator(INPUT)), 21013);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_parser, solve_part_1};
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 21013);
 /// ```
 pub fn solve_part_1<T>(input_buttons: &mut T) -> u64
 where
@@ -338,7 +338,7 @@ impl Button {
 }
 
 /// Convert input string to typed data.
-pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Button> + Clone {
+pub fn input_parser(input_buttons: &'static str) -> impl Iterator<Item = Button> + Clone {
     input_buttons
         .split_whitespace()
         .map(|s| Button::from_str(s).expect("Invalid button"))
@@ -368,9 +368,9 @@ pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Butt
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{input_generator, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{input_parser, solve_part_2};
 /// let example_input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
-/// assert_eq!(solve_part_2(&mut input_generator(example_input)), 35332647);
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), 35332647);
 /// ```
 ///
 /// ### Solution for given input file
@@ -378,8 +378,8 @@ pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Butt
 /// (Input varies for different AoC users. This one is for the input file for my user.)
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 39895704);
+/// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_parser, solve_part_2};
+/// assert_eq!(solve_part_2(&mut input_parser(INPUT)), 39895704);
 /// ```
 pub fn solve_part_2<T>(input_buttons: &mut T) -> u64
 where
@@ -431,7 +431,7 @@ mod tests {
     use std::num::NonZero;
     use test_case::test_case;
 
-    use super::{Button, DisplayValue, input_generator};
+    use super::{Button, DisplayValue, input_parser};
 
     #[test]
     fn parse_valid_buttons_string() {
@@ -445,7 +445,7 @@ mod tests {
             Button::RemoveRightmostDigit,
         ]
         .into_iter();
-        let output_buttons = input_generator(example_input);
+        let output_buttons = input_parser(example_input);
         assert!(expected_output_buttons.eq(output_buttons));
     }
 
