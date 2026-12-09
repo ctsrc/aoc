@@ -388,11 +388,49 @@ pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Butt
 /// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_generator, solve_part_2};
 /// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2<T>(_inputs: &mut T) -> u64
+pub fn solve_part_2<T>(input_buttons: &mut T) -> u64
 where
     T: Iterator<Item = Button>,
 {
-    unimplemented!()
+    let input_buttons: Vec<_> = input_buttons.collect();
+
+    let mut reachable_numbers = HashSet::new();
+    // As per puzzle text, the initial starting value of 0 with no button pushes counts.
+    // Although not strictly necessary to include in terms of the final answer that sums
+    // up all the numbers we can arrive at, since adding 0 to that or not gives the same answer.
+    reachable_numbers.insert(0);
+
+    eprintln!("{input_buttons:?}");
+    press_buttons(&input_buttons, &mut reachable_numbers, 0);
+
+    reachable_numbers.into_iter().sum()
+}
+
+pub fn press_buttons(
+    buttons: &[Button],
+    reachable_numbers: &mut HashSet<DisplayValue>,
+    display_value: DisplayValue,
+) {
+    for button in buttons {
+        let display_value_new = button.press(display_value);
+        //eprintln!("{display_value}, {button:?}, {display_value_new}");
+
+        if display_value_new > 9999 {
+            // Puzzle text said microwave display can show four digits at most,
+            // and that any operation resulting in more digits than that is a no-op.
+            continue;
+        }
+
+        if reachable_numbers.contains(&display_value_new) {
+            // If we've already seen this display value it will be a waste of time
+            // to continue recursing on that prefix, since we are then repeating
+            // exploration that we already finished.
+            continue;
+        } else {
+            reachable_numbers.insert(display_value_new);
+            press_buttons(buttons, reachable_numbers, display_value_new);
+        }
+    }
 }
 
 #[cfg(test)]
