@@ -114,7 +114,8 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_1};
-/// const EX3INPUT: &str = "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+/// const EX3INPUT: &str =
+///     "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
 /// assert_eq!(solve_part_1(&mut input_generator(EX3INPUT)), 135);
 /// ```
 ///
@@ -410,7 +411,8 @@ impl<'a> Iterator for WireSegmentIntersectionFinder<'a> {
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2019::day_03::{input_generator, solve_part_2};
-/// const EX3INPUT: &str = "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
+/// const EX3INPUT: &str =
+///     "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7";
 /// assert_eq!(solve_part_2(&mut input_generator(EX3INPUT)), 410);
 /// ```
 ///

@@ -265,7 +265,10 @@ pub fn input_generator(input: &'static str) -> impl Iterator<Item = Color> {
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_02::{input_generator, solve_part_2};
-/// assert_eq!(solve_part_2(&mut input_generator("roygbvroygbvroygbv")), 103);
+/// assert_eq!(
+///     solve_part_2(&mut input_generator("roygbvroygbvroygbv")),
+///     103
+/// );
 /// ```
 ///
 /// ### Solution for given input file
