@@ -12,7 +12,10 @@ edition = "2024"
 default-run = "aoc"
 
 [dependencies]
+anyhow = "1.0.105"
 chrono = "0.4.45"
-clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
+clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "derive", "env"] }
+dirs = "7.0.0"
+reqwest = { version = "0.13.5", features = ["blocking", "cookies"] }
 test-case = "3.4.1"
 thiserror = "2.0.21"
