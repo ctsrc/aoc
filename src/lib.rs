@@ -66,8 +66,8 @@ macro_rules! debug_log {
 }
 
 pub mod aoc_2019;
-pub mod aoc_2026;
 pub mod aoc_2025;
+pub mod aoc_2026;
 
 pub type PrintSolution = fn(Part) -> std::io::Result<()>;
 
@@ -109,9 +109,7 @@ pub const YEARS: &[Year] = &[
     },
     Year {
         year: 2025,
-        days: &[
-            aoc_2025::day_01::print_solution,
-        ],
+        days: &[aoc_2025::day_01::print_solution],
     },
     Year {
         year: 2026,
