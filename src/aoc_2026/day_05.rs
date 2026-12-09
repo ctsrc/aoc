@@ -16,6 +16,8 @@
 
 //! ### Day 5: Rhythmic Factory
 //!
+//! <https://adventofcode.com/2026/day/5>
+//!
 //! You exit the mountain pass and turn the corner to arrive at some kind of
 //! large manufacturing facility. Although the facility produces a vast assortment
 //! of useful components, what you're here for today is multiple large tanks
