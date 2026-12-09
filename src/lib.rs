@@ -121,6 +121,7 @@ pub const YEARS: &[Year] = &[
             aoc_2025::day_09::print_solution,
             aoc_2025::day_10::print_solution,
             aoc_2025::day_11::print_solution,
+            aoc_2025::day_12::print_solution,
         ],
     },
     Year {
