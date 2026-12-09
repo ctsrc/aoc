@@ -128,15 +128,14 @@ fn update_lib(path: &Path, year: u32, day: u32) -> Result<(), Box<dyn Error>> {
                 .trim()
                 .strip_prefix("year: ")
                 .and_then(|s| s.trim_end_matches(',').parse::<u32>().ok());
-            if let Some(n) = parsed {
-                if n > year {
+            if let Some(n) = parsed
+                && n > year {
                     block_at = (years_start..i)
                         .rev()
                         .find(|&j| lines[j].trim() == "Year {")
                         .unwrap_or(i);
                     break;
                 }
-            }
         }
 
         let block = [
