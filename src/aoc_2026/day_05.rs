@@ -377,7 +377,7 @@ pub fn input_generator(input_buttons: &'static str) -> impl Iterator<Item = Butt
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_05::{INPUT, input_generator, solve_part_2};
-/// //assert_eq!(solve_part_2(&mut input_generator(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_2(&mut input_generator(INPUT)), 39895704);
 /// ```
 pub fn solve_part_2<T>(input_buttons: &mut T) -> u64
 where
