@@ -7,8 +7,8 @@ My solutions for [Advent of Code](https://adventofcode.com/).
 You'll need the Rust toolchain to build from source – get it from
 the official site at https://rustup.rs.
 
-I am currently using Rust stable version 1.99.0
-(cargo 1.99.0 (5f94df478 2026-08-27) + rustc 1.99.0 (b940084d7 2026-09-28)).
+I am currently using Rust stable version 1.100.1
+(cargo 1.100.1 (3acc79c0c 2026-11-05) + rustc 1.100.1 (20ddd0171 2026-11-25)).
 
 See also: [AoC Puzzle Description HTML `<article>` Fragment to Markdown Converter](https://github.com/ctsrc/puzzle-desc-md).
 
