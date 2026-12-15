@@ -121,6 +121,8 @@ where
     // Only 3x3 and bigger has sides and interior. That's ok, we assume input is at least that big.
     let sides = by_lengths.get(&3).expect("there has to be sides");
     let interior = by_lengths.get(&4).expect("there has to be interior");
+    // We don't allow any more connections than 2 (corners), 3 (sides), or 4 (interior).
+    assert!(by_lengths.keys().eq([2, 3, 4].iter()));
 
     eprintln!("corners: {corners:?}");
     eprintln!("sides: {sides:?}");
