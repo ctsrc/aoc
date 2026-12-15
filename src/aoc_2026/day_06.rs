@@ -23,7 +23,7 @@
 //! from one of the last planes that made it in. Since it's not a very safe
 //! substance to handle, the Elves shoo you away while they transfer it to the train.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 
 /// Because no planes are flying, the airfield staff are taking this opportunity
 /// to install a completely new airfield lighting system. The lighting system is
@@ -101,8 +101,20 @@ solution_printer!(
 /// ```
 pub fn solve_part_1<T>(light_connection_inputs: &mut T) -> LightID
 where
-    T: Iterator<Item = (LightID, LightID)>,
+    T: Iterator<Item = (LightID, Vec<LightID>)>,
 {
+    let mut by_lengths: BTreeMap<usize, BTreeMap<_, _>> = BTreeMap::new();
+    for (a, bs) in light_connection_inputs {
+        //eprintln!("{a}, {bs:?}");
+        let cur_len = bs.len();
+        by_lengths
+            .entry(cur_len)
+            .and_modify(|t| {
+                t.insert(a, bs.clone());
+            })
+            .or_insert([(a, bs)].into());
+    }
+    eprintln!("By lengths: {by_lengths:#?}");
     unimplemented!()
 }
 
@@ -111,21 +123,26 @@ pub type LightID = u64;
 /// Convert input string to typed data.
 pub fn input_parser(
     light_connections_input: &'static str,
-) -> impl Iterator<Item = (LightID, LightID)> {
-    let mut light_connections = BTreeSet::new();
+) -> impl Iterator<Item = (LightID, Vec<LightID>)> {
+    let mut light_connections = BTreeMap::new();
     for light_connection_line in light_connections_input.lines() {
         let (a, bs) = light_connection_line.split_once('-').unwrap();
-        let a = a.parse().unwrap();
+        let a: LightID = a.parse().unwrap();
         for b in bs.split(',') {
-            let b = b.parse().unwrap();
-            if a < b {
-                light_connections.insert((a, b));
-            } else {
-                light_connections.insert((b, a));
-            }
+            let b: LightID = b.parse().unwrap();
+
+            light_connections
+                .entry(a)
+                .and_modify(|v: &mut Vec<LightID>| v.push(b))
+                .or_insert(vec![b]);
+            light_connections
+                .entry(b)
+                .and_modify(|v: &mut Vec<LightID>| v.push(a))
+                .or_insert(vec![a]);
         }
     }
-    eprintln!("{light_connections:?}");
+    //eprintln!("{light_connections:?}");
+    //eprintln!("Length: {}", light_connections.len());
     light_connections.into_iter()
 }
 
@@ -149,7 +166,7 @@ pub fn input_parser(
 /// ```
 pub fn solve_part_2<T>(_inputs: &mut T) -> u64
 where
-    T: Iterator<Item = (LightID, LightID)>,
+    T: Iterator<Item = (LightID, Vec<LightID>)>,
 {
     unimplemented!()
 }
