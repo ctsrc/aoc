@@ -114,7 +114,22 @@ where
             })
             .or_insert([(a, bs)].into());
     }
-    eprintln!("By lengths: {by_lengths:#?}");
+
+    //eprintln!("By lengths: {by_lengths:#?}");
+
+    let corners = by_lengths.get(&2).expect("there has to be corners");
+    // Only 3x3 and bigger has sides and interior. That's ok, we assume input is at least that big.
+    let sides = by_lengths.get(&3).expect("there has to be sides");
+    let interior = by_lengths.get(&4).expect("there has to be interior");
+
+    eprintln!("corners: {corners:?}");
+    eprintln!("sides: {sides:?}");
+    eprintln!("interior: {interior:?}");
+
+    if interior.len() == 1 {
+        return *interior.keys().next().unwrap();
+    }
+
     unimplemented!()
 }
 
