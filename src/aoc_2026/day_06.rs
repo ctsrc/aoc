@@ -240,7 +240,7 @@ where
 
     for (start_light, remaining_lights) in interior {
         eprintln!("{start_light:?}: {remaining_lights:?}");
-        // TODO: Check distance from each starting light to sides.
+        // TODO: Check shortest distance from each starting light to sides.
         //       If all four directions are same distance then this is the center light.
     }
 
