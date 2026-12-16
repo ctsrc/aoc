@@ -230,21 +230,108 @@ where
     // We don't allow any more connections than 2 (corners), 3 (sides), or 4 (interior).
     assert!(by_lengths.keys().eq([2, 3, 4].iter()));
 
+    // Check shortest distance from each starting light to sides.
+    // If all four directions are same distance then this is the center light.
+
+    // Shortest distance for center point to wall is about half of n, for square of size nxn.
+    //
+    // Example: 5x5 square
+    //
+    // ..--..--w1--..--..
+    //  |   |   |   |   |
+    // ..--..--..--..--..
+    //  |   |   |   |   |
+    // w2--..---c--..--w0
+    //  |   |   |   |   |
+    // ..--..--..--..--..
+    //  |   |   |   |   |
+    // ..--..--w3--..--..
+    //
+    // Distance from center "c" to lights on sides is 2 in all directions.
+    // We can stop walk at 3 in this case because path of length 3 is not shortest path from center.
+    // Regardless of this is us snaking away from center, or from another interior point.
+
+    let side_length = (sides.len() / 4) + 1;
+    let max_depth_walk = (side_length / 2) + 1;
+
     eprintln!("corners: {corners:?}");
+    eprintln!("sides length: {side_length}");
     eprintln!("sides: {sides:?}");
+    eprintln!("max depth walk: {max_depth_walk:?}");
     eprintln!("interior: {interior:?}");
+    eprintln!();
 
     if interior.len() == 1 {
         return *interior.keys().next().unwrap();
     }
 
-    for (start_light, remaining_lights) in interior {
-        eprintln!("{start_light:?}: {remaining_lights:?}");
-        // TODO: Check shortest distance from each starting light to sides.
-        //       If all four directions are same distance then this is the center light.
+    for (start_light, neighbor_lights) in interior {
+        eprintln!("Start light {start_light:?}, neighbor lights: {neighbor_lights:?}");
+        let mut shortest_distances_to_sides = neighbor_lights.iter().map(|neighbor_light| {
+            get_shortest_distance_to_side(
+                max_depth_walk,
+                &[*start_light],
+                *neighbor_light,
+                interior,
+            )
+        });
+        eprintln!("Shortest distances to sides: {shortest_distances_to_sides:?}");
+        let d1 = shortest_distances_to_sides.next().unwrap();
+        if shortest_distances_to_sides.all(|d| d == d1) {
+            return *start_light;
+        }
     }
 
-    unimplemented!()
+    unreachable!("Unreachable provided input was square and fully covered.");
+}
+
+pub fn get_shortest_distance_to_side(
+    max_depth_walk: usize,
+    visited_lights: &[LightID],
+    visiting_light: LightID,
+    interior: &BTreeMap<LightID, Vec<LightID>>,
+) -> usize {
+    //eprintln!("get shortest distance to side");
+    //eprintln!("  visited: {visited_lights:?}");
+    //eprintln!("  visiting: {visiting_light:?}");
+
+    // Terminate early when max depth reached.
+    if max_depth_walk == 0 {
+        return usize::MAX;
+    }
+
+    match interior.get(&visiting_light) {
+        Some(visiting_next) => {
+            // We are still in the interior
+            //eprintln!("visiting next: {visiting_next:?}");
+            let mut visited_lights_next = visited_lights.to_owned();
+            visited_lights_next.push(visiting_light);
+            visiting_next
+                .iter()
+                .filter(|x| !visited_lights.contains(x))
+                .map(|to_visit| {
+                    get_shortest_distance_to_side(max_depth_walk - 1441, &visited_lights_next, *to_visit, interior)
+                })
+                .min()
+                .unwrap_or(usize::MAX /* We've snaked ourselves into a little spiral with nothing unvisited left to go to */)
+        }
+        None => {
+            // We've hit the side.
+            //
+            // Example:
+            // visited: [6, 37]
+            // visiting: 18
+            //
+            //      ..  ..  ..
+            //       |   |   |
+            // ...---6--37--18
+            //       |   |   |
+            //      ..  ..  ..
+            //
+            // The distance from starting point to wall is same as length of visited.
+            visited_lights.len()
+        }
+    }
 }
 
 pub type LightID = u64;
