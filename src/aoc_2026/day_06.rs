@@ -91,6 +91,49 @@ solution_printer!(
 /// assert_eq!(solve_part_1(&mut input_parser(example_input)), 6);
 /// ```
 ///
+/// ### Additional example, added by us (not part of original puzzle text)
+///
+/// ```text
+///  4--20--23--24--10
+///  |   |   |   |   |
+///  6---2--16--21---8
+///  |   |   |   |   |
+/// 12---9--17---1--15
+///  |   |   |   |   |
+/// 22---3--11---5--18
+///  |   |   |   |   |
+/// 25--13---7--14--19
+/// ```
+///
+/// ```text
+/// 14-5,19
+/// 1-15
+/// 21-1,8,16,24
+/// 8-15,10
+/// 24-10
+/// 23-24
+/// 16-23
+/// 9-12,3
+/// 22-12,3,25
+/// 13-7,25,3
+/// 11-3,7
+/// 7-14
+/// 4-20
+/// 20-23,2
+/// 2-6,16,9
+/// 6-12,4
+/// 17-16,1,11,9
+/// 1-5
+/// 5-11
+/// 18-15,19,5
+/// ```
+///
+/// ```
+/// # use codetrotter_aoc_solutions::aoc_2026::day_06::{input_parser, solve_part_1};
+/// let example_input = "14-5,19\n1-15\n21-1,8,16,24\n8-15,10\n24-10\n23-24\n16-23\n9-12,3\n22-12,3,25\n13-7,25,3\n11-3,7\n7-14\n4-20\n20-23,2\n2-6,16,9\n6-12,4\n17-16,1,11,9\n1-5\n5-11\n18-15,19,5";
+/// assert_eq!(solve_part_1(&mut input_parser(example_input)), 17);
+/// ```
+///
 /// ### Solution for given input file
 ///
 /// (Input varies for different AoC users. This one is for the input file for my user.)
