@@ -203,7 +203,7 @@ solution_printer!(
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_06::{INPUT, input_parser, solve_part_1};
-/// //assert_eq!(solve_part_1(&mut input_parser(INPUT)), unimplemented!());
+/// assert_eq!(solve_part_1(&mut input_parser(INPUT)), 1024);
 /// ```
 pub fn solve_part_1<T>(light_connection_inputs: &mut T) -> LightID
 where
