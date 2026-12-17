@@ -239,48 +239,54 @@ where
     // Organize lights into "rings" of the square, starting with outermost one.
     let mut rings = BTreeMap::new();
 
-    let mut ring0: Vec<_> = corners.keys().chain(sides.keys()).copied().collect();
-    ring0.sort();
-    rings.insert(0, ring0);
-    let ring0 = rings.get(&0).unwrap();
+    let mut cur_ring_num = 0;
+    {
+        let mut cur_ring: Vec<_> = corners.keys().chain(sides.keys()).copied().collect();
+        cur_ring.sort();
+        rings.insert(cur_ring_num, cur_ring);
+    }
 
-    let mut ring1 = vec![];
-    for bs in sides.values() {
-        for b in bs {
-            if !ring1.contains(b) && !ring0.contains(b) {
-                ring1.push(*b);
+    let prev_ring = rings.get(&cur_ring_num).unwrap();
+    cur_ring_num += 1;
+    {
+        let mut cur_ring = vec![];
+        for bs in sides.values() {
+            for b in bs {
+                if !cur_ring.contains(b) && prev_ring.binary_search(b).is_err() {
+                    cur_ring.push(*b);
+                }
             }
         }
+        cur_ring.sort();
+        rings.insert(cur_ring_num, cur_ring);
     }
-    ring1.sort();
-    rings.insert(1, ring1);
-    let ring0 = rings.get(&0).unwrap();
-    let ring1 = rings.get(&1).unwrap();
 
-    let mut ring2 = vec![];
-    for light in ring1 {
-        let neighbors = interior.get(light).unwrap();
-        for neighbor in neighbors {
-            if !ring2.contains(neighbor) && !ring1.contains(neighbor) && !ring0.contains(neighbor) {
-                ring2.push(*neighbor);
+    loop {
+        let prev_prev_ring = rings.get(&(cur_ring_num - 1)).unwrap();
+        let prev_ring = rings.get(&cur_ring_num).unwrap();
+        cur_ring_num += 1;
+
+        let mut cur_ring = vec![];
+        for light in prev_ring {
+            let neighbors = interior.get(light).unwrap();
+            for neighbor in neighbors {
+                if !cur_ring.contains(neighbor)
+                    && prev_ring.binary_search(neighbor).is_err()
+                    && prev_prev_ring.binary_search(neighbor).is_err()
+                {
+                    cur_ring.push(*neighbor);
+                }
             }
         }
+        if cur_ring.len() == 1 {
+            return cur_ring[0];
+        } else if cur_ring.is_empty() {
+            panic!("Invalid input! Unreachable with odd-number length sides and complete mapping.");
+        }
+        cur_ring.sort();
+        eprintln!("Curr ring: {cur_ring:?}");
+        rings.insert(cur_ring_num, cur_ring);
     }
-    ring2.sort();
-    rings.insert(2, ring2);
-    //let ring0 = rings.get(&0).unwrap();
-    //let ring1 = rings.get(&1).unwrap();
-    let ring2 = rings.get(&2).unwrap();
-
-    if ring2.len() == 1 {
-        return ring2[0];
-    }
-
-    // TODO: Continue like that for any number of rings :)
-
-    eprintln!("Rings: {rings:?}");
-
-    todo!()
 }
 
 pub fn get_shortest_distance_to_side(
