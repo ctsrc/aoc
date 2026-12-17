@@ -24,6 +24,7 @@
 //! substance to handle, the Elves shoo you away while they transfer it to the train.
 
 use std::collections::BTreeMap;
+use std::fmt::{Display, Formatter};
 
 /// Because no planes are flying, the airfield staff are taking this opportunity
 /// to install a completely new airfield lighting system. The lighting system is
@@ -317,14 +318,56 @@ pub fn input_parser(
     light_connections.into_iter()
 }
 
+pub type Xcoord = usize;
+pub type Ycoord = usize;
+
+#[derive(Clone, Copy, Debug)]
+pub struct Coords(Xcoord, Ycoord);
+
+impl Display for Coords {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(f, "({}, {})", self.0, self.1)
+    }
+}
+
 /// ### Part Two
+///
+/// Based on your analysis, the Elves start to untangle the giant grid of lights
+/// and wires. Directly connected lights are all the same distance apart,
+/// and the wires neatly form squares with lights at the corners.
+/// However, they quickly realize a new problem:
+/// they don't know the correct orientation for the grid!
+///
+/// Fortunately, the lighting system also comes with a method that can be used
+/// to set up the grid in exactly the correct orientation by putting the lights
+/// with IDs `1`, `2`, and `3` at specific
+/// [coordinates](https://en.wikipedia.org/wiki/Cartesian_coordinate_system):
+///
+///   - The light with ID `1` goes at coordinates `47,30`.
+///   - The light with ID `2` goes at coordinates `29,59`.
+///   - The light with ID `3` goes at coordinates `56,35`.
+///
+/// After flipping and rotating the grid appropriately to line up those lights
+/// at the necessary positions, the lighting system is correctly oriented.
+///
+/// In the above example, if you were to instead
+/// place the light with ID `1` at `11,20`,
+/// place the light with ID `2` at `10,22`,
+/// and place the light with ID `3` at `12,20`,
+/// then the light with ID `7` would end up at coordinates `12,22`.
+/// (This example uses much smaller coordinates for light IDs `1`, `2`, and `3`
+/// because it unfolds into a much smaller shape than your actual input.
+/// Your actual input should use the three coordinates in the list above.)
+///
+/// Once the lighting system is correctly positioned,
+/// *what are the coordinates of the light with ID `2026`?*
 ///
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
 /// # use codetrotter_aoc_solutions::aoc_2026::day_06::{input_parser, solve_part_2};
-/// //let example_input = "";
-/// //assert_eq!(solve_part_2(&mut input_parser(example_input)), unimplemented!());
+/// let example_input = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3";
+/// assert_eq!(solve_part_2(&mut input_parser(example_input)), (12, 22));
 /// ```
 ///
 /// ### Solution for given input file
@@ -335,7 +378,7 @@ pub fn input_parser(
 /// # use codetrotter_aoc_solutions::aoc_2026::day_06::{INPUT, input_parser, solve_part_2};
 /// //assert_eq!(solve_part_2(&mut input_parser(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2<T>(_inputs: &mut T) -> u64
+pub fn solve_part_2<T>(_light_connection_inputs: &mut T) -> Coords
 where
     T: Iterator<Item = (LightID, Vec<LightID>)>,
 {
