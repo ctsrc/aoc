@@ -321,8 +321,8 @@ pub fn input_parser(
 pub type Xcoord = usize;
 pub type Ycoord = usize;
 
-#[derive(Clone, Copy, Debug)]
-pub struct Coords(Xcoord, Ycoord);
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Coords(pub Xcoord, pub Ycoord);
 
 impl Display for Coords {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
@@ -365,9 +365,12 @@ impl Display for Coords {
 /// ### Example inputs, and their corresponding expected outputs, as doctests
 ///
 /// ```
-/// # use codetrotter_aoc_solutions::aoc_2026::day_06::{input_parser, solve_part_2};
+/// # use codetrotter_aoc_solutions::aoc_2026::day_06::{Coords, input_parser, solve_part_2};
 /// let example_input = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3";
-/// assert_eq!(solve_part_2(&mut input_parser(example_input)), (12, 22));
+/// assert_eq!(
+///     solve_part_2(&mut input_parser(example_input)),
+///     Coords(12, 22)
+/// );
 /// ```
 ///
 /// ### Solution for given input file
@@ -378,9 +381,30 @@ impl Display for Coords {
 /// # use codetrotter_aoc_solutions::aoc_2026::day_06::{INPUT, input_parser, solve_part_2};
 /// //assert_eq!(solve_part_2(&mut input_parser(INPUT)), unimplemented!());
 /// ```
-pub fn solve_part_2<T>(_light_connection_inputs: &mut T) -> Coords
+pub fn solve_part_2<T>(light_connection_inputs: &mut T) -> Coords
 where
     T: Iterator<Item = (LightID, Vec<LightID>)>,
 {
-    unimplemented!()
+    let mut by_lengths: BTreeMap<usize, BTreeMap<_, _>> = BTreeMap::new();
+    for (a, bs) in light_connection_inputs {
+        let cur_len = bs.len();
+        by_lengths
+            .entry(cur_len)
+            .and_modify(|t| {
+                t.insert(a, bs.clone());
+            })
+            .or_insert([(a, bs)].into());
+    }
+
+    let corners = by_lengths.get(&2).expect("there has to be corners");
+    let sides = by_lengths.get(&3).expect("there has to be sides");
+    let interior = by_lengths.get(&4).expect("there has to be interior");
+    // We don't allow any more connections than 2 (corners), 3 (sides), or 4 (interior).
+    assert!(by_lengths.keys().eq([2, 3, 4].iter()));
+
+    eprintln!("Corners:  {corners:?}");
+    eprintln!("Sides:    {sides:?}");
+    eprintln!("Interior: {interior:?}");
+
+    todo!()
 }
