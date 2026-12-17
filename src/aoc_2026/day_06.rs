@@ -239,74 +239,48 @@ where
     // Organize lights into "rings" of the square, starting with outermost one.
     let mut rings = BTreeMap::new();
 
-    let mut ring0: Vec<LightID> = corners.keys().chain(sides.keys()).copied().collect();
+    let mut ring0: Vec<_> = corners.keys().chain(sides.keys()).copied().collect();
     ring0.sort();
     rings.insert(0, ring0);
     let ring0 = rings.get(&0).unwrap();
 
     let mut ring1 = vec![];
-
     for bs in sides.values() {
         for b in bs {
-            if !ring0.contains(b) {
+            if !ring1.contains(b) && !ring0.contains(b) {
                 ring1.push(*b);
             }
         }
     }
     ring1.sort();
     rings.insert(1, ring1);
+    let ring0 = rings.get(&0).unwrap();
+    let ring1 = rings.get(&1).unwrap();
+
+    let mut ring2 = vec![];
+    for light in ring1 {
+        let neighbors = interior.get(light).unwrap();
+        for neighbor in neighbors {
+            if !ring2.contains(neighbor) && !ring1.contains(neighbor) && !ring0.contains(neighbor) {
+                ring2.push(*neighbor);
+            }
+        }
+    }
+    ring2.sort();
+    rings.insert(2, ring2);
+    //let ring0 = rings.get(&0).unwrap();
+    //let ring1 = rings.get(&1).unwrap();
+    let ring2 = rings.get(&2).unwrap();
+
+    if ring2.len() == 1 {
+        return ring2[0];
+    }
+
+    // TODO: Continue like that for any number of rings :)
 
     eprintln!("Rings: {rings:?}");
 
-    // Check shortest distance from each starting light to sides.
-    // If all four directions are same distance then this is the center light.
-
-    // Shortest distance for center point to wall is about half of n, for square of size nxn.
-    //
-    // Example: 5x5 square
-    //
-    // ..--..--w1--..--..
-    //  |   |   |   |   |
-    // ..--..--..--..--..
-    //  |   |   |   |   |
-    // w2--..---c--..--w0
-    //  |   |   |   |   |
-    // ..--..--..--..--..
-    //  |   |   |   |   |
-    // ..--..--w3--..--..
-    //
-    // Distance from center "c" to lights on sides is 2 in all directions.
-    // We can stop walk at 3 in this case because path of length 3 is not shortest path from center.
-    // Regardless of this is us snaking away from center, or from another interior point.
-
-    let side_length = (sides.len() / 4) + 1;
-    let max_depth_walk = (side_length / 2) + 1;
-
-    eprintln!("corners: {corners:?}");
-    eprintln!("sides length: {side_length}");
-    eprintln!("sides: {sides:?}");
-    eprintln!("max depth walk: {max_depth_walk:?}");
-    eprintln!("interior: {interior:?}");
-    eprintln!();
-
-    for (start_light, neighbor_lights) in interior {
-        eprintln!("Start light {start_light:?}, neighbor lights: {neighbor_lights:?}");
-        let mut shortest_distances_to_sides = neighbor_lights.iter().map(|neighbor_light| {
-            get_shortest_distance_to_side(
-                max_depth_walk,
-                &[*start_light],
-                *neighbor_light,
-                interior,
-            )
-        });
-        eprintln!("Shortest distances to sides: {shortest_distances_to_sides:?}");
-        let d1 = shortest_distances_to_sides.next().unwrap();
-        if shortest_distances_to_sides.all(|d| d == d1) {
-            return *start_light;
-        }
-    }
-
-    unreachable!("Unreachable provided input was square and fully covered.");
+    todo!()
 }
 
 pub fn get_shortest_distance_to_side(
