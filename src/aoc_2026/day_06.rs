@@ -284,7 +284,7 @@ where
             panic!("Invalid input! Unreachable with odd-number length sides and complete mapping.");
         }
         cur_ring.sort();
-        eprintln!("Curr ring: {cur_ring:?}");
+        //eprintln!("Curr ring: {cur_ring:?}");
         rings.insert(cur_ring_num, cur_ring);
     }
 }
