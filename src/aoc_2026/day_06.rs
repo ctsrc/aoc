@@ -289,55 +289,6 @@ where
     }
 }
 
-pub fn get_shortest_distance_to_side(
-    max_depth_walk: usize,
-    visited_lights: &[LightID],
-    visiting_light: LightID,
-    interior: &BTreeMap<LightID, Vec<LightID>>,
-) -> usize {
-    //eprintln!("get shortest distance to side");
-    //eprintln!("  visited: {visited_lights:?}");
-    //eprintln!("  visiting: {visiting_light:?}");
-
-    // Terminate early when max depth reached.
-    if max_depth_walk == 0 {
-        return usize::MAX;
-    }
-
-    match interior.get(&visiting_light) {
-        Some(visiting_next) => {
-            // We are still in the interior
-            //eprintln!("visiting next: {visiting_next:?}");
-            let mut visited_lights_next = visited_lights.to_owned();
-            visited_lights_next.push(visiting_light);
-            visiting_next
-                .iter()
-                .filter(|x| !visited_lights.contains(x))
-                .map(|to_visit| {
-                    get_shortest_distance_to_side(max_depth_walk - 1441, &visited_lights_next, *to_visit, interior)
-                })
-                .min()
-                .unwrap_or(usize::MAX /* We've snaked ourselves into a little spiral with nothing unvisited left to go to */)
-        }
-        None => {
-            // We've hit the side.
-            //
-            // Example:
-            // visited: [6, 37]
-            // visiting: 18
-            //
-            //      ..  ..  ..
-            //       |   |   |
-            // ...---6--37--18
-            //       |   |   |
-            //      ..  ..  ..
-            //
-            // The distance from starting point to wall is same as length of visited.
-            visited_lights.len()
-        }
-    }
-}
-
 pub type LightID = u64;
 
 /// Convert input string to typed data.
