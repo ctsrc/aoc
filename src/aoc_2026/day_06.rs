@@ -230,6 +230,34 @@ where
     // We don't allow any more connections than 2 (corners), 3 (sides), or 4 (interior).
     assert!(by_lengths.keys().eq([2, 3, 4].iter()));
 
+    // 3x3 requires no further work to identify which one is in the middle.
+    // The entire interior of 3x3 is a single light.
+    if interior.len() == 1 {
+        return *interior.keys().next().unwrap();
+    }
+
+    // Organize lights into "rings" of the square, starting with outermost one.
+    let mut rings = BTreeMap::new();
+
+    let mut ring0: Vec<LightID> = corners.keys().chain(sides.keys()).copied().collect();
+    ring0.sort();
+    rings.insert(0, ring0);
+    let ring0 = rings.get(&0).unwrap();
+
+    let mut ring1 = vec![];
+
+    for bs in sides.values() {
+        for b in bs {
+            if !ring0.contains(b) {
+                ring1.push(*b);
+            }
+        }
+    }
+    ring1.sort();
+    rings.insert(1, ring1);
+
+    eprintln!("Rings: {rings:?}");
+
     // Check shortest distance from each starting light to sides.
     // If all four directions are same distance then this is the center light.
 
@@ -260,10 +288,6 @@ where
     eprintln!("max depth walk: {max_depth_walk:?}");
     eprintln!("interior: {interior:?}");
     eprintln!();
-
-    if interior.len() == 1 {
-        return *interior.keys().next().unwrap();
-    }
 
     for (start_light, neighbor_lights) in interior {
         eprintln!("Start light {start_light:?}, neighbor lights: {neighbor_lights:?}");
